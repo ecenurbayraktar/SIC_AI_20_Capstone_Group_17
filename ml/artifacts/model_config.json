@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "artifact": "hatiranyeter_baseline.joblib",
+  "model": "Logistic Regression",
+  "features": "Character 3–5 grams",
+  "labels": [
+    "FAMILY",
+    "CAREER",
+    "HOBBY",
+    "TRAVEL",
+    "FOOD",
+    "OTHER"
+  ],
+  "runtime": {
+    "python": "3.11.9",
+    "packages": {
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "training": {
+    "dataset_sha256": "f86c90895c47b145284c868b63e108d5123f4b014530582ce6607a3192b0aed5",
+    "split_sha256": "02d7413bf87a2d76e48bd7f35b9db626e18012065be4d5040bdfa726a86e13a6",
+    "split_seed": 42,
+    "memories": 120,
+    "profiles": 71
+  },
+  "tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 1,
+    "lowercase": false,
+    "strip_accents": null,
+    "norm": "l2",
+    "use_idf": true
+  },
+  "classifier": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "dual": false,
+    "max_iter": 2000,
+    "random_state": 42
+  },
+  "normalization": {
+    "unicode": "NFC",
+    "case": "Turkish lowercase",
+    "whitespace": "collapse"
+  },
+  "inference": {
+    "empty_prediction": "return empty list",
+    "other_with_specific_label": "remove OTHER"
+  }
+}

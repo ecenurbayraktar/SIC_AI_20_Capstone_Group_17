@@ -1,146 +1,73 @@
-# HatıranYeter — AI-Powered Memory Support Application
+# HatıranYeter — AI-Assisted Memory Support
 
 **Samsung Innovation Campus | AI Capstone Project — Group 17**
 
-## About the Project
+**Individual project by Ece Nur Bayraktar**
 
-HatıranYeter is an AI-powered mobile application designed to support individuals living with Alzheimer's disease or dementia and their caregivers through personalized, memory-based interactions.
+HatıranYeter is a Turkish-language web project for family caregivers supporting people living with mild to moderate dementia. It will organize photos and notes into a caregiver-approved life story and turn familiar experiences into short, source-linked conversation cards. The [revised Concept Note and Implementation Plan](Hat%C4%B1ranYeter_Concept%20Note%20and%20Implementation%20Submission.pdf) records the MVP scope and schedule.
 
-The application aims to help users engage with familiar memories, people, places, and experiences through AI-generated conversation prompts.
+## Development status
 
-Rather than relying on generic chatbot responses, HatıranYeter uses caregiver-provided and approved personal memories to create more meaningful and context-aware interactions.
+### Completed classification work
 
-**Note:** HatıranYeter is a supportive technology project and is not intended to diagnose, treat, or replace professional medical care.
+- Audited the synthetic dataset, including label coverage, similar texts, profile sizes, approval status, and sensitivity flags.
+- Prepared Turkish text with Unicode NFC, Turkish lowercasing, and whitespace normalization. Encoded the six category targets with `MultiLabelBinarizer`.
+- Compared word 1–2 gram and character 3–5 gram TF-IDF with One-vs-Rest Logistic Regression and Linear SVM.
+- Evaluated the selected classifier on an independent, profile-disjoint test set. Exported the fitted pipeline and encoder with a raw-text inference function.
 
-## Project Objectives
+### Planned web MVP
 
-- Develop a mobile application with an accessible, user-friendly interface.
-- Build a machine learning model to classify personal memories.
-- Generate personalized conversation prompts using approved memories.
-- Support caregivers in organizing and managing memory information.
-- Explore the potential of AI-assisted reminiscence interactions.
+1. A caregiver creates a profile, uploads photos and memory notes, and records preferences and excluded topics.
+2. The planned FastAPI backend coordinates storage, source links, fact review, and retrieval. Gemini proposes structured facts from available notes and captions for the caregiver to approve or revise.
+3. When the caregiver requests a card, the retrieval-augmented generation (RAG) workflow retrieves eligible facts for that profile. It checks approval, sensitivity, and excluded topics before sending excerpts to Gemini.
+4. Gemini drafts a short Turkish question grounded in those excerpts. The caregiver reviews the card and can open its source photo or note. The evaluation will compare generated cards with fixed templates using the same approved material.
 
-## Technology Stack
+The [Expo welcome screen](mobile/) is an earlier mobile prototype. The target for the MVP is a Turkish web demo by **28 December 2026**.
 
-| Component | Technology |
-|---|---|
-| Mobile Application | React Native, Expo, TypeScript |
-| Backend | Python, FastAPI |
-| Machine Learning | Python, scikit-learn |
-| NLP Baseline | TF-IDF + Logistic Regression / SVM |
-| Advanced NLP (Optional) | BERTurk |
-| Generative AI | Google Gemini API |
-| Model Development | Google Colab |
-| Version Control | Git, GitHub |
+## Dataset and labeling
 
-## Dataset
+The [combined synthetic dataset](data/synthetic/synthetic_memories_combined_200.json) contains fictional Turkish memory notes. The [dataset schema](data/hatiranyeter_dataset_schema.json) documents the fields and gives an example record. The [v1.1 labeling guide](docs/labeling_guidelines_v1_1.md) defines the six categories and their annotation rules.
 
-The project uses a custom synthetic Turkish-language dataset developed for memory classification.
+A memory may have multiple labels. Assign `OTHER` on its own when none of the five specific categories applies. Dataset summaries are calculated from the loaded file in the notebook. Synthetic approval flags indicate eligibility for development. Future use of real memories requires appropriate authorization, and the project is intended for supportive conversation.
 
-Synthetic data is used during initial development to avoid exposing real personal or sensitive information.
+## Reproduce the classification experiment
 
-### Memory Categories
+Open the [ML baseline notebook](notebooks/HatiranYeter_Initial_ML_Baseline.ipynb) in Colab or local Jupyter. For standalone Colab, select the CPU runtime described in the notebook and upload the combined dataset when prompted. The export section also shows how to use the project's inference module in Colab.
 
-The dataset includes six categories:
+The notebook fixes a 60/20/20 train, validation, and test split with seed 42. All records from a profile stay together. Memory text is the only model input. Profile and source identifiers support grouping and auditing. Each TF-IDF vectorizer fits on the training text. Models are compared on validation macro F1, with micro F1 as the tie-breaker. The independent test is then evaluated for the selected model.
 
-- FAMILY — Family and relationships
-- CAREER — Education and professional experiences
-- FOOD — Food-related memories
-- HOBBY — Hobbies and personal interests
-- TRAVEL — Travel and places
-- OTHER — Other personal experiences
+### Recorded results
 
-A memory can belong to multiple categories.
+Character 3–5 gram TF-IDF with One-vs-Rest Logistic Regression led the validation comparison.
 
-### Dataset Preparation
+| Split | Macro F1 | Micro F1 | Hamming loss | Exact label-set accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Validation | 0.590 | 0.638 | 0.142 | 0.325 |
+| Independent test | 0.373 | 0.482 | 0.179 | 0.150 |
 
-The dataset development process includes:
+The selected model returned no label for 22 of the 40 synthetic test memories. These scores describe an exploratory baseline on that snapshot. See the [evaluation results](ml/artifacts/evaluation_results.json) for the four validation configurations and test metrics by label. The notebook contains the confusion matrices and reviewed errors.
 
-1. Generating synthetic user profiles and memory entries.
-2. Defining a consistent JSON schema.
-3. Establishing annotation and labeling guidelines.
-4. Validating dataset structure and category assignments.
-5. Preparing data for machine learning experiments.
+## Use the exported classifier
 
-## Machine Learning Approach
+The [Joblib bundle](ml/artifacts/hatiranyeter_baseline.joblib) contains the fitted TF-IDF classifier pipeline and label encoder. From the repository root, use the Python and dependency versions in the [model configuration](ml/artifacts/model_config.json). The saved outputs and bundle came from local Python 3.11.9 with scikit-learn 1.9.0. The notebook also documents a pinned Colab environment with a different scikit-learn version.
 
-The planned machine learning pipeline focuses on multi-label text classification.
+```python
+from ml.inference import load_model, predict_memory
 
-### Baseline Models
-
-- TF-IDF feature extraction
-- Logistic Regression
-- Linear Support Vector Machine (SVM)
-
-### Model Evaluation
-
-The planned evaluation includes:
-
-- Precision
-- Recall
-- Macro F1-score
-- Micro F1-score
-- Per-category performance
-- Confusion matrices
-
-Data splitting will be performed at the profile level to reduce data leakage between training and evaluation sets.
-
-If time and computational resources allow, a BERTurk-based model may also be evaluated.
-
-**Current status:** Dataset preparation and validation are underway. Model training and evaluation are planned next steps.
-
-## Application Workflow
-
-1. A caregiver creates or manages a user profile.
-2. The caregiver adds personal memories.
-3. Approved memories are categorized by the classification model.
-4. Relevant memories are selected for personalized conversation prompts.
-5. Gemini generates supportive, memory-based conversation cards.
-6. The application displays these cards through a mobile interface.
-
-The system is designed to avoid using unapproved memories and to reduce the risk of generating unsupported personal claims.
-
-## Project Timeline
-
-| Period | Planned Activities |
-|---|---|
-| November 16–22, 2026 | Repository setup, dataset preparation, documentation |
-| November 23–29, 2026 | Baseline model training and evaluation |
-| November 30–December 13, 2026 | Backend development and AI integration |
-| December 14–28, 2026 | Mobile integration and MVP completion |
-| December 29–January 4, 2027 | Testing, improvements, final presentation |
-
-## Project Structure
-
-```text
-SIC_AI_20_Capstone_Group_17/
-├── mobile/
-├── data/
-│   ├── synthetic/
-│   └── hatiranyeter_dataset_schema.json
-├── docs/
-│   ├── labeling_guidelines.md
-│   └── labeling_guidelines_v1_1.md
-├── notebooks/
-└── README.md
+model = load_model()
+print(predict_memory("Annemle her pazar birlikte börek yapardık.", model))
+# ['FAMILY', 'FOOD']
 ```
 
-Additional directories and files will be introduced as development progresses.
+The inference function normalizes raw Turkish text before prediction. An empty list indicates abstention and can be routed to caregiver review. When the classifier predicts `OTHER` alongside specific labels, the function retains the specific labels. Load Joblib files only from trusted sources.
 
-## Privacy and Ethical Considerations
+## Project timeline
 
-- Synthetic data is used during initial model development.
-- Personal memories should only be used with appropriate authorization.
-- Caregivers control which memories are approved.
-- The application should not invent personal events or relationships.
-- AI-generated content is intended for supportive interaction, not medical advice.
-
-## Development Status
-
-**Current phase:** Dataset preparation and machine learning development.
-
-The project is under active development as part of the Samsung Innovation Campus AI Capstone Program.
-
-## Team
-
-Samsung Innovation Campus — AI Capstone Project, Group 17.
+| Period | Delivery |
+| --- | --- |
+| 6–9 December 2026 | Validate synthetic records, prepare the notebook, and evaluate classification baselines |
+| 10–13 December 2026 | Build API endpoints for profiles, sources, fact approval, and retrieval |
+| 14–17 December 2026 | Integrate Gemini for fact suggestions and source-linked cards, and implement fixed templates |
+| 18–23 December 2026 | Build the Turkish web interface for uploads, fact review, and card previews |
+| 24–28 December 2026 | Integrate the web demo and verify card generation from approved material |
+| 29 December 2026–4 January 2027 | Run scenario and usability tests, address findings, and prepare the final presentation |

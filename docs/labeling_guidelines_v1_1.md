@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-This guide defines annotation rules for synthetic Turkish memory notes. The dataset uses **multi-label classification**: a note may receive more than one label when multiple themes are clearly and substantially present. This matches `synthetic_memories_batch_01.json` and `synthetic_memories_batch_02.json`.
+This guide defines annotation rules for synthetic Turkish memory notes. The [combined synthetic dataset](../data/synthetic/synthetic_memories_combined_200.json) uses **multi-label classification**. A note may receive more than one label when multiple themes are clearly and substantially present.
 
 Labels indicate the themes explicitly supported by the memory text, not a person's diagnosis, identity, or emotional state.
 
@@ -46,6 +46,8 @@ A **multi-label note is not an error**. Keep its full set of justified labels fo
 
 ## 5. Dataset format
 
+The [dataset schema](../data/hatiranyeter_dataset_schema.json) documents the fields used in each record.
+
 ```json
 {
   "memories": [
@@ -68,7 +70,7 @@ A **multi-label note is not an error**. Keep its full set of justified labels fo
 ## 6. Quality assurance
 
 - Unique `memory_id` and `source_id` across all batches
-- Stable `profile_id` across related memories; profiles must not be split across training and test sets
+- Stable `profile_id` across related memories. Keep each profile within one training, validation, or test set.
 - No exact duplicate notes or near-duplicates that leak between splits
 - Valid JSON and only allowed label values
 - `OTHER` never co-occurs with another label
@@ -77,7 +79,9 @@ A **multi-label note is not an error**. Keep its full set of justified labels fo
 
 ## 7. Evaluation and modeling
 
-Because these datasets contain **multi-label** targets, encode labels using `MultiLabelBinarizer`. A baseline can use TF-IDF with `OneVsRestClassifier(LogisticRegression(...))` and compare to a one-vs-rest Linear SVM. Report **macro-F1**, per-label precision and recall, and per-label confusion matrices. Use **profile-disjoint splits** to reduce leakage. With only 10 profiles and 100 synthetic memories, scores will be exploratory, not a reliable estimate of real-world performance.
+Encode the multi-label targets with `MultiLabelBinarizer` in the schema's label order. The baseline notebook compares One-vs-Rest Logistic Regression and Linear SVM using TF-IDF fitted on training text. Choose the model using the profile-disjoint validation set and reserve the independent test set for final evaluation.
+
+Report macro F1, micro F1, per-label precision and recall, and per-label confusion matrices. Calculate dataset and split counts from the files used in each experiment. The [baseline notebook](../notebooks/HatiranYeter_Initial_ML_Baseline.ipynb) documents the audit and the [evaluation report](../ml/artifacts/evaluation_results.json) records the synthetic snapshot's results.
 
 ## 8. Privacy and safety
 

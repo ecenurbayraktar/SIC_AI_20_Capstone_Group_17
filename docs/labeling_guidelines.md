@@ -5,6 +5,8 @@
 **Task:** Classify a short Turkish memory note into one primary category.  
 **Labels:** `FAMILY`, `CAREER`, `HOBBY`, `TRAVEL`, `FOOD`, `OTHER`
 
+> This is the historical single-label guide. Use [version 1.1](labeling_guidelines_v1_1.md) for current dataset annotation.
+
 ## 1. Purpose and scope
 
 This document defines consistent annotation rules for **synthetic Turkish memory notes** used to develop and evaluate the first memory-category classification baseline (TF-IDF + Logistic Regression / Linear SVM). The labels describe the *topic of the memory*, not the person's identity, mood, medical condition, or the truth of the statement.
