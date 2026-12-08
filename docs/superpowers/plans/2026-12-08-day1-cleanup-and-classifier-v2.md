@@ -94,3 +94,16 @@
 ### Task 9: Verification
 
 - [ ] `pytest -q` passes; `python -m ml.train` reproduces the recorded numbers; every relative link in Markdown files resolves.
+
+---
+
+## Execution ledger (8 December 2026)
+
+All tasks done; `pytest` 34 passed; `python -m ml.train` reproduces macro F1 0.694 ± 0.044; no broken relative links in Markdown.
+
+- Ruling: the baseline bundle stays in `ml/artifacts/` and v2 goes to `ml/artifacts/v2/` — the uncommitted dataset pipeline (`scripts/dataset/`) verifies hashes against `ml/artifacts/model_config.json` — cost if wrong: one path change later.
+- Ruling: `docs/labeling_guidelines_v1_1.md` keeps its name; only v1.0 moved to `docs/archive/` — the pipeline docs link the v1.1 name.
+- Ruling: the label audit uses margin 0.10, not 0.25 — with ~160 training notes, scores stay within about 0.3–0.7 and 0.25 lists nothing — cost: more rows to review on larger data.
+- Ruling: `backend/` is not created yet — an empty placeholder adds nothing before 12 December.
+- Ruling: the Expo Router migration lives on branch `expo-router` — packages must be installed with `npx expo install` on a machine with network access; merging before that would break `main`.
+- Open: the pinned versions in `requirements.txt` were verified on Python 3.13 here; CI on 3.12 confirms wheel availability on first push.
