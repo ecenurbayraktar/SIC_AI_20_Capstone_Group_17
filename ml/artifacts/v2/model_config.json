@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "artifact": "hatiranyeter_classifier.joblib",
+  "trained_on": "2026-12-08",
+  "model": "One-vs-rest Logistic Regression over the five specific labels",
+  "features": "Character 3-5 gram TF-IDF (char_wb)",
+  "labels": [
+    "FAMILY",
+    "CAREER",
+    "HOBBY",
+    "TRAVEL",
+    "FOOD"
+  ],
+  "other_rule": "OTHER is returned when no specific label reaches its threshold",
+  "thresholds": {
+    "FAMILY": 0.48,
+    "CAREER": 0.48,
+    "HOBBY": 0.48,
+    "TRAVEL": 0.44,
+    "FOOD": 0.46
+  },
+  "tfidf": {
+    "analyzer": "char_wb",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "lowercase": false,
+    "strip_accents": null
+  },
+  "classifier": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "max_iter": 3000
+  },
+  "normalization": {
+    "unicode": "NFC",
+    "case": "Turkish lowercase",
+    "whitespace": "collapse"
+  },
+  "training_data": {
+    "file": "data/synthetic/synthetic_memories_combined_200.json",
+    "sha256": "f86c90895c47b145284c868b63e108d5123f4b014530582ce6607a3192b0aed5",
+    "memories": 200,
+    "profiles": 117
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "seed": 42
+}
