@@ -1,4 +1,6 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+This is the HatıranYeter caregiver app: one Expo (React Native) codebase that ships to the web and to iOS. The interface is in Turkish. Development happens on Windows 11 and is tested in a browser (`npx expo start --web`) and on an iPhone with Expo Go, so stay on the SDK version Expo Go supports and avoid modules that need a custom native build.
+
+Design for caregivers: large text, high contrast, plain Turkish, few steps per screen. Conversation cards follow [the card guidelines](../docs/card_guidelines.md).
 
 ## Expo has changed — do not trust your training data
 
