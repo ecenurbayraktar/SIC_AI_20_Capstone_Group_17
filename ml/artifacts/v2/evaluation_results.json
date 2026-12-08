@@ -1,0 +1,61 @@
+{
+  "format_version": 2,
+  "method": "5 x 5-fold profile-grouped cross-validation; thresholds tuned on inner out-of-fold predictions of each training part",
+  "evaluations": 25,
+  "macro_f1": {
+    "mean": 0.694,
+    "std": 0.044
+  },
+  "micro_f1": {
+    "mean": 0.713,
+    "std": 0.029
+  },
+  "predicted_other_rate": {
+    "mean": 0.166,
+    "std": 0.075
+  },
+  "per_label": [
+    {
+      "label": "FAMILY",
+      "precision": 0.781,
+      "recall": 0.83,
+      "f1": 0.797,
+      "memories": 72
+    },
+    {
+      "label": "CAREER",
+      "precision": 0.783,
+      "recall": 0.758,
+      "f1": 0.753,
+      "memories": 46
+    },
+    {
+      "label": "HOBBY",
+      "precision": 0.628,
+      "recall": 0.613,
+      "f1": 0.591,
+      "memories": 54
+    },
+    {
+      "label": "TRAVEL",
+      "precision": 0.774,
+      "recall": 0.782,
+      "f1": 0.765,
+      "memories": 43
+    },
+    {
+      "label": "FOOD",
+      "precision": 0.732,
+      "recall": 0.747,
+      "f1": 0.725,
+      "memories": 50
+    },
+    {
+      "label": "OTHER",
+      "precision": 0.472,
+      "recall": 0.683,
+      "f1": 0.536,
+      "memories": 22
+    }
+  ]
+}
