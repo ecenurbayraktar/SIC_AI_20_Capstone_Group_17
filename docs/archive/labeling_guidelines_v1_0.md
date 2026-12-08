@@ -5,7 +5,7 @@
 **Task:** Classify a short Turkish memory note into one primary category.  
 **Labels:** `FAMILY`, `CAREER`, `HOBBY`, `TRAVEL`, `FOOD`, `OTHER`
 
-> This is the historical single-label guide. Use [version 1.1](labeling_guidelines_v1_1.md) for current dataset annotation.
+> This is the historical single-label guide. Use [version 1.1](../labeling_guidelines_v1_1.md) for current dataset annotation.
 
 ## 1. Purpose and scope
 
