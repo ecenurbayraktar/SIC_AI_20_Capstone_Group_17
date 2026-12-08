@@ -4,70 +4,86 @@
 
 **Individual project by Ece Nur Bayraktar**
 
-HatıranYeter is a Turkish-language web project for family caregivers supporting people living with mild to moderate dementia. It will organize photos and notes into a caregiver-approved life story and turn familiar experiences into short, source-linked conversation cards. The [revised Concept Note and Implementation Plan](docs/submissions/concept_note_and_implementation_plan.pdf) records the MVP scope and schedule.
+HatıranYeter is a Turkish-language web and iOS application for family caregivers supporting people living with mild to moderate dementia. Caregivers add memories and photos; the application suggests a category for each memory and turns approved memories into short, source-linked conversation cards. Cards share a familiar memory instead of testing it (see the [card guidelines](docs/card_guidelines.md)). The project makes no diagnostic or treatment claim. The [Concept Note and Implementation Plan](docs/submissions/concept_note_and_implementation_plan.pdf) records the original scope and schedule.
 
-## Development status
+## How it works
 
-### Completed classification work
+1. A caregiver creates a profile with interests, a preferred form of address and topics to avoid, then adds memory notes and photos.
+2. The project's own Turkish classifier suggests categories (FAMILY, CAREER, HOBBY, TRAVEL, FOOD, OTHER). The caregiver confirms or corrects them; uncertain suggestions are flagged for review.
+3. When the caregiver asks for a card, the backend retrieves eligible memories from that profile only: approved, not sensitive and outside excluded topics, filtered by the requested category.
+4. Gemini drafts a card from those memories. Automatic checks reject recall questions and details missing from the sources; a fixed template is used when a draft is rejected or Gemini is unavailable. The caregiver sees the card next to its source memories.
 
-- Audited the synthetic dataset, including label coverage, similar texts, profile sizes, approval status, and sensitivity flags.
-- Prepared Turkish text with Unicode NFC, Turkish lowercasing, and whitespace normalization. Encoded the six category targets with `MultiLabelBinarizer`.
-- Compared word 1–2 gram and character 3–5 gram TF-IDF with One-vs-Rest Logistic Regression and Linear SVM.
-- Evaluated the selected classifier on an independent, profile-disjoint test set. Exported the fitted pipeline and encoder with a raw-text inference function.
+## Repository layout
 
-### Planned web MVP
+| Path | Contents |
+| --- | --- |
+| `app/` | Expo (React Native) application, one codebase for web and iOS |
+| `ml/` | Text normalization, dataset validation, training, inference and label audit |
+| `ml/artifacts/v2/` | Current classifier, its configuration and cross-validation results |
+| `ml/artifacts/` | Baseline v1 classifier from the notebook |
+| `data/` | Dataset schema and the synthetic Turkish memory dataset |
+| `docs/` | Labeling guide, card guidelines, plans, reviews and submissions |
+| `notebooks/` | Baseline v1 experiment |
+| `tests/` | pytest suite (run in CI on Python 3.12) |
 
-1. A caregiver creates a profile, uploads photos and memory notes, and records preferences and excluded topics.
-2. The planned FastAPI backend coordinates storage, source links, fact review, and retrieval. Gemini proposes structured facts from available notes and captions for the caregiver to approve or revise.
-3. When the caregiver requests a card, the retrieval-augmented generation (RAG) workflow retrieves eligible facts for that profile. It checks approval, sensitivity, and excluded topics before sending excerpts to Gemini.
-4. Gemini drafts a short Turkish question grounded in those excerpts. The caregiver reviews the card and can open its source photo or note. The evaluation will compare generated cards with fixed templates using the same approved material.
+The FastAPI backend (`backend/`) is planned for 12–14 December 2026.
 
-The [Expo welcome screen](app/) is an earlier mobile prototype. The target for the MVP is a Turkish web demo by **28 December 2026**.
+## Set up
+
+Use Python 3.11 or newer from the repository root.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows; on macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+```
 
 ## Dataset and labeling
 
-The [combined synthetic dataset](data/synthetic/synthetic_memories_combined_200.json) contains fictional Turkish memory notes. The [dataset schema](data/hatiranyeter_dataset_schema.json) documents the fields and gives an example record. The [v1.1 labeling guide](docs/labeling_guidelines_v1_1.md) defines the six categories and their annotation rules.
+The [combined synthetic dataset](data/synthetic/synthetic_memories_combined_200.json) contains 200 fictional Turkish memory notes from 117 profiles. The [dataset schema](data/hatiranyeter_dataset_schema.json) documents the fields. The [v1.1 labeling guide](docs/labeling_guidelines_v1_1.md) defines the six categories: a memory may have several labels, and `OTHER` stands alone when none of the five specific categories applies. Approval flags in synthetic data mark eligibility for development only; real memories would require authorization.
 
-A memory may have multiple labels. Assign `OTHER` on its own when none of the five specific categories applies. Dataset summaries are calculated from the loaded file in the notebook. Synthetic approval flags indicate eligibility for development. Future use of real memories requires appropriate authorization, and the project is intended for supportive conversation.
+The [label audit](docs/reviews/2026-12-08-label-audit.md) found no annotation errors to correct. Run it again with `python -m ml.audit`.
 
-## Reproduce the classification experiment
+## Classifier
 
-Open the [ML baseline notebook](notebooks/HatiranYeter_Initial_ML_Baseline.ipynb) in Colab or local Jupyter. For standalone Colab, select the CPU runtime described in the notebook and upload the combined dataset when prompted. The export section also shows how to use the project's inference module in Colab.
+`python -m ml.train` validates the dataset, evaluates the model and writes the bundle to `ml/artifacts/v2/`.
 
-The notebook fixes a 60/20/20 train, validation, and test split with seed 42. All records from a profile stay together. Memory text is the only model input. Profile and source identifiers support grouping and auditing. Each TF-IDF vectorizer fits on the training text. Models are compared on validation macro F1, with micro F1 as the tie-breaker. The independent test is then evaluated for the selected model.
+- **Model:** character 3–5 gram TF-IDF with one-vs-rest Logistic Regression over the five specific labels.
+- **Decision rule:** each label has its own threshold, tuned on out-of-fold predictions; `OTHER` is returned when no label passes, so a prediction is never empty.
+- **Evaluation:** 5 × 5 profile-grouped cross-validation. Inside each fold, thresholds are tuned on the training part only.
 
-### Recorded results
+| Label | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| FAMILY | 0.781 | 0.830 | 0.797 |
+| CAREER | 0.783 | 0.758 | 0.753 |
+| HOBBY | 0.628 | 0.613 | 0.591 |
+| TRAVEL | 0.774 | 0.782 | 0.765 |
+| FOOD | 0.732 | 0.747 | 0.725 |
+| OTHER | 0.472 | 0.683 | 0.536 |
 
-Character 3–5 gram TF-IDF with One-vs-Rest Logistic Regression led the validation comparison.
-
-| Split | Macro F1 | Micro F1 | Hamming loss | Exact label-set accuracy |
-| --- | ---: | ---: | ---: | ---: |
-| Validation | 0.590 | 0.638 | 0.142 | 0.325 |
-| Independent test | 0.373 | 0.482 | 0.179 | 0.150 |
-
-The selected model returned no label for 22 of the 40 synthetic test memories. These scores describe an exploratory baseline on that snapshot. See the [evaluation results](ml/artifacts/evaluation_results.json) for the four validation configurations and test metrics by label. The notebook contains the confusion matrices and reviewed errors.
-
-## Use the exported classifier
-
-The [Joblib bundle](ml/artifacts/hatiranyeter_baseline.joblib) contains the fitted TF-IDF classifier pipeline and label encoder. From the repository root, use the Python and dependency versions in the [model configuration](ml/artifacts/model_config.json). The saved outputs and bundle came from local Python 3.11.9 with scikit-learn 1.9.0. The notebook also documents a pinned Colab environment with a different scikit-learn version.
+Macro F1 is **0.694 ± 0.044** and micro F1 **0.713 ± 0.029** across 25 evaluations ([full results](ml/artifacts/v2/evaluation_results.json)). The baseline v1 notebook used one fixed 60/20/20 split at the default threshold; its 40-memory test scored macro F1 0.373 and left 22 memories without a label ([baseline results](ml/artifacts/evaluation_results.json)). Results describe synthetic data and do not establish performance on real caregiver notes.
 
 ```python
-from ml.inference import load_model, predict_memory
+from ml.inference import load_model, predict_memory_details
 
 model = load_model()
-print(predict_memory("Annemle her pazar birlikte börek yapardık.", model))
-# ['FAMILY', 'FOOD']
+print(predict_memory_details("Annemle her pazar birlikte börek yapardık.", model))
+# {'labels': ['FAMILY', 'FOOD'],
+#  'scores': {'FAMILY': 0.7322, 'CAREER': 0.255, 'HOBBY': 0.417, 'TRAVEL': 0.2959, 'FOOD': 0.6353},
+#  'needs_review': False}
 ```
 
-The inference function normalizes raw Turkish text before prediction. An empty list indicates abstention and can be routed to caregiver review. When the classifier predicts `OTHER` alongside specific labels, the function retains the specific labels. Load Joblib files only from trusted sources.
+`needs_review` is true when no specific label passes or a score is within 0.05 of its threshold; the app asks the caregiver to check such suggestions. `predict_memory` returns only the labels. `load_model` also loads the baseline bundle. Load Joblib files only from trusted sources.
 
 ## Project timeline
 
 | Period | Delivery |
 | --- | --- |
-| 6–9 December 2026 | Validate synthetic records, prepare the notebook, and evaluate classification baselines |
-| 10–13 December 2026 | Build API endpoints for profiles, sources, fact approval, and retrieval |
-| 14–17 December 2026 | Integrate Gemini for fact suggestions and source-linked cards, and implement fixed templates |
-| 18–23 December 2026 | Build the Turkish web interface for uploads, fact review, and card previews |
-| 24–28 December 2026 | Integrate the web demo and verify card generation from approved material |
-| 29 December 2026–4 January 2027 | Run scenario and usability tests, address findings, and prepare the final presentation |
+| 9 December 2026 | Repository cleanup, classifier v2, card guidelines, label audit |
+| 10–11 December 2026 | Dataset expansion toward 2,000+ memories, demo profiles and evaluation scenarios |
+| 12–14 December 2026 | FastAPI backend: profiles, sources, classification, eligibility filters |
+| 15–18 December 2026 | Gemini cards, automatic checks, fixed templates, retraining on the expanded dataset |
+| 19–24 December 2026 | Expo interface for web and iOS |
+| 25–28 December 2026 | Integration, end-to-end demo and buffer |
+| 29 December 2026–4 January 2027 | Scenario and usability tests, final presentation |
