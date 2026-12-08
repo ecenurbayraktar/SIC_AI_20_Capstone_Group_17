@@ -20,4 +20,4 @@ __pycache__/
 # ML artifacts
 *.pt
 *.pth
-*.ckpt
+*.ckpt.pytest_cache/
