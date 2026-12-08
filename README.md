@@ -4,7 +4,7 @@
 
 **Individual project by Ece Nur Bayraktar**
 
-HatıranYeter is a Turkish-language web project for family caregivers supporting people living with mild to moderate dementia. It will organize photos and notes into a caregiver-approved life story and turn familiar experiences into short, source-linked conversation cards. The [revised Concept Note and Implementation Plan](Hat%C4%B1ranYeter_Concept%20Note%20and%20Implementation%20Submission.pdf) records the MVP scope and schedule.
+HatıranYeter is a Turkish-language web project for family caregivers supporting people living with mild to moderate dementia. It will organize photos and notes into a caregiver-approved life story and turn familiar experiences into short, source-linked conversation cards. The [revised Concept Note and Implementation Plan](docs/submissions/concept_note_and_implementation_plan.pdf) records the MVP scope and schedule.
 
 ## Development status
 
@@ -22,7 +22,7 @@ HatıranYeter is a Turkish-language web project for family caregivers supporting
 3. When the caregiver requests a card, the retrieval-augmented generation (RAG) workflow retrieves eligible facts for that profile. It checks approval, sensitivity, and excluded topics before sending excerpts to Gemini.
 4. Gemini drafts a short Turkish question grounded in those excerpts. The caregiver reviews the card and can open its source photo or note. The evaluation will compare generated cards with fixed templates using the same approved material.
 
-The [Expo welcome screen](mobile/) is an earlier mobile prototype. The target for the MVP is a Turkish web demo by **28 December 2026**.
+The [Expo welcome screen](app/) is an earlier mobile prototype. The target for the MVP is a Turkish web demo by **28 December 2026**.
 
 ## Dataset and labeling
 
