@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b09",
+  "method": "Curated fictional profile briefs for batch b09.",
+  "profiles": [
+    {
+      "profile_id": "v2_b09_p001",
+      "split": "train",
+      "scenario_family": "b09_sapanca_trout_farm",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Sakarya, Sapanca",
+      "profile_brief": "Trout farm owner who cooks for weekend visitors, married, plays the bağlama."
+    },
+    {
+      "profile_id": "v2_b09_p002",
+      "split": "train",
+      "scenario_family": "b09_yozgat_bus_driver",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Yozgat and Ankara",
+      "profile_brief": "Intercity bus driver, widower, three children, carves walking sticks."
+    },
+    {
+      "profile_id": "v2_b09_p003",
+      "split": "train",
+      "scenario_family": "b09_mardin_silversmith",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Mardin",
+      "profile_brief": "Telkari silversmith who teaches workshops, married, enjoys cooking."
+    },
+    {
+      "profile_id": "v2_b09_p004",
+      "split": "train",
+      "scenario_family": "b09_erzurum_cag_kebab",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Erzurum",
+      "profile_brief": "Cağ kebab master who runs a family restaurant, married, plays in a local football team."
+    },
+    {
+      "profile_id": "v2_b09_p005",
+      "split": "train",
+      "scenario_family": "b09_giresun_island_boat",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Giresun",
+      "profile_brief": "Boatman who takes tourists to Giresun Island, single, collects seashells."
+    },
+    {
+      "profile_id": "v2_b09_p006",
+      "split": "train",
+      "scenario_family": "b09_konya_weaving_teacher",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Konya villages",
+      "profile_brief": "Woman who taught carpet weaving at a community center; told by her son."
+    },
+    {
+      "profile_id": "v2_b09_p007",
+      "split": "train",
+      "scenario_family": "b09_istanbul_ferry_photographer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Freelance photographer who documents ferries, married, cooks Armenian dishes from her grandmother."
+    },
+    {
+      "profile_id": "v2_b09_p008",
+      "split": "train",
+      "scenario_family": "b09_kahramanmaras_pepper",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Kahramanmaraş",
+      "profile_brief": "Red pepper producer who dries peppers on rooftops, father of four, keeps canaries."
+    },
+    {
+      "profile_id": "v2_b09_p009",
+      "split": "train",
+      "scenario_family": "b09_ankara_children_library",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Children's librarian who organizes story hours, married, enjoys hiking."
+    },
+    {
+      "profile_id": "v2_b09_p010",
+      "split": "train",
+      "scenario_family": "b09_izmir_greek_neighbor",
+      "period_focus": "1950s–1990s",
+      "setting_prompt": "Izmir, Buca",
+      "profile_brief": "Elderly woman remembering her childhood neighbor and the old Buca mansions; told by a caregiver."
+    },
+    {
+      "profile_id": "v2_b09_p011",
+      "split": "train",
+      "scenario_family": "b09_trabzon_bakery_abroad",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Trabzon and Germany",
+      "profile_brief": "Baker who worked in Germany for twenty years and returned to open a bakery in his village."
+    },
+    {
+      "profile_id": "v2_b09_p012",
+      "split": "train",
+      "scenario_family": "b09_diyarbakir_watermelon",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Diyarbakır",
+      "profile_brief": "Watermelon farmer on the Tigris banks, father of six, plays the def."
+    },
+    {
+      "profile_id": "v2_b09_p013",
+      "split": "train",
+      "scenario_family": "b09_canakkale_ceramic_tour",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Çanakkale",
+      "profile_brief": "History teacher who leads battlefield tours for students, married, makes ceramic plates."
+    },
+    {
+      "profile_id": "v2_b09_p014",
+      "split": "train",
+      "scenario_family": "b09_mugla_honey_cart",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Muğla",
+      "profile_brief": "Pine honey producer who sells at roadside stalls, married, enjoys dancing zeybek."
+    },
+    {
+      "profile_id": "v2_b09_p015",
+      "split": "train",
+      "scenario_family": "b09_eskisehir_tram_kid",
+      "period_focus": "2000s–2010s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "Childhood memories of a boy who grew up near the Porsuk river, now a civil engineer."
+    },
+    {
+      "profile_id": "v2_b09_p016",
+      "split": "train",
+      "scenario_family": "b09_antakya_church_guide",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Antakya",
+      "profile_brief": "Tour guide at historic sites, single, collects old coins, cooks Antakya dishes."
+    },
+    {
+      "profile_id": "v2_b09_p017",
+      "split": "train",
+      "scenario_family": "b09_sivas_hot_spring",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Sivas, Kangal",
+      "profile_brief": "Spa attendant at a hot spring, married, two children, keeps chickens."
+    },
+    {
+      "profile_id": "v2_b09_p018",
+      "split": "train",
+      "scenario_family": "b09_bodrum_dj",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Bodrum and Istanbul",
+      "profile_brief": "Club DJ turned music producer, single, cooks Aegean dishes for friends."
+    },
+    {
+      "profile_id": "v2_b09_p019",
+      "split": "train",
+      "scenario_family": "b09_erzurum_carpet_repair",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Erzurum",
+      "profile_brief": "Carpet repairer who runs a small shop, married, enjoys ice fishing."
+    },
+    {
+      "profile_id": "v2_b09_p020",
+      "split": "train",
+      "scenario_family": "b09_istanbul_grandma_cats",
+      "period_focus": "1960s–2020s",
+      "setting_prompt": "Istanbul, Cihangir",
+      "profile_brief": "Elderly woman who feeds the street cats of her neighborhood; told by her neighbor."
+    }
+  ]
+}
