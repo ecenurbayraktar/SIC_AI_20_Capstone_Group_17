@@ -1,0 +1,4 @@
+# Dataset bundles are hashed byte-for-byte in their manifests; never convert line endings.
+data/synthetic/work/** -text
+data/synthetic/v2/** -text
+data/synthetic/v2_splits/** -text
