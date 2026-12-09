@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "namespace": "t02",
+  "method": "Curated fictional profile briefs for batch t02.",
+  "profiles": [
+    {
+      "profile_id": "v2_t02_p001",
+      "split": "test",
+      "scenario_family": "t02_tu_motorbike_tour",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara and Anatolian roads",
+      "profile_brief": "Accountant who takes long motorcycle trips on holidays, single, cooks camp meals."
+    },
+    {
+      "profile_id": "v2_t02_p002",
+      "split": "test",
+      "scenario_family": "t02_tu_olive_oil_taster",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ayvalık and Aegean",
+      "profile_brief": "Olive oil taster at a cooperative, married, two children, plays the mandolin."
+    },
+    {
+      "profile_id": "v2_t02_p003",
+      "split": "test",
+      "scenario_family": "t02_tu_konya_chef_abroad",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Konya and London",
+      "profile_brief": "Turkish chef who runs a small restaurant in London, single, runs marathons."
+    },
+    {
+      "profile_id": "v2_t02_p004",
+      "split": "test",
+      "scenario_family": "t02_tu_rafting_guide",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Rize, Çamlıhemşin and Fırtına valley",
+      "profile_brief": "Rafting guide who runs a family guesthouse in winter, married."
+    },
+    {
+      "profile_id": "v2_t02_p005",
+      "split": "test",
+      "scenario_family": "t02_tu_istanbul_spice_shop",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Istanbul, Egyptian Bazaar",
+      "profile_brief": "Spice merchant at the old bazaar, widower, two sons, collects old scales."
+    },
+    {
+      "profile_id": "v2_t02_p006",
+      "split": "test",
+      "scenario_family": "t02_tu_ski_jump_coach",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Erzurum",
+      "profile_brief": "Ski jumping coach at a youth club, partnered, enjoys cooking Erzurum dishes."
+    },
+    {
+      "profile_id": "v2_t02_p007",
+      "split": "test",
+      "scenario_family": "t02_tu_nomad_beekeeper_couple",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Muğla to Ardahan migratory route",
+      "profile_brief": "Couple who move their beehives across Turkey; written by the wife."
+    },
+    {
+      "profile_id": "v2_t02_p008",
+      "split": "test",
+      "scenario_family": "t02_tu_bike_mechanic_girl",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir, Karşıyaka",
+      "profile_brief": "Young woman who runs a bicycle repair shop, single, rides with a cycling club."
+    },
+    {
+      "profile_id": "v2_t02_p009",
+      "split": "test",
+      "scenario_family": "t02_tu_cappadocia_pottery",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Nevşehir, Avanos",
+      "profile_brief": "Potter from a family of potters, father of three, sings folk songs."
+    },
+    {
+      "profile_id": "v2_t02_p010",
+      "split": "test",
+      "scenario_family": "t02_tu_retired_pilot",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Istanbul and international routes",
+      "profile_brief": "Retired airline captain who builds model airplanes, married, three grandchildren."
+    },
+    {
+      "profile_id": "v2_t02_p011",
+      "split": "test",
+      "scenario_family": "t02_tu_artvin_honey_kid",
+      "period_focus": "2000s–2010s",
+      "setting_prompt": "Artvin, Macahel",
+      "profile_brief": "Childhood memories of a girl in a beekeeping village, now a forestry engineer."
+    },
+    {
+      "profile_id": "v2_t02_p012",
+      "split": "test",
+      "scenario_family": "t02_tu_ankara_choir_retiree",
+      "period_focus": "1960s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Retired schoolteacher who sings in a seniors' choir and travels with them, widow."
+    },
+    {
+      "profile_id": "v2_t02_p013",
+      "split": "test",
+      "scenario_family": "t02_tu_trabzon_fish_auction",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Trabzon",
+      "profile_brief": "Fish auctioneer at the harbor, married, two sons, plays the kemençe."
+    },
+    {
+      "profile_id": "v2_t02_p014",
+      "split": "test",
+      "scenario_family": "t02_tu_hiking_doctor",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul and mountain trails",
+      "profile_brief": "Emergency doctor who hikes long-distance trails, single, bakes bread."
+    },
+    {
+      "profile_id": "v2_t02_p015",
+      "split": "test",
+      "scenario_family": "t02_tu_kayseri_pastirma_family",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Kayseri",
+      "profile_brief": "Third-generation pastırma maker, married, one daughter, enjoys horseback riding."
+    },
+    {
+      "profile_id": "v2_t02_p016",
+      "split": "test",
+      "scenario_family": "t02_tu_marmaris_yacht_cook",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Marmaris and Greek islands",
+      "profile_brief": "Cook on a chartered yacht in summer, studies culinary arts in winter."
+    },
+    {
+      "profile_id": "v2_t02_p017",
+      "split": "test",
+      "scenario_family": "t02_tu_bursa_old_tram_kid",
+      "period_focus": "1950s–1970s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Elderly man recalling childhood in Bursa; notes by a caregiver."
+    }
+  ]
+}
