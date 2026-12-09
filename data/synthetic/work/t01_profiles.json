@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "namespace": "t01",
+  "method": "Curated fictional profile briefs for batch t01.",
+  "profiles": [
+    {
+      "profile_id": "v2_t01_p001",
+      "split": "test",
+      "scenario_family": "t01_ts_caregiver_notes_hayri",
+      "period_focus": "1940s–2020s",
+      "setting_prompt": "Care home in Eskişehir; previously Afyon villages",
+      "profile_brief": "Notes by a caregiver about a ninety-year-old former shepherd and carter."
+    },
+    {
+      "profile_id": "v2_t01_p002",
+      "split": "test",
+      "scenario_family": "t01_ts_metro_busker",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Street musician who plays the accordion in metro passages; studies music education part-time."
+    },
+    {
+      "profile_id": "v2_t01_p003",
+      "split": "test",
+      "scenario_family": "t01_ts_hatay_border_trucker_wife",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Hatay, Reyhanlı",
+      "profile_brief": "Wife of a long-haul truck driver who runs a home bakery; written in her own voice."
+    },
+    {
+      "profile_id": "v2_t01_p004",
+      "split": "test",
+      "scenario_family": "t01_ts_ankara_sign_language",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Sign language interpreter at a hospital, married to a Deaf partner, does pottery."
+    },
+    {
+      "profile_id": "v2_t01_p005",
+      "split": "test",
+      "scenario_family": "t01_ts_mut_shepherd_girl",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Mersin, Mut",
+      "profile_brief": "Woman who grew up in a Yörük family migrating between plateau and coast; told to her grandson."
+    },
+    {
+      "profile_id": "v2_t01_p006",
+      "split": "test",
+      "scenario_family": "t01_ts_izmir_startup",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Co-founder of a small app startup for farmers, lives with a partner, sails at weekends."
+    },
+    {
+      "profile_id": "v2_t01_p007",
+      "split": "test",
+      "scenario_family": "t01_ts_kars_cheese_boy",
+      "period_focus": "1990s–2010s",
+      "setting_prompt": "Kars, Boğatepe",
+      "profile_brief": "Childhood of a boy in a cheese-making village, now a chef in Istanbul."
+    },
+    {
+      "profile_id": "v2_t01_p008",
+      "split": "test",
+      "scenario_family": "t01_ts_bursa_wedding_planner",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Wedding planner who used to be a florist, divorced, one teenage son, plays tennis."
+    },
+    {
+      "profile_id": "v2_t01_p009",
+      "split": "test",
+      "scenario_family": "t01_ts_aksaray_salt_road",
+      "period_focus": "1950s–1980s",
+      "setting_prompt": "Aksaray villages",
+      "profile_brief": "Grandfather who collected salt from the lake and traded it by donkey; told by his grandson."
+    },
+    {
+      "profile_id": "v2_t01_p010",
+      "split": "test",
+      "scenario_family": "t01_ts_trabzon_nurse_abroad",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Trabzon and Germany",
+      "profile_brief": "Nurse who worked in a German hospital and returned home; married, two children."
+    },
+    {
+      "profile_id": "v2_t01_p011",
+      "split": "test",
+      "scenario_family": "t01_ts_mugla_carpenter_daughter",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Muğla, Milas",
+      "profile_brief": "Woman who took over her father's carpentry shop, married, one son, kayaks."
+    },
+    {
+      "profile_id": "v2_t01_p012",
+      "split": "test",
+      "scenario_family": "t01_ts_van_cat_breeder",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Van",
+      "profile_brief": "Veterinarian at the Van cat research center, married, enjoys breakfast culture and photography."
+    },
+    {
+      "profile_id": "v2_t01_p013",
+      "split": "test",
+      "scenario_family": "t01_ts_bilecik_silk_road",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Bilecik, Osmaneli",
+      "profile_brief": "Train station master on the Istanbul–Ankara line, married, three children, grows quinces."
+    },
+    {
+      "profile_id": "v2_t01_p014",
+      "split": "test",
+      "scenario_family": "t01_ts_istanbul_dubbing_actor",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Voice actor who dubs cartoons, married, one daughter, plays chess."
+    },
+    {
+      "profile_id": "v2_t01_p015",
+      "split": "test",
+      "scenario_family": "t01_ts_samandag_turtles",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Hatay, Samandağ",
+      "profile_brief": "Biology student volunteering at a sea turtle rescue center, lives with grandparents."
+    },
+    {
+      "profile_id": "v2_t01_p016",
+      "split": "test",
+      "scenario_family": "t01_ts_yozgat_cooperative_women",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Yozgat",
+      "profile_brief": "Woman who founded a village women's cooperative making tarhana, married, four children."
+    },
+    {
+      "profile_id": "v2_t01_p017",
+      "split": "test",
+      "scenario_family": "t01_ts_edremit_olive_kid",
+      "period_focus": "2000s–2010s",
+      "setting_prompt": "Balıkesir, Edremit",
+      "profile_brief": "Childhood memories of a girl helping with the olive harvest, now a university student."
+    }
+  ]
+}
