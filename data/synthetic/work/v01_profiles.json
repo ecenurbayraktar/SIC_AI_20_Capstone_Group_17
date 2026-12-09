@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "namespace": "v01",
+  "method": "Curated fictional profile briefs for batch v01.",
+  "profiles": [
+    {
+      "profile_id": "v2_v01_p001",
+      "split": "validation",
+      "scenario_family": "v01_va_lighthouse_road",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Kastamonu coast, İnebolu",
+      "profile_brief": "Retired coastal road maintenance worker, married, keeps a small vegetable plot and fishes from rocks."
+    },
+    {
+      "profile_id": "v2_v01_p002",
+      "split": "validation",
+      "scenario_family": "v01_va_gym_teacher",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara and Bolu",
+      "profile_brief": "Physical education teacher who coaches a girls' handball team, married, one son."
+    },
+    {
+      "profile_id": "v2_v01_p003",
+      "split": "validation",
+      "scenario_family": "v01_va_kurdish_wedding_cook",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Şırnak and Cizre",
+      "profile_brief": "Wedding cook who prepares meals for hundreds of guests, father of seven."
+    },
+    {
+      "profile_id": "v2_v01_p004",
+      "split": "validation",
+      "scenario_family": "v01_va_robot_club",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul, Kartal",
+      "profile_brief": "High school student in a robotics club, lives with parents and grandfather, cooks breakfast on weekends."
+    },
+    {
+      "profile_id": "v2_v01_p005",
+      "split": "validation",
+      "scenario_family": "v01_va_hemp_weaver",
+      "period_focus": "1950s–1990s",
+      "setting_prompt": "Kastamonu and Taşköprü",
+      "profile_brief": "Woman who wove hemp cloth and garlic braids for the market; told by her granddaughter."
+    },
+    {
+      "profile_id": "v2_v01_p006",
+      "split": "validation",
+      "scenario_family": "v01_va_subtitle_translator",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Freelance subtitle translator, lives with a partner and two cats, plays the cello."
+    },
+    {
+      "profile_id": "v2_v01_p007",
+      "split": "validation",
+      "scenario_family": "v01_va_kilis_olive_press",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Kilis",
+      "profile_brief": "Olive press operator and father of five, later a neighborhood elder."
+    },
+    {
+      "profile_id": "v2_v01_p008",
+      "split": "validation",
+      "scenario_family": "v01_va_ski_lift",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Kayseri, Erciyes",
+      "profile_brief": "Ski lift operator who repairs snowmobiles, single, plays darts at a mountain café."
+    },
+    {
+      "profile_id": "v2_v01_p009",
+      "split": "validation",
+      "scenario_family": "v01_va_samsun_port_crane",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Samsun port",
+      "profile_brief": "Port crane operator, married, three children, raises ducks in his yard."
+    },
+    {
+      "profile_id": "v2_v01_p010",
+      "split": "validation",
+      "scenario_family": "v01_va_kars_kaz_festival",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Kars",
+      "profile_brief": "Primary school teacher who organizes a village goose festival, married, plays the kaval."
+    },
+    {
+      "profile_id": "v2_v01_p011",
+      "split": "validation",
+      "scenario_family": "v01_va_audio_engineer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Sound engineer at a recording studio, single, cooks Black Sea dishes from his mother."
+    },
+    {
+      "profile_id": "v2_v01_p012",
+      "split": "validation",
+      "scenario_family": "v01_va_bandirma_chicken",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Balıkesir, Bandırma",
+      "profile_brief": "Poultry factory shift manager, married, two daughters, plays chess at the cultural center."
+    },
+    {
+      "profile_id": "v2_v01_p013",
+      "split": "validation",
+      "scenario_family": "v01_va_teacher_retired_poet",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Malatya and Elazığ",
+      "profile_brief": "Retired primary teacher who writes poems for grandchildren; told by his granddaughter."
+    },
+    {
+      "profile_id": "v2_v01_p014",
+      "split": "validation",
+      "scenario_family": "v01_va_fethiye_paraglide",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Fethiye, Ölüdeniz",
+      "profile_brief": "Paragliding pilot who takes tourists on tandem flights, partnered, cooks seafood."
+    },
+    {
+      "profile_id": "v2_v01_p015",
+      "split": "validation",
+      "scenario_family": "v01_va_ardahan_cheese_coop",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ardahan and Göle",
+      "profile_brief": "Dairy cooperative manager who makes kaşar cheese, married, one son."
+    },
+    {
+      "profile_id": "v2_v01_p016",
+      "split": "validation",
+      "scenario_family": "v01_va_lodos_ferry_wife",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Istanbul, Üsküdar",
+      "profile_brief": "Woman married to a ferry captain, raised four children by the shore; told in her own words."
+    },
+    {
+      "profile_id": "v2_v01_p017",
+      "split": "validation",
+      "scenario_family": "v01_va_beekeeping_student",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Muğla and Bursa",
+      "profile_brief": "Veterinary student who keeps bees with her uncle in summer, plays basketball."
+    },
+    {
+      "profile_id": "v2_v01_p018",
+      "split": "validation",
+      "scenario_family": "v01_va_hakkari_road_builder",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Hakkari",
+      "profile_brief": "Road construction foreman who built mountain roads, father of three, keeps a garden."
+    },
+    {
+      "profile_id": "v2_v01_p019",
+      "split": "validation",
+      "scenario_family": "v01_va_tea_house_owner",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Rize and Trabzon",
+      "profile_brief": "Tea house owner in a market, widower, enjoys playing okey with old friends."
+    },
+    {
+      "profile_id": "v2_v01_p020",
+      "split": "validation",
+      "scenario_family": "v01_va_bursa_tram_mechanic",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Tram maintenance mechanic, married, one daughter, cooks İskender for family on Sundays."
+    },
+    {
+      "profile_id": "v2_v01_p021",
+      "split": "validation",
+      "scenario_family": "v01_va_izmir_lab_chemist",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Water quality chemist at a municipal lab, single, practices kayaking."
+    },
+    {
+      "profile_id": "v2_v01_p022",
+      "split": "validation",
+      "scenario_family": "v01_va_konya_bread_kid",
+      "period_focus": "2000s–2010s",
+      "setting_prompt": "Konya",
+      "profile_brief": "Childhood memories of a boy who delivered bread for his father's bakery, now a software tester."
+    }
+  ]
+}
