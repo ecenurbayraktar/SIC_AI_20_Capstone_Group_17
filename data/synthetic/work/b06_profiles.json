@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b06",
+  "method": "Curated fictional profile briefs for batch b06.",
+  "profiles": [
+    {
+      "profile_id": "v2_b06_p001",
+      "split": "train",
+      "scenario_family": "b06_hatay_bus_route",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Hatay and southern highways",
+      "profile_brief": "Intercity bus host who later opened a roadside tea garden; married, two sons."
+    },
+    {
+      "profile_id": "v2_b06_p002",
+      "split": "train",
+      "scenario_family": "b06_ice_rink_coach",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Erzurum and Ankara",
+      "profile_brief": "Figure skating coach for children, divorced, one daughter, bakes bread at weekends."
+    },
+    {
+      "profile_id": "v2_b06_p003",
+      "split": "train",
+      "scenario_family": "b06_sinop_prison_guide",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Sinop",
+      "profile_brief": "Museum guide at a historic prison turned museum, single, collects sea glass."
+    },
+    {
+      "profile_id": "v2_b06_p004",
+      "split": "train",
+      "scenario_family": "b06_salt_lake_trucker",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Aksaray and Tuz Gölü",
+      "profile_brief": "Salt factory forklift operator who paints landscapes, married, a son in high school."
+    },
+    {
+      "profile_id": "v2_b06_p005",
+      "split": "train",
+      "scenario_family": "b06_ferry_cafeteria",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Izmir Gulf ferries",
+      "profile_brief": "Ferry cafeteria worker studying for a tourism degree, lives with her grandmother."
+    },
+    {
+      "profile_id": "v2_b06_p006",
+      "split": "train",
+      "scenario_family": "b06_batman_oil",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Batman",
+      "profile_brief": "Oil refinery worker who plays the kaval and grows pomegranates, father of four."
+    },
+    {
+      "profile_id": "v2_b06_p007",
+      "split": "train",
+      "scenario_family": "b06_balikesir_cheese_bus",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Balıkesir villages",
+      "profile_brief": "Woman who sold homemade cheese at the town market, later moved to the city; told by her daughter."
+    },
+    {
+      "profile_id": "v2_b06_p008",
+      "split": "train",
+      "scenario_family": "b06_denizli_rooster",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Denizli villages",
+      "profile_brief": "Poultry farmer who breeds Denizli roosters, married, plays football with his grandsons."
+    },
+    {
+      "profile_id": "v2_b06_p009",
+      "split": "train",
+      "scenario_family": "b06_trabzon_tailor_girl",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Trabzon and Istanbul",
+      "profile_brief": "Young woman who left a village tailor's shop to study in Istanbul, works at a publishing house."
+    },
+    {
+      "profile_id": "v2_b06_p010",
+      "split": "train",
+      "scenario_family": "b06_adana_cotton_gin",
+      "period_focus": "1970s–2000s",
+      "setting_prompt": "Adana",
+      "profile_brief": "Cotton gin foreman, later a neighborhood coffeehouse owner, widower."
+    },
+    {
+      "profile_id": "v2_b06_p011",
+      "split": "train",
+      "scenario_family": "b06_antarctic_researcher",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul and polar research trips",
+      "profile_brief": "Climate scientist who joined a polar expedition, married, enjoys knitting."
+    },
+    {
+      "profile_id": "v2_b06_p012",
+      "split": "train",
+      "scenario_family": "b06_garden_allotment",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Retired civil servant with a municipal allotment garden, married, writes short poems."
+    },
+    {
+      "profile_id": "v2_b06_p013",
+      "split": "train",
+      "scenario_family": "b06_konya_whirling",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Konya",
+      "profile_brief": "Ceramic tile restorer at historic mosques, single, enjoys hiking and cooking for friends."
+    },
+    {
+      "profile_id": "v2_b06_p014",
+      "split": "train",
+      "scenario_family": "b06_aydin_figs",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Aydın villages",
+      "profile_brief": "Fig farmer, mother of three, later learned to drive at sixty."
+    },
+    {
+      "profile_id": "v2_b06_p015",
+      "split": "train",
+      "scenario_family": "b06_malatya_wrestler",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Malatya and Kırkpınar",
+      "profile_brief": "Amateur oil wrestler and apricot trader, married, one daughter."
+    },
+    {
+      "profile_id": "v2_b06_p016",
+      "split": "train",
+      "scenario_family": "b06_rize_teacher_couple",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Rize and Ankara",
+      "profile_brief": "Married couple of teachers; written by the wife who teaches chemistry."
+    },
+    {
+      "profile_id": "v2_b06_p017",
+      "split": "train",
+      "scenario_family": "b06_kayseri_furniture",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Kayseri",
+      "profile_brief": "Furniture workshop owner who started as an apprentice, married, plays the violin."
+    },
+    {
+      "profile_id": "v2_b06_p018",
+      "split": "train",
+      "scenario_family": "b06_bozcaada_vineyard",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Bozcaada",
+      "profile_brief": "Vineyard worker turned small grocery owner, single father of a son."
+    },
+    {
+      "profile_id": "v2_b06_p019",
+      "split": "train",
+      "scenario_family": "b06_erzincan_mountain_post",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Erzincan and mountain villages",
+      "profile_brief": "Forest ranger who planted trees, father of three, keeps a herbarium."
+    },
+    {
+      "profile_id": "v2_b06_p020",
+      "split": "train",
+      "scenario_family": "b06_istanbul_sim_seller",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Istanbul, Eminönü",
+      "profile_brief": "Simit seller who later opened a bakery, married, enjoys fishing from Galata Bridge."
+    }
+  ]
+}

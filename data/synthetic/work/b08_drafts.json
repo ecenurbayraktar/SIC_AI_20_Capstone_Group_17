@@ -1,0 +1,1115 @@
+{
+  "drafts": [
+    {
+      "draft_id": "p001_e01",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e01",
+      "memory_text": "Kooperatifin mutfağında ilk sezon siparişler beklediğimizden fazla geldi. Üç kadın gece yarısına kadar balık temizleyip kavanozlara dizdik. Sabah ilk kamyon yüklenirken muhtar gelip bize bir tepsi pişi getirdi. O tepsiyi ayakta, kavanozların arasında bitirdik.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p001_e02",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e02",
+      "memory_text": "Kooperatif adına Ankara'daki bir yöresel ürün fuarına gittim. Standımızda Amasra salatası yapıp ziyaretçilere ikram ettik, kabak çiçeği dolmasının tabağı bir saatte bitti. Akşam otelde yorgunluktan ayakkabılarımı çıkarmadan uyuyakaldım. Ertesi sabah bir lokanta sahibi standa gelip yüz kavanoz sipariş verdi.",
+      "labels": [
+        "FOOD",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p001_e03",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e03",
+      "memory_text": "Oğullarım küçükken pazar sabahları mutfakta bana yardım ederdi. Büyüğü hamsileri sayar, küçüğü mısır ununu tabağa dökerdi. Kahvaltıda kendi kızarttıkları balığı babalarına gururla ikram ederlerdi.",
+      "labels": [
+        "FAMILY",
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p001_e04",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e04",
+      "memory_text": "Köy düğünlerinde türkü söylerim. Geçen yaz gelin benden kendi annesinin en sevdiği türküyü istedi.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p001_e05",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e05",
+      "memory_text": "Bir bahar Safranbolu'ya günübirlik gittik. Çarşının taş sokaklarında yürürken bir demirci ustası bize çekicini tutturdu.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p001_e06",
+      "profile_id": "v2_b08_p001",
+      "scenario_id": "b08_amasra_cooperative_e06",
+      "memory_text": "Bir sabah limanın üstünde çift gökkuşağı belirdi, balıkçılar teknelerden fotoğraf çekti.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p002_e01",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e01",
+      "memory_text": "Tramvayı sürerken bir sabah raylara bir köpek çıktı. Fren yaptım, köpek yavaşça yürüyüp kenara geçti. Yolcuların hepsi alkışladı, ben de anonsla onlara bekledikleri için teşekkür ettim.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p002_e02",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e02",
+      "memory_text": "Hafta sonları okçuluk kulübüne gidiyorum. İlk kez hedefin tam ortasına vurduğumda yanımdaki çocuk benden daha yüksek sesle bağırdı.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p002_e03",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e03",
+      "memory_text": "Bir okçuluk yarışması için Konya'ya gittim. Sabah rüzgâr sertti, oklarım sürekli sola kaydı. Öğleden sonra rüzgâr dinince puanlarım yükseldi, dönerken otobüste madalyamı kızımın fotoğrafının yanına koydum.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p002_e04",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e04",
+      "memory_text": "Kızım tramvaya ilk bindiğinde kabinin camına yapıştı, beni görünce el salladı.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p002_e05",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e05",
+      "memory_text": "Eşimle her pazar Kemeraltı'nda kumru yeriz. Kızım sucuklu olanı ister, eşim kaşarlı. Ben de ikisinden birer ısırık alıp kendi kumrumu en sona bırakırım.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p002_e06",
+      "profile_id": "v2_b08_p002",
+      "scenario_id": "b08_izmir_tram_driver_e06",
+      "memory_text": "Bir gece son seferde tramvayın içinde tek yolcu olarak bir baykuş vardı, durakta uçup gitti.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p003_e01",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e01",
+      "memory_text": "Baraj gölünde feribot kaptanıyken bir kış sabahı sis o kadar yoğundu ki karşı kıyıyı göremedim. Pusulayla yavaş yavaş ilerledim. Yanaşırken bir yolcu ağlayarak bana sarıldı, hastaneye yetişmesi gerekiyormuş.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p003_e02",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e02",
+      "memory_text": "Feribot yerine bir bayram çocuklarımla arabayla Rumkale'ye gittik. Kalenin surlarından Fırat'a bakarken çocuklarım baraj kurulmadan önceki köyümüzü sordu, ben de evimizin olduğu kıyıyı parmağımla gösterdim.",
+      "labels": [
+        "TRAVEL",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p003_e03",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e03",
+      "memory_text": "Fıstık hasadında taze fıstığı kabuğuyla haşlayıp yerdik, parmaklarımız günlerce kırmızı kalırdı.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p003_e04",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e04",
+      "memory_text": "Eşim fıstıklı kömbe yapardı. Hamuru kalıplara basarken çocuklar sırayla desen seçerdi. Bayram sabahı her çocuk kendi desenli kömbesini bulmak için tepsiyi karıştırırdı.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p003_e05",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e05",
+      "memory_text": "Feribotun kıç tarafında olta sallarım. Bir keresinde sazan tuttum, yolcular ellerindeki çayı bırakıp izledi.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p003_e06",
+      "profile_id": "v2_b08_p003",
+      "scenario_id": "b08_kahta_ferryman_e06",
+      "memory_text": "Bir yaz gecesi gölün üstünde yüzlerce ateşböceği uçuştu.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p004_e01",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e01",
+      "memory_text": "Staj yaptığım hastanede ilk kez bir hastaya serum taktım. Elim titredi, hemşire hanım arkamda durup sessizce bekledi. Serum doğru akınca hasta bana dönüp ellerimin şanslı olduğunu söyledi. O akşam yurtta arkadaşlarıma serum torbasının nasıl asıldığını yastıkla gösterdim.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p004_e02",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e02",
+      "memory_text": "Üniversite kürek takımıyla bir yarış için Eğirdir gölüne gittik. Sabah sis kalkmadan suya indik, kürekleri aynı anda çekmek için birbirimize bağırdık. Üçüncü olduk, akşam göl kenarında balık ekmek yedik. Gece otobüste kürek çekerken nasır tutan avuçlarımızı birbirimize gösterdik.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p004_e03",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e03",
+      "memory_text": "Teyzem her sınav sabahı bana tuzlu kurabiye yapar, kapıdan çıkarken çantama koyar.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p004_e04",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e04",
+      "memory_text": "Yurtta arkadaşlarla kısır yaptık. Bulguru sıcak suyla ıslatmayı unuttuk, sonra salçayı eklediğimizde hâlâ kıtır kıtırdı.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p004_e05",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e05",
+      "memory_text": "Bir yaz tatilinde arkadaşlarla Kaz Dağları'na kamp yapmaya gittik. Gece çadırın önünde otururken gökyüzünde saymakla bitmeyecek kadar yıldız vardı.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p004_e06",
+      "profile_id": "v2_b08_p004",
+      "scenario_id": "b08_kocaeli_nurse_student_e06",
+      "memory_text": "Eczanenin önünde bir öğle bir kadın elindeki kavanozla kaplumbağasını gezdiriyordu.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p005_e01",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e01",
+      "memory_text": "Dedem bakırcıydı. Tencereleri çekiçle döverken çıkan sesi bir şarkının ritmi gibi tutar, çıraklarına da öyle öğretirmiş. Bir sabah bir tencereyi yanlış dövüp delmiş, sonra o delikten bir kepçe yapmış. O kepçe hâlâ babaannemin mutfağında asılı.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p005_e02",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e02",
+      "memory_text": "Dedem Harput türkülerini bağlamayla çalardı. Bayram akşamları bütün aile onun etrafına toplanır, bir türküyü üç kez tekrar ettirirdik.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p005_e03",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e03",
+      "memory_text": "Babaannem Harput köftesini dedem için her cuma yapardı. Köfteleri yoğururken dedem yanına oturup türkü söylerdi. Köfteler pişince ilk tabağı ona götürmek bana düşerdi.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p005_e04",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e04",
+      "memory_text": "Dedem gençliğinde bakır kaplarını satmak için Malatya'ya kadar yürüyerek gitmiş. Yol iki gün sürmüş, gece bir hanın avlusunda uyumuş.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p005_e05",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e05",
+      "memory_text": "Dedem bana çekiç tutmayı öğretirken parmağıma vurdum, ağlamadım. Dedem bunu bütün aileye anlattı.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p005_e06",
+      "profile_id": "v2_b08_p005",
+      "scenario_id": "b08_elazig_harput_e06",
+      "memory_text": "Harput'ta bir kış sabahı kale duvarlarının üstünde bir kartal oturuyordu.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p006_e01",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e01",
+      "memory_text": "Otelin mutfağında ilk gün şef bana soğan doğrattı. Kırk soğanı bitirdiğimde gözlerimden yaşlar akıyordu. Şef soğanların boyuna bakıp yarın patlıcana geçebileceğimi söyledi.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p006_e02",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e02",
+      "memory_text": "Mengen pilavını tavuk suyunda pişirip üstüne tereyağında kavrulmuş badem eklerim.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p006_e03",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e03",
+      "memory_text": "Bir yemek yarışması için Gaziantep'e gittim. Mutfakta yanımdaki aşçı benim tencerelerimden birini kullanmak istedi, birlikte paylaştık. Yarışmada üçüncü oldum, dönüşte çantamda bir kilo antep fıstığı vardı.",
+      "labels": [
+        "CAREER",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p006_e04",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e04",
+      "memory_text": "Kış izinlerimde dağ kayağı yapıyorum. Bir sabah Abant'ın üstündeki tepeye kayaklarla tırmandım, göl aşağıda donmuş bir ayna gibi duruyordu.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p006_e05",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e05",
+      "memory_text": "Annem beni aşçılık okuluna kaydettirirken babam kızmıştı. İlk maaşımla ona en sevdiği yemeği yaptım, tabağını sildi.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p006_e06",
+      "profile_id": "v2_b08_p006",
+      "scenario_id": "b08_bolu_cook_school_e06",
+      "memory_text": "Otelin camından bir gece kar yağışının sokak lambasının ışığında dans ettiğini izledim.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p007_e01",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e01",
+      "memory_text": "Muş lalesini korumak için köylülerle toplantı yaptım. İlk toplantıya sadece üç kişi geldi. Ertesi bahar lalelerin açtığı tarlaya bütün köyü götürdüm, bir yıl sonra toplantı salonu doldu.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p007_e02",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e02",
+      "memory_text": "Bir çalıştay için Hollanda'ya gittim. Lale bahçelerini gezerken orada yetişen çeşitlerin bazılarının atalarının Anadolu'dan geldiğini öğrendim. Dönünce köylülere bu hikâyeyi anlattım, gözleri parladı.",
+      "labels": [
+        "TRAVEL",
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p007_e03",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e03",
+      "memory_text": "Üç çocuğum her bahar benimle tarlaya gelir. En küçüğü laleleri sayar, kaç tane olduğunu deftere yazar.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p007_e04",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e04",
+      "memory_text": "Muş'un köftesini annem bulgurla yapardı. İçine kıyma ve ceviz koyup büyük toplar halinde yuvarlardı.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p007_e05",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e05",
+      "memory_text": "Boş zamanlarımda yaban çiçeklerinin fotoğrafını çekerim, bir kitap hazırlıyorum.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p007_e06",
+      "profile_id": "v2_b08_p007",
+      "scenario_id": "b08_mus_tulips_e06",
+      "memory_text": "Ovada bir sabah sis kalkınca lale tarlası kırmızı bir göl gibi göründü.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p008_e01",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e01",
+      "memory_text": "Annem Tekel fabrikasında tütün yapraklarını ayırırdı. Bir vardiyada ustabaşı onu yaprak kalitesini en iyi ayıran işçi seçmiş. O yıl ona küçük bir ikramiye vermişler, annem bütün parayla bize kış montu almış. O montları yıllarca kardeşlerimiz sırayla giydi.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p008_e02",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e02",
+      "memory_text": "Annem fabrikadan dönerken bize mutlaka bir parça şeker getirirdi. Cebinden çıkardığında tütün kokardı ama biz yine de yerdik.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p008_e03",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e03",
+      "memory_text": "Annem bayramdan önce bütün komşularla birlikte Bafra pidesi yapardı. Hamuru uzun ve ince açar, kıymayı içine sarıp kenarlarını büküp kapatırdı. Pideler fırından çıkınca ilk dilimi bana keserdi.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p008_e04",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e04",
+      "memory_text": "Annem ilk kez otobüsle İstanbul'a gittiğinde Kapalıçarşı'da kayboldu. Bir halıcı onu kızının yanına kadar götürmüş.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p008_e05",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e05",
+      "memory_text": "Annem terzi dükkânını kapattıktan sonra da nakış işlemeye devam etti.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p008_e06",
+      "profile_id": "v2_b08_p008",
+      "scenario_id": "b08_samsun_tobacco_woman_e06",
+      "memory_text": "Fabrikanın bahçesinde bir sonbahar bütün akasyalar aynı gün sarardı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p009_e01",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e01",
+      "memory_text": "Üzüm kurutma tesisinde nem ölçerken bir partinin fazla nemli olduğunu gördüm. Patronum teslim etmek istedi, ben itiraz ettim. Üzümleri bir gün daha kurutunca kalite kontrolden ilk seferde geçti. Patronum sonra bana yeni bir nem ölçer aldı.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p009_e02",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e02",
+      "memory_text": "Amatör futbol kulübümüzün saymanıyım. Her maçtan sonra hasılatı sayarken bir yandan da futbolcuların kramplarını sayarım.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p009_e03",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e03",
+      "memory_text": "Mesir macununu bir kez evde yapmayı denedim. Kırk bir baharatın yarısını bulabildim, yine de tadı güzel oldu.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p009_e04",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e04",
+      "memory_text": "Kulübümüzle bir deplasman maçı için Uşak'a gittik. Yolda otobüsün lastiği patladı, futbolcular dahil herkes inip birlikte değiştirdik. Maçı bir sıfır kazandık, dönüşte kimse uyumadı.",
+      "labels": [
+        "TRAVEL",
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p009_e05",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e05",
+      "memory_text": "Eşimle Mesir şenliğinde tanıştık. O gün ikimiz de havaya atılan macunlardan birini yakalamak için zıplamıştık.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p009_e06",
+      "profile_id": "v2_b08_p009",
+      "scenario_id": "b08_manisa_wrestling_ref_e06",
+      "memory_text": "Bir yaz akşamı Spil Dağı'nın üstünde bulutlar kızıla döndü, bütün şehir balkona çıktı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p010_e01",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e01",
+      "memory_text": "Metroda yeni bir sinyalizasyon sistemini devreye alırken ilk gece trenler birbirine fazla yaklaştı. Sistemi durdurup verileri yeniden inceledik. Sabah ilk sefere kadar hatayı bulduk, kimse bir şey fark etmeden trenler çalıştı. Sabah eve dönünce ayakkabılarımla yatağa uzandım.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p010_e02",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e02",
+      "memory_text": "Çömlek atölyesinde ilk kâsemi çarkta yaptım. Fırından çıkınca bir yanı biraz eğikti, partnerim yine de içine zeytin koyup sofraya koydu.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p010_e03",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e03",
+      "memory_text": "Annemi bir hafta sonu çömlek atölyesine götürdüm. Çamura ilk kez dokununca çocukluğunda köyde tandır sıvadığını anlattı. Kendi kâsesini yaptı, şimdi mutfağında tuzluk olarak kullanıyor.",
+      "labels": [
+        "HOBBY",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p010_e04",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e04",
+      "memory_text": "Partnerimle tatilde Kaş'a gittik. Akşam kayalıklarda oturup gün batımını izlerken bir tekne müziğiyle önümüzden geçti.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p010_e05",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e05",
+      "memory_text": "Ankara tavasını ilk kez evde yaptım. Kuzu etini pirinçle birlikte tepsiye dizdim, fırından çıkınca evin her yeri koku oldu.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p010_e06",
+      "profile_id": "v2_b08_p010",
+      "scenario_id": "b08_ankara_metro_engineer_e06",
+      "memory_text": "Metro tünelinde bir gece ışıklar söndüğünde sadece rayların parladığını gördüm.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p011_e01",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e01",
+      "memory_text": "Halam köyün taş merdivenlerinden her sabah su taşırdı. Ben küçükken arkasından gider, onun yaptığı gibi testimi omzuma koymaya çalışırdım.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p011_e02",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e02",
+      "memory_text": "Halam dokuma tezgâhında yün kilimler dokuyup kasabanın pazarında satardı. Bir gün bir İstanbul tüccarı bütün kilimlerini birden almış. O parayla köyün çeşmesine bir musluk taktırmış.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p011_e03",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e03",
+      "memory_text": "Halamın dut pestili kurutması bütün bir yazı alırdı. Dut şırasını kaynatıp bezlere sürer, damlarda güneşte kurutur, sonra rulo yapardı.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p011_e04",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e04",
+      "memory_text": "Halamla ilk kez Karanlık Kanyon'a gittik. Kayalara oyulmuş tünellerden geçerken elimi bırakmadı. Kanyonun ucunda dururken bana gençliğinde aynı yoldan Eğin'e yürüyerek gittiğini anlattı.",
+      "labels": [
+        "TRAVEL",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p011_e05",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e05",
+      "memory_text": "Halam akşamları yün eğirirken türkü söylerdi, ben de sesine eşlik ederdim.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p011_e06",
+      "profile_id": "v2_b08_p011",
+      "scenario_id": "b08_kemaliye_stairs_e06",
+      "memory_text": "Bir kış gecesi köyün taş merdivenleri buz tuttu, kimse evinden çıkamadı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p012_e01",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e01",
+      "memory_text": "Babam demiryolunda çalışırdı. Bazen beni lokomotifin kabinine bindirir, düdüğü çalmama izin verirdi.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p012_e02",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e02",
+      "memory_text": "Babamla ilk kez Doğu Ekspresi'ne binip Erzurum'a gittik. Yemekli vagonda çay içip pencereden karlı dağları izledik. Babam her istasyonun adını söyleyip orada çalışan arkadaşlarını anlattı. Erzurum'a vardığımızda yorgunluktan babamın kucağında uyuyordum.",
+      "labels": [
+        "TRAVEL",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p012_e03",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e03",
+      "memory_text": "Bilgi işlem teknisyeni olarak ilk işim bir okulun bilgisayar laboratuvarını kurmaktı. Kabloları üç kez yeniden döşedim. Öğrenciler ilk derslerinde bilgisayarları açınca bir alkış koptu.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p012_e04",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e04",
+      "memory_text": "Annem kışın Kars kaşarlı tost yapardı, kaşar uzayınca ucunu bana, kalanını kardeşime verirdi.",
+      "labels": [
+        "FAMILY",
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p012_e05",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e05",
+      "memory_text": "Okulda satranç kulübüne katıldım. İlk turnuvada öğretmenimi yendim, ertesi gün bana yeni bir açılış kitabı getirdi.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p012_e06",
+      "profile_id": "v2_b08_p012",
+      "scenario_id": "b08_kars_train_kid_e06",
+      "memory_text": "Kars'ta bir kış gecesi istasyonun saati dondu, sabah onda kaldığını gördük.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p013_e01",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e01",
+      "memory_text": "Muhasebeciliği bırakıp zeytinyağından sabun yapmaya karar verdiğimde herkes güldü. İlk kalıpları kızımla mutfakta kestik, kenarları eğri çıktı ama pazarda ilk gün yirmi kalıp gitti.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p013_e02",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e02",
+      "memory_text": "Kızım her sabah okula giderken atölyeye uğrar, tezgâhtaki sabunların kokusunu sırayla koklar.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p013_e03",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e03",
+      "memory_text": "Sabahları Cunda'nın koylarında yüzmeye giderim. Bir sabah yüzerken yanımdan bir deniz kaplumbağası geçti, kıyıya çıkınca titredim.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p013_e04",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e04",
+      "memory_text": "Ayvalık tostunu kızım için her cumartesi yaparım. Ekmeğin içine sucuk, kaşar, turşu ve ketçap koyarım, kızım hepsini tek tek sayar.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p013_e05",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e05",
+      "memory_text": "Atölyemi tanıtmak için bir fuarda İzmir'e gittim. Standımın önünde bir yaşlı kadın sabunları kokladı ve gençliğinde aynı kokuyu annesinin evinde duyduğunu söyledi. Akşam fuardan çıkınca Kordon'da yürüyüp denizi seyrettim. Ertesi ay o kadından bir mektup geldi, annesinin sabun tarifini yazmıştı.",
+      "labels": [
+        "TRAVEL",
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p013_e06",
+      "profile_id": "v2_b08_p013",
+      "scenario_id": "b08_ayvalik_olive_soap_e06",
+      "memory_text": "Bir sabah atölyenin önüne bir martı kondu ve kapının önünde bekledi.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p014_e01",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e01",
+      "memory_text": "Yüksekova'daki ilk dersimde öğrenciler İngilizce bir kelime bile bilmiyordu. Sınıfa getirdiğim bir elma ile başladım. Ders sonunda en arkadaki çocuk bana apple diye seslenip elmayı ısırdı.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p014_e02",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e02",
+      "memory_text": "İlk atandığım okula Van'dan minibüsle gittim. Yol karlı dağların arasından geçerken minibüsteki herkes bana nereli olduğumu sordu, inerken biri okulun yolunu gösterdi.",
+      "labels": [
+        "CAREER",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p014_e03",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e03",
+      "memory_text": "Bir öğrencimin annesi bana keledoş ikram etti. Çorbanın içindeki bulgur ve otların tadını hiçbir yerde tatmadım.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p014_e04",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e04",
+      "memory_text": "Kış tatilinde gezi notları yazmak için Doğubayazıt'a gittim. İshak Paşa Sarayı'nın avlusunda oturup Ağrı Dağı'nın karlı zirvesini izledim. Akşam pansiyonda notlarımı yazarken parmaklarım hâlâ soğuktan sızlıyordu.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p014_e05",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e05",
+      "memory_text": "Annem her hafta bana kargo ile köy yumurtası ve tereyağı gönderiyor, kolinin içine de bir not koyuyor.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p014_e06",
+      "profile_id": "v2_b08_p014",
+      "scenario_id": "b08_hakkari_winter_school_e06",
+      "memory_text": "Lojmanın borusu donunca bütün öğretmenler bir hafta boyunca okulun kazan dairesinden su taşıdı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p015_e01",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e01",
+      "memory_text": "Koza Han'da ipek eşarp satarken bir Japon turist bir eşarbın deseninin anlamını sordu. Desenin bir lale ve bir kuştan oluştuğunu anlattım. Turist eşarbı aldı, sonra kızı için bir tane daha istedi. Ertesi gün aynı turist bir grup arkadaşıyla dükkâna geri geldi.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p015_e02",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e02",
+      "memory_text": "Hanın avlusunda esnaf arkadaşlarla tavla oynarız, en çok çay içen kaybeder.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p015_e03",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e03",
+      "memory_text": "Kızım lise yazında dükkânda bana yardım etti. İlk gün bir müşteriye eşarbı yanlış fiyattan sattı, ama müşteri ertesi gün gelip farkı ödedi. Kızım o günden sonra her eşarbın fiyatını ezberledi. Yaz sonunda ona harçlık değil, kendi seçtiği bir eşarp verdim.",
+      "labels": [
+        "FAMILY",
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p015_e04",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e04",
+      "memory_text": "Bursa'nın Kemalpaşa tatlısını eşim yapar. Şerbeti dökerken hep biraz fazla döker, kızım da tatlının her lokmasında annesine şikâyet edip yine de tabağını siler.",
+      "labels": [
+        "FAMILY",
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p015_e05",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e05",
+      "memory_text": "Eşimle bir yaz Cumalıkızık'a gittik. Köyün taş sokaklarında bir avluda kahvaltı yaptık, ev sahibi kadın sıcak gözlemeyle ahududu reçeli getirdi.",
+      "labels": [
+        "TRAVEL",
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p015_e06",
+      "profile_id": "v2_b08_p015",
+      "scenario_id": "b08_bursa_silk_market_e06",
+      "memory_text": "Hanın havuzunda bir sabah bir kurbağa oturuyordu, turistler etrafında toplandı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p016_e01",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e01",
+      "memory_text": "Kayısıları İstanbul haline götürürken kamyonun soğutucusu bozuldu. Yolda bir köyde durup kasaları ağaç gölgesine indirdim, köylüler buz getirdi. Hale vardığımızda kayısıların çoğu hâlâ tazeydi.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p016_e02",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e02",
+      "memory_text": "İstanbul halinde mal satarken ilk kez Boğaz'ı gördüm. Boşaltmadan sonra kamyonu bırakıp vapura bindim, bütün gece yolculuğunun yorgunluğu çıktı.",
+      "labels": [
+        "TRAVEL",
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p016_e03",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e03",
+      "memory_text": "Dört çocuğumun hepsi kayısı bahçesinde oynayarak büyüdü. En büyüğü şimdi bahçenin yarısını işletiyor.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p016_e04",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e04",
+      "memory_text": "Kayısı kurusunu cevizle doldurup kışın misafirlere ikram ederiz, en küçük torun tabağı taşır.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p016_e05",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e05",
+      "memory_text": "Hasattan sonra bütün aile avluda kayısı reçeli yaptık. Çocuklar çekirdekleri ayırdı, eşim kazanı karıştırdı. Reçel kavanozlara dolunca her çocuk kendi adını kapağa yazdı.",
+      "labels": [
+        "FAMILY",
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p016_e06",
+      "profile_id": "v2_b08_p016",
+      "scenario_id": "b08_igdir_apricot_truck_e06",
+      "memory_text": "Ağrı Dağı bir sabah bulutların arasından sadece zirvesini gösterdi.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p017_e01",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e01",
+      "memory_text": "Fizik dersinde öğrencilere sarkaç deneyini gösterirken ip koptu, sarkaç ön sıraya yuvarlandı. Ön sıradaki öğrenci sarkacı yakaladı ve deneyi kendisi tekrarladı. Ders sonunda bütün sınıf deneyi kendi yapmak istedi. O dönemden sonra her deneyde bir öğrenciyi öne çağırdım.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p017_e02",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e02",
+      "memory_text": "Garajda kendi teleskobumu yaptım. Aynayı cilalamak üç ay sürdü, ilk gece Satürn'ün halkalarını gördüm.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p017_e03",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e03",
+      "memory_text": "Teleskobumla gökyüzü gözlemi için Saklıkent'e gittim. Gece dağın tepesinde bulutsuz bir gökyüzü vardı. Samanyolu'nu çıplak gözle görünce yanımdaki öğrencim ilk kez sessiz kaldı.",
+      "labels": [
+        "HOBBY",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p017_e04",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e04",
+      "memory_text": "Oğlum teleskoptan ilk kez Ay'a baktığında kraterlerin kendisine el salladığını söyledi.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p017_e05",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e05",
+      "memory_text": "Met helvasını ilk kez bir arkadaşımın annesi yaptı. Unu tereyağında uzun uzun kavurup şerbetini bekletmişti, ağzımda eridi.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p017_e06",
+      "profile_id": "v2_b08_p017",
+      "scenario_id": "b08_eskisehir_physicist_e06",
+      "memory_text": "Bir gece kampüste elektrik kesildiğinde bütün öğrenciler dışarı çıkıp gökyüzüne baktı.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p018_e01",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e01",
+      "memory_text": "Babamın bakırcı dükkânının üstünde otururduk. Sabahları çekiç sesiyle uyanır, pencereden aşağı bakıp babama el sallardım.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p018_e02",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e02",
+      "memory_text": "Annem yuvalamayı bayramdan önce bütün gün yapardı. Küçük köfteleri avucunda döndürürken ben de bir tane yapıp tencereye atardım.",
+      "labels": [
+        "FOOD"
+      ]
+    },
+    {
+      "draft_id": "p018_e03",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e03",
+      "memory_text": "Okul gezisinde Zeugma Müzesi'ne gittik. Dönüşte öğretmenimiz bizi bir baklavacıya götürdü, ustası baklavanın kaç kat olduğunu saymamızı istedi.",
+      "labels": [
+        "FOOD",
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p018_e04",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e04",
+      "memory_text": "Eczacı olarak ilk günümde bir teyze ilacını kullanmayı bilmiyordu. Ona kutunun üstüne güneş ve ay çizerek sabah akşam alacağını anlattım.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p018_e05",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e05",
+      "memory_text": "Çocukken babamın tezgâhından kalan bakır tellerle kendime yüzük ve bilezik büker, okulda arkadaşlarıma dağıtırdım.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p018_e06",
+      "profile_id": "v2_b08_p018",
+      "scenario_id": "b08_gaziantep_copper_kid_e06",
+      "memory_text": "Bakırcılar çarşısında bir öğle ezan okunurken bütün çekiç sesleri aynı anda sustu.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p019_e01",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e01",
+      "memory_text": "Babam sünger avcısıydı. Kurşunlu kemerini takıp dibe iner, nefesini tutarak süngerleri toplarmış. Bir keresinde bir ahtapot kolunu sarmış, ahtapotu nazikçe çözüp yukarı çıkmış.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p019_e02",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e02",
+      "memory_text": "Babam süngercilik bitince tekne yapmaya başladı. İlk teknesinin omurgasını çam ağacından yaptı, suya indirdiği gün bütün köy iskeleye toplandı.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p019_e03",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e03",
+      "memory_text": "Babam beni ilk kez tekneyle açıklara götürdüğünde elimi dümene koydu ve rüzgârın yönünü bulmamı istedi.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p019_e04",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e04",
+      "memory_text": "Annem babamın getirdiği balıkları kiremitte pişirir, biz de etrafına toplanırdık. Babam balığın kılçığını çıkarıp bana verirken bir yandan da denizin altındaki şeyleri anlatırdı.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p019_e05",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e05",
+      "memory_text": "Babam sünger satmak için Rodos'a ve İskenderiye'ye kadar gitmiş, dönüşte bize her limandan bir taş getirirmiş.",
+      "labels": [
+        "TRAVEL"
+      ]
+    },
+    {
+      "draft_id": "p019_e06",
+      "profile_id": "v2_b08_p019",
+      "scenario_id": "b08_bodrum_sponge_diver_e06",
+      "memory_text": "Bir yaz gecesi limanda bütün teknelerin fenerleri aynı anda söndü.",
+      "labels": [
+        "OTHER"
+      ]
+    },
+    {
+      "draft_id": "p020_e01",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e01",
+      "memory_text": "Çocuk korosunun ilk konserinde en küçük üyemiz sahnede ağlamaya başladı. Yanına gidip elinden tuttum, şarkının geri kalanını onunla birlikte söyledim. Seyirciler en çok o anı alkışladı.",
+      "labels": [
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p020_e02",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e02",
+      "memory_text": "Boş zamanlarımda piyanoda eski türküleri düzenliyorum, bebeğim uyurken kısık sesle çalıyorum.",
+      "labels": [
+        "HOBBY"
+      ]
+    },
+    {
+      "draft_id": "p020_e03",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e03",
+      "memory_text": "Bebeğim ilk kez güldüğünde ninni söylüyordum. Şarkıyı yarıda bırakıp eşimi çağırdım.",
+      "labels": [
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p020_e04",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e04",
+      "memory_text": "Annemle fındık hasadından sonra fındıklı kurabiye yaptık. Annem fındıkları tavada kavururken kabuklarını avuçlarımızda ovarak ayıkladık. Kurabiyeler fırından çıkınca babam ilk tepsiyi bahçedeki işçilere götürdü.",
+      "labels": [
+        "FOOD",
+        "FAMILY"
+      ]
+    },
+    {
+      "draft_id": "p020_e05",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e05",
+      "memory_text": "Koromla bir festival için Viyana'ya gittik. Çocuklar uçakta ilk kez bulutları gördü. Konserden sonra bir Avusturyalı koro bize kendi şarkılarından birini öğretti, dönüş uçağında çocuklar o şarkıyı söyledi. Velilerden biri de bunu kaydedip bana gönderdi.",
+      "labels": [
+        "TRAVEL",
+        "CAREER"
+      ]
+    },
+    {
+      "draft_id": "p020_e06",
+      "profile_id": "v2_b08_p020",
+      "scenario_id": "b08_ordu_kids_choir_e06",
+      "memory_text": "Okulun önündeki fındık bahçesinde bir sabah bir tilki fındık topluyormuş gibi dolaşıyordu.",
+      "labels": [
+        "OTHER"
+      ]
+    }
+  ]
+}

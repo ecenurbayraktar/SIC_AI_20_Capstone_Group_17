@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b05",
+  "method": "Curated fictional profile briefs for batch b05.",
+  "profiles": [
+    {
+      "profile_id": "v2_b05_p001",
+      "split": "train",
+      "scenario_family": "b05_sakarya_pita",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Sakarya villages",
+      "profile_brief": "Grandmother of Bosnian heritage who makes pita and keeps a vegetable garden; told by her granddaughter."
+    },
+    {
+      "profile_id": "v2_b05_p002",
+      "split": "train",
+      "scenario_family": "b05_lift_technician",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Elevator maintenance technician, married with a toddler, builds plastic model planes."
+    },
+    {
+      "profile_id": "v2_b05_p003",
+      "split": "train",
+      "scenario_family": "b05_yozgat_midwife",
+      "period_focus": "1950s–1980s",
+      "setting_prompt": "Yozgat villages",
+      "profile_brief": "Village midwife who rode a donkey to births; told by her daughter."
+    },
+    {
+      "profile_id": "v2_b05_p004",
+      "split": "train",
+      "scenario_family": "b05_esports_stream",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Young game streamer and part-time esports coach, lives with parents and a younger sister."
+    },
+    {
+      "profile_id": "v2_b05_p005",
+      "split": "train",
+      "scenario_family": "b05_tobacco_fields",
+      "period_focus": "1970s–2000s",
+      "setting_prompt": "Adıyaman villages",
+      "profile_brief": "Tobacco farmer and father of seven, later a village council member."
+    },
+    {
+      "profile_id": "v2_b05_p006",
+      "split": "train",
+      "scenario_family": "b05_ship_galley",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Mersin and cargo routes",
+      "profile_brief": "Cook on a cargo ship, married, two daughters, collects postcards from ports."
+    },
+    {
+      "profile_id": "v2_b05_p007",
+      "split": "train",
+      "scenario_family": "b05_fashion_student",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Fashion design student who sews her own clothes and works weekends at a fabric shop."
+    },
+    {
+      "profile_id": "v2_b05_p008",
+      "split": "train",
+      "scenario_family": "b05_kastamonu_muhtar",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Kastamonu villages",
+      "profile_brief": "Village headman for twenty years, married, keeps bees."
+    },
+    {
+      "profile_id": "v2_b05_p009",
+      "split": "train",
+      "scenario_family": "b05_school_caretaker",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "School caretaker who tends the school garden, father of two, plays the clarinet."
+    },
+    {
+      "profile_id": "v2_b05_p010",
+      "split": "train",
+      "scenario_family": "b05_model_ships",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Kocaeli and İzmit",
+      "profile_brief": "Retired traffic police officer who builds model ships in bottles, married, three grandchildren."
+    },
+    {
+      "profile_id": "v2_b05_p011",
+      "split": "train",
+      "scenario_family": "b05_antalya_florist",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Antalya",
+      "profile_brief": "Florist who runs a small shop, divorced, one son, hikes in the Taurus mountains."
+    },
+    {
+      "profile_id": "v2_b05_p012",
+      "split": "train",
+      "scenario_family": "b05_physio_clinic",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Physiotherapist working with amateur athletes, single, swims at dawn."
+    },
+    {
+      "profile_id": "v2_b05_p013",
+      "split": "train",
+      "scenario_family": "b05_silk_cocoons",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Bursa villages",
+      "profile_brief": "Silkworm farmer and weaver, mother of four; told by her son."
+    },
+    {
+      "profile_id": "v2_b05_p014",
+      "split": "train",
+      "scenario_family": "b05_mardin_stone",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Mardin",
+      "profile_brief": "Stonemason who restores old houses, father of five, enjoys pigeon racing."
+    },
+    {
+      "profile_id": "v2_b05_p015",
+      "split": "train",
+      "scenario_family": "b05_bank_to_farm",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Muğla villages",
+      "profile_brief": "Former bank clerk who started an organic olive and herb farm, married, plays the flute."
+    },
+    {
+      "profile_id": "v2_b05_p016",
+      "split": "train",
+      "scenario_family": "b05_hakkari_music",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Hakkari",
+      "profile_brief": "Music teacher at a secondary school, married, enjoys mountain walks and cooking."
+    },
+    {
+      "profile_id": "v2_b05_p017",
+      "split": "train",
+      "scenario_family": "b05_apartment_childhood",
+      "period_focus": "1990s–2000s",
+      "setting_prompt": "Istanbul, Bakırköy",
+      "profile_brief": "Childhood memories of an only child growing up in an apartment block, now an accountant."
+    },
+    {
+      "profile_id": "v2_b05_p018",
+      "split": "train",
+      "scenario_family": "b05_soke_cotton",
+      "period_focus": "1970s–1990s",
+      "setting_prompt": "Söke plain",
+      "profile_brief": "Daughter of a seasonal cotton-picking family who later became a nurse."
+    },
+    {
+      "profile_id": "v2_b05_p019",
+      "split": "train",
+      "scenario_family": "b05_kayseri_manti",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Kayseri",
+      "profile_brief": "Retired seamstress who makes mantı for her neighbors, widowed, two daughters."
+    },
+    {
+      "profile_id": "v2_b05_p020",
+      "split": "train",
+      "scenario_family": "b05_kars_vet",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Kars",
+      "profile_brief": "Veterinarian serving villages, married, plays the bağlama and skis."
+    }
+  ]
+}

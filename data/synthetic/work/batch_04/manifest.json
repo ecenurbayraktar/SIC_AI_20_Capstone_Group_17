@@ -1,0 +1,1198 @@
+{
+  "schema_version": 1,
+  "kind": "batch",
+  "dataset": "memories.json",
+  "batch_id": "b04",
+  "method": "AI-authored fictional profile briefs and Turkish notes with a separate annotation and fluency review",
+  "seed": 434,
+  "draft_source_sha256": "72ac225e897d574349f5d4269af78e6aab404676652d8931f7368bce2f9358c2",
+  "profile_source_sha256": [
+    "d0553ba4e739050de920fbc741e2296aea8e94afce12ba923bcb0d9dea6ede94"
+  ],
+  "rejected_drafts": {},
+  "provenance": [
+    {
+      "memory_id": "v2_b04_m0001",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e04",
+      "draft_id": "p003_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0002",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e06",
+      "draft_id": "p003_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0003",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e03",
+      "draft_id": "p003_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0004",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e06",
+      "draft_id": "p007_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0005",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e05",
+      "draft_id": "p020_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0006",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e06",
+      "draft_id": "p010_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0007",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e02",
+      "draft_id": "p013_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0008",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e04",
+      "draft_id": "p019_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0009",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e06",
+      "draft_id": "p002_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0010",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e03",
+      "draft_id": "p009_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0011",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e03",
+      "draft_id": "p010_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0012",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e01",
+      "draft_id": "p006_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0013",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e05",
+      "draft_id": "p007_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0014",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e06",
+      "draft_id": "p012_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0015",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e01",
+      "draft_id": "p014_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0016",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e02",
+      "draft_id": "p018_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0017",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e01",
+      "draft_id": "p020_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0018",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e05",
+      "draft_id": "p014_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0019",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e06",
+      "draft_id": "p004_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0020",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e02",
+      "draft_id": "p012_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0021",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e04",
+      "draft_id": "p008_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0022",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e05",
+      "draft_id": "p003_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0023",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e01",
+      "draft_id": "p015_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0024",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e01",
+      "draft_id": "p002_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0025",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e04",
+      "draft_id": "p007_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0026",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e03",
+      "draft_id": "p011_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0027",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e01",
+      "draft_id": "p001_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0028",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e04",
+      "draft_id": "p011_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0029",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e04",
+      "draft_id": "p006_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0030",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e03",
+      "draft_id": "p019_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0031",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e06",
+      "draft_id": "p019_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0032",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e03",
+      "draft_id": "p005_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0033",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e04",
+      "draft_id": "p016_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0034",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e01",
+      "draft_id": "p016_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0035",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e04",
+      "draft_id": "p001_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0036",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e01",
+      "draft_id": "p013_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0037",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e06",
+      "draft_id": "p005_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0038",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e03",
+      "draft_id": "p017_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0039",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e04",
+      "draft_id": "p020_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0040",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e05",
+      "draft_id": "p009_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0041",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e02",
+      "draft_id": "p006_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0042",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e01",
+      "draft_id": "p009_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0043",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e02",
+      "draft_id": "p017_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0044",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e04",
+      "draft_id": "p004_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0045",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e05",
+      "draft_id": "p016_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0046",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e06",
+      "draft_id": "p016_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0047",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e02",
+      "draft_id": "p015_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0048",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e02",
+      "draft_id": "p020_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0049",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e01",
+      "draft_id": "p010_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0050",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e03",
+      "draft_id": "p020_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0051",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e01",
+      "draft_id": "p005_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0052",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e04",
+      "draft_id": "p013_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0053",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e03",
+      "draft_id": "p012_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0054",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e04",
+      "draft_id": "p009_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0055",
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "scenario_id": "b04_urfa_dig_e06",
+      "draft_id": "p020_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0056",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e04",
+      "draft_id": "p017_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0057",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e03",
+      "draft_id": "p008_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0058",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e01",
+      "draft_id": "p017_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0059",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e01",
+      "draft_id": "p008_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0060",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e05",
+      "draft_id": "p013_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0061",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e05",
+      "draft_id": "p006_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0062",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e04",
+      "draft_id": "p014_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0063",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e01",
+      "draft_id": "p004_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0064",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e06",
+      "draft_id": "p018_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0065",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e03",
+      "draft_id": "p015_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0066",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e02",
+      "draft_id": "p002_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0067",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e02",
+      "draft_id": "p019_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0068",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e02",
+      "draft_id": "p001_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0069",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e03",
+      "draft_id": "p013_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0070",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e03",
+      "draft_id": "p014_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0071",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e04",
+      "draft_id": "p018_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0072",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e02",
+      "draft_id": "p016_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0073",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e01",
+      "draft_id": "p011_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0074",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e02",
+      "draft_id": "p014_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0075",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e06",
+      "draft_id": "p009_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0076",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e03",
+      "draft_id": "p007_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0077",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e06",
+      "draft_id": "p015_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0078",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e01",
+      "draft_id": "p019_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0079",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e05",
+      "draft_id": "p005_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0080",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e01",
+      "draft_id": "p007_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0081",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e04",
+      "draft_id": "p010_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0082",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e05",
+      "draft_id": "p002_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0083",
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "scenario_id": "b04_marine_research_e06",
+      "draft_id": "p013_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0084",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e06",
+      "draft_id": "p006_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0085",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e06",
+      "draft_id": "p017_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0086",
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "scenario_id": "b04_ankara_pastry_e05",
+      "draft_id": "p019_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0087",
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "scenario_id": "b04_nigde_peaks_e03",
+      "draft_id": "p006_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0088",
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "scenario_id": "b04_kadikoy_books_e06",
+      "draft_id": "p014_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0089",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e04",
+      "draft_id": "p012_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0090",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e06",
+      "draft_id": "p001_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0091",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e04",
+      "draft_id": "p015_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0092",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e02",
+      "draft_id": "p011_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0093",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e06",
+      "draft_id": "p011_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0094",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e04",
+      "draft_id": "p005_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0095",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e01",
+      "draft_id": "p003_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0096",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e05",
+      "draft_id": "p004_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0097",
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "scenario_id": "b04_giresun_hazelnut_e05",
+      "draft_id": "p015_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0098",
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "scenario_id": "b04_bodrum_season_e02",
+      "draft_id": "p003_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0099",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e04",
+      "draft_id": "p002_e04",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0100",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e05",
+      "draft_id": "p018_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0101",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e01",
+      "draft_id": "p018_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0102",
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "scenario_id": "b04_palandoken_ski_e05",
+      "draft_id": "p017_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0103",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e05",
+      "draft_id": "p001_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0104",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e05",
+      "draft_id": "p012_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0105",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e06",
+      "draft_id": "p008_e06",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0106",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e02",
+      "draft_id": "p004_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0107",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e02",
+      "draft_id": "p008_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0108",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e02",
+      "draft_id": "p010_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0109",
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "scenario_id": "b04_karagoz_curtain_e03",
+      "draft_id": "p016_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0110",
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "scenario_id": "b04_migrant_grandmother_e05",
+      "draft_id": "p010_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0111",
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "scenario_id": "b04_van_lake_e03",
+      "draft_id": "p004_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0112",
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "scenario_id": "b04_rail_geography_e03",
+      "draft_id": "p001_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0113",
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "scenario_id": "b04_diyarbakir_lens_e02",
+      "draft_id": "p007_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0114",
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "scenario_id": "b04_caravan_couple_e03",
+      "draft_id": "p018_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0115",
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "scenario_id": "b04_konya_cyclist_e05",
+      "draft_id": "p011_e05",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0116",
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "scenario_id": "b04_izmir_taxi_e02",
+      "draft_id": "p009_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0117",
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "scenario_id": "b04_antakya_kunefe_e02",
+      "draft_id": "p005_e02",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0118",
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "scenario_id": "b04_hemsin_plateau_e01",
+      "draft_id": "p012_e01",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0119",
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "scenario_id": "b04_cabin_crew_e03",
+      "draft_id": "p002_e03",
+      "batch_id": "b04"
+    },
+    {
+      "memory_id": "v2_b04_m0120",
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "scenario_id": "b04_erasmus_spain_e05",
+      "draft_id": "p008_e05",
+      "batch_id": "b04"
+    }
+  ],
+  "quality": {
+    "records_checked": 120,
+    "records_with_valid_fields": 120,
+    "reference_records_checked": 200,
+    "similarity_threshold": 0.5,
+    "issues": [],
+    "near_duplicate_candidates": [],
+    "unresolved_candidates": 0,
+    "distribution": {
+      "memories": 120,
+      "profiles": 20,
+      "label_counts": {
+        "FAMILY": 24,
+        "CAREER": 26,
+        "HOBBY": 25,
+        "TRAVEL": 33,
+        "FOOD": 25,
+        "OTHER": 16
+      },
+      "label_cooccurrence": {
+        "FAMILY": {
+          "FAMILY": 24,
+          "CAREER": 2,
+          "HOBBY": 1,
+          "TRAVEL": 4,
+          "FOOD": 4,
+          "OTHER": 0
+        },
+        "CAREER": {
+          "FAMILY": 2,
+          "CAREER": 26,
+          "HOBBY": 0,
+          "TRAVEL": 5,
+          "FOOD": 1,
+          "OTHER": 0
+        },
+        "HOBBY": {
+          "FAMILY": 1,
+          "CAREER": 0,
+          "HOBBY": 25,
+          "TRAVEL": 8,
+          "FOOD": 0,
+          "OTHER": 0
+        },
+        "TRAVEL": {
+          "FAMILY": 4,
+          "CAREER": 5,
+          "HOBBY": 8,
+          "TRAVEL": 33,
+          "FOOD": 6,
+          "OTHER": 0
+        },
+        "FOOD": {
+          "FAMILY": 4,
+          "CAREER": 1,
+          "HOBBY": 0,
+          "TRAVEL": 6,
+          "FOOD": 25,
+          "OTHER": 0
+        },
+        "OTHER": {
+          "FAMILY": 0,
+          "CAREER": 0,
+          "HOBBY": 0,
+          "TRAVEL": 0,
+          "FOOD": 0,
+          "OTHER": 16
+        }
+      },
+      "labels_per_memory": {
+        "1": 93,
+        "2": 25,
+        "3": 2
+      },
+      "multilabel_share": 0.225,
+      "memories_per_profile": {
+        "6": 20
+      },
+      "word_lengths": {
+        "minimum": 8,
+        "median": 16.5,
+        "maximum": 44,
+        "bands": {
+          "8-13": 40,
+          "14-24": 59,
+          "25-35": 8,
+          "36-45": 13
+        }
+      },
+      "source_prefixes": {
+        "v2": 120
+      },
+      "approval_status": {
+        "approved": 120
+      },
+      "sensitivity": {
+        "false": 120
+      }
+    }
+  },
+  "dataset_hashes": {
+    "memories.json": "e759030852371c21e773207f5e1891678dcca652519e8dc201319ccc8f564f92"
+  }
+}

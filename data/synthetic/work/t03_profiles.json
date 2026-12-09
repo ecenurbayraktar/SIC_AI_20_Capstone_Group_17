@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "namespace": "t03",
+  "method": "Curated fictional profile briefs for batch t03.",
+  "profiles": [
+    {
+      "profile_id": "v2_t03_p001",
+      "split": "test",
+      "scenario_family": "t03_tv_twin_sisters",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "Woman who has an identical twin sister, works as a librarian, plays table tennis."
+    },
+    {
+      "profile_id": "v2_t03_p002",
+      "split": "test",
+      "scenario_family": "t03_tv_night_shift_baker",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Istanbul, Kadıköy",
+      "profile_brief": "Night-shift baker at a neighborhood bakery, divorced, one son, fishes on weekends."
+    },
+    {
+      "profile_id": "v2_t03_p003",
+      "split": "test",
+      "scenario_family": "t03_tv_court_interpreter",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara and Brussels",
+      "profile_brief": "Court interpreter for Arabic and Turkish, married, practices calligraphy."
+    },
+    {
+      "profile_id": "v2_t03_p004",
+      "split": "test",
+      "scenario_family": "t03_tv_shepherd_grandson",
+      "period_focus": "1960s–1980s",
+      "setting_prompt": "Sivas, Gürün",
+      "profile_brief": "Retired civil engineer recalling childhood summers with his shepherd grandfather; diary style."
+    },
+    {
+      "profile_id": "v2_t03_p005",
+      "split": "test",
+      "scenario_family": "t03_tv_physio_volunteer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir and Hatay",
+      "profile_brief": "Physiotherapist who volunteered after the earthquake, single, sings in a rock band."
+    },
+    {
+      "profile_id": "v2_t03_p006",
+      "split": "test",
+      "scenario_family": "t03_tv_village_teacher_wife",
+      "period_focus": "1970s–1990s",
+      "setting_prompt": "Hakkari and Van",
+      "profile_brief": "Woman who followed her teacher husband to an eastern village, raised three children, bakes."
+    },
+    {
+      "profile_id": "v2_t03_p007",
+      "split": "test",
+      "scenario_family": "t03_tv_game_designer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul and Helsinki",
+      "profile_brief": "Indie video game developer, partnered, rock climber."
+    },
+    {
+      "profile_id": "v2_t03_p008",
+      "split": "test",
+      "scenario_family": "t03_tv_dairy_farm_daughter",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Balıkesir",
+      "profile_brief": "Woman who took over her parents' dairy farm, married, enjoys folk dancing."
+    },
+    {
+      "profile_id": "v2_t03_p009",
+      "split": "test",
+      "scenario_family": "t03_tv_crossword_grandpa",
+      "period_focus": "1940s–2010s",
+      "setting_prompt": "Izmir and Manisa",
+      "profile_brief": "Retired post office clerk who solves crosswords; notes by his granddaughter."
+    },
+    {
+      "profile_id": "v2_t03_p010",
+      "split": "test",
+      "scenario_family": "t03_tv_wind_turbine_tech",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Çanakkale and Denmark",
+      "profile_brief": "Wind turbine technician, single, enjoys windsurfing."
+    },
+    {
+      "profile_id": "v2_t03_p011",
+      "split": "test",
+      "scenario_family": "t03_tv_wedding_photographer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Mardin and Istanbul",
+      "profile_brief": "Wedding photographer, married with one daughter, cooks Mardin dishes."
+    },
+    {
+      "profile_id": "v2_t03_p012",
+      "split": "test",
+      "scenario_family": "t03_tv_nurse_rural_rotation",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Muş and Istanbul",
+      "profile_brief": "Nurse who worked years in rural clinics, married, two children, knits."
+    },
+    {
+      "profile_id": "v2_t03_p013",
+      "split": "test",
+      "scenario_family": "t03_tv_bookbinder",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Istanbul, Sahaflar",
+      "profile_brief": "Bookbinder in the old book market, married, loves road trips."
+    },
+    {
+      "profile_id": "v2_t03_p014",
+      "split": "test",
+      "scenario_family": "t03_tv_tango_couple",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara and Buenos Aires",
+      "profile_brief": "Couple who met at tango classes; written by the husband, a civil servant."
+    },
+    {
+      "profile_id": "v2_t03_p015",
+      "split": "test",
+      "scenario_family": "t03_tv_ferry_captain",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Istanbul ferries",
+      "profile_brief": "Retired city ferry captain, widower, grows tomatoes on his balcony."
+    },
+    {
+      "profile_id": "v2_t03_p016",
+      "split": "test",
+      "scenario_family": "t03_tv_puppet_theatre",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Shadow-puppet artist who performs for schools, married, one son."
+    },
+    {
+      "profile_id": "v2_t03_p017",
+      "split": "test",
+      "scenario_family": "t03_tv_grandma_radio",
+      "period_focus": "1950s–1980s",
+      "setting_prompt": "Kastamonu",
+      "profile_brief": "Elderly woman recalling village life; notes from her own voice recordings."
+    }
+  ]
+}

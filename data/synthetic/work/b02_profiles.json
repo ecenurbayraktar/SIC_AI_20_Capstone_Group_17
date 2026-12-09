@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b02",
+  "method": "Curated fictional profile briefs for batch b02.",
+  "profiles": [
+    {
+      "profile_id": "v2_b02_p001",
+      "split": "train",
+      "scenario_family": "b02_ferry_and_tea",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Istanbul and Marmara coast",
+      "profile_brief": "Retired ferry engine mechanic, married, with two grandsons. Keeps canaries."
+    },
+    {
+      "profile_id": "v2_b02_p002",
+      "split": "train",
+      "scenario_family": "b02_orchard_ledgers",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Isparta and lakes region",
+      "profile_brief": "Apple grower who keeps the farm accounts, with a sister who lives abroad."
+    },
+    {
+      "profile_id": "v2_b02_p003",
+      "split": "train",
+      "scenario_family": "b02_night_bakery",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Konya city center",
+      "profile_brief": "Baker who started as an apprentice at twelve; widowed, one son."
+    },
+    {
+      "profile_id": "v2_b02_p004",
+      "split": "train",
+      "scenario_family": "b02_lab_and_trails",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Izmir and Aegean villages",
+      "profile_brief": "Hospital lab technician, hikes on weekends, lives with a partner and an elderly father."
+    },
+    {
+      "profile_id": "v2_b02_p005",
+      "split": "train",
+      "scenario_family": "b02_village_teacher",
+      "period_focus": "1970s–2000s",
+      "setting_prompt": "Erzurum villages",
+      "profile_brief": "Primary school teacher posted to a mountain village; now retired, two daughters."
+    },
+    {
+      "profile_id": "v2_b02_p006",
+      "split": "train",
+      "scenario_family": "b02_dyeing_workshop",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Denizli and Buldan",
+      "profile_brief": "Textile dyer at a family workshop, sings in a community choir."
+    },
+    {
+      "profile_id": "v2_b02_p007",
+      "split": "train",
+      "scenario_family": "b02_courier_city",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Motorcycle courier in his twenties, lives with his mother and younger brother, plays amateur football."
+    },
+    {
+      "profile_id": "v2_b02_p008",
+      "split": "train",
+      "scenario_family": "b02_olive_harvest",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Ayvalık and Edremit",
+      "profile_brief": "Olive farmer and mother of four, later ran a small soap workshop."
+    },
+    {
+      "profile_id": "v2_b02_p009",
+      "split": "train",
+      "scenario_family": "b02_river_carpenter",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Artvin and Çoruh valley",
+      "profile_brief": "Carpenter who builds wooden boats and fishes in his spare time."
+    },
+    {
+      "profile_id": "v2_b02_p010",
+      "split": "train",
+      "scenario_family": "b02_radio_presenter",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Trabzon",
+      "profile_brief": "Local radio presenter, married, plays the kemençe."
+    },
+    {
+      "profile_id": "v2_b02_p011",
+      "split": "train",
+      "scenario_family": "b02_nurse_shifts",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Gaziantep",
+      "profile_brief": "Intensive care nurse, divorced, one teenage daughter, enjoys embroidery."
+    },
+    {
+      "profile_id": "v2_b02_p012",
+      "split": "train",
+      "scenario_family": "b02_train_conductor",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Sivas and eastern rail lines",
+      "profile_brief": "Railway conductor on the eastern lines, father of three, collects stamps."
+    },
+    {
+      "profile_id": "v2_b02_p013",
+      "split": "train",
+      "scenario_family": "b02_software_newbie",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul and Bursa",
+      "profile_brief": "Junior web developer who changed careers from retail; bakes sourdough on weekends."
+    },
+    {
+      "profile_id": "v2_b02_p014",
+      "split": "train",
+      "scenario_family": "b02_sheep_and_snow",
+      "period_focus": "1950s–1980s",
+      "setting_prompt": "Kars plateau",
+      "profile_brief": "Shepherd's son who later drove a dolmuş; told by a caregiver."
+    },
+    {
+      "profile_id": "v2_b02_p015",
+      "split": "train",
+      "scenario_family": "b02_museum_guard",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Museum security guard who paints watercolors and has a younger cousin studying art."
+    },
+    {
+      "profile_id": "v2_b02_p016",
+      "split": "train",
+      "scenario_family": "b02_tea_slopes",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Rize",
+      "profile_brief": "Tea picker turned tea factory foreman; grandmother of five."
+    },
+    {
+      "profile_id": "v2_b02_p017",
+      "split": "train",
+      "scenario_family": "b02_market_stall",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Adana",
+      "profile_brief": "Runs a vegetable stall at the Wednesday market, father of twins, keeps pigeons."
+    },
+    {
+      "profile_id": "v2_b02_p018",
+      "split": "train",
+      "scenario_family": "b02_border_customs",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Edirne and Kapıkule",
+      "profile_brief": "Customs officer, married, collects old maps."
+    },
+    {
+      "profile_id": "v2_b02_p019",
+      "split": "train",
+      "scenario_family": "b02_student_dorm",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "University student in civil engineering, plays chess, has a grandmother in a village."
+    },
+    {
+      "profile_id": "v2_b02_p020",
+      "split": "train",
+      "scenario_family": "b02_tailor_shop",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Kahramanmaraş and Adana",
+      "profile_brief": "Tailor who ran a small shop, married, enjoys gardening."
+    }
+  ]
+}

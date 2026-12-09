@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b01",
+  "method": "Curated fictional profile briefs for the first development batch.",
+  "profiles": [
+    {
+      "profile_id": "v2_b01_p001",
+      "split": "train",
+      "scenario_family": "b01_village_landmarks",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Cankiri villages and nearby towns",
+      "profile_brief": "Retired land survey worker, with a younger brother and a daughter. Enjoys carving small wooden figures."
+    },
+    {
+      "profile_id": "v2_b01_p002",
+      "split": "train",
+      "scenario_family": "b01_accessibility_and_play",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara and central Anatolia",
+      "profile_brief": "Software accessibility tester who records outdoor sounds as a hobby and has an older cousin."
+    },
+    {
+      "profile_id": "v2_b01_p003",
+      "split": "train",
+      "scenario_family": "b01_breakfast_and_bicycles",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Sakarya and Marmara towns",
+      "profile_brief": "Runs a small breakfast counter, rides bicycles for leisure, and cooks with a teenage daughter."
+    },
+    {
+      "profile_id": "v2_b01_p004",
+      "split": "train",
+      "scenario_family": "b01_stops_and_signals",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Bursa and northwestern towns",
+      "profile_brief": "Transit display technician, with an adult son. They sometimes repair radio kits together for fun."
+    },
+    {
+      "profile_id": "v2_b01_p005",
+      "split": "train",
+      "scenario_family": "b01_student_and_household",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Kayseri and nearby cities",
+      "profile_brief": "Started university away from home. Shares printmaking and stories with a sister and occasionally travels with an aunt."
+    },
+    {
+      "profile_id": "v2_b01_p006",
+      "split": "train",
+      "scenario_family": "b01_orchards_and_water",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Isparta countryside",
+      "profile_brief": "Works with an orchard cooperative and helps make preserves for sale. Has a brother who lives nearby."
+    },
+    {
+      "profile_id": "v2_b01_p007",
+      "split": "train",
+      "scenario_family": "b01_student_and_translation",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Gaziantep and southern towns",
+      "profile_brief": "Former boarding student, now a trade fair interpreter. Visits her grandfather and makes stained paper decorations."
+    },
+    {
+      "profile_id": "v2_b01_p008",
+      "split": "train",
+      "scenario_family": "b01_counter_and_salsa",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Adana city",
+      "profile_brief": "Manages the counter of a neighborhood lunch shop. Has a brother and enjoys salsa dancing after work."
+    },
+    {
+      "profile_id": "v2_b01_p009",
+      "split": "train",
+      "scenario_family": "b01_harbor_tasks_and_audio",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Tekirdag and the northwestern coast",
+      "profile_brief": "Harbor inspector who restores tape recordings for leisure. Has a daughter."
+    },
+    {
+      "profile_id": "v2_b01_p010",
+      "split": "train",
+      "scenario_family": "b01_furniture_and_drums",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Kayseri and eastern towns",
+      "profile_brief": "Furniture refinisher who plays frame drums in a neighborhood music group. Has an older sister."
+    },
+    {
+      "profile_id": "v2_b01_p011",
+      "split": "train",
+      "scenario_family": "b01_lab_and_weekends",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Izmit and the Marmara region",
+      "profile_brief": "Manages supplies in a technical school workshop. Collects small paper ephemera and builds puzzles with a daughter."
+    },
+    {
+      "profile_id": "v2_b01_p012",
+      "split": "train",
+      "scenario_family": "b01_archive_and_reference",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Trabzon and northern cities",
+      "profile_brief": "Municipal archive clerk. Has a brother and enjoys oral-story transcription and museum walks."
+    },
+    {
+      "profile_id": "v2_b01_p013",
+      "split": "train",
+      "scenario_family": "b01_club_and_table",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Eskisehir and inland towns",
+      "profile_brief": "Student who later joined a community design club. Cooks at home, plays pottery workshops, and has a younger sibling."
+    },
+    {
+      "profile_id": "v2_b01_p014",
+      "split": "train",
+      "scenario_family": "b01_garden_and_long_walks",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Denizli district and nearby towns",
+      "profile_brief": "Former public park gardener who still keeps a balcony seed notebook. Has a partner and a nephew."
+    },
+    {
+      "profile_id": "v2_b01_p015",
+      "split": "train",
+      "scenario_family": "b01_delivery_and_bakery",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Konya city",
+      "profile_brief": "Manages early bakery deliveries and helps adjust the dough. Has a daughter and does hand lettering as a hobby."
+    },
+    {
+      "profile_id": "v2_b01_p016",
+      "split": "train",
+      "scenario_family": "b01_classroom_and_clay",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Aydin and western towns",
+      "profile_brief": "Art teacher who makes clay miniatures at home. Has a brother who sometimes helps with cooking."
+    },
+    {
+      "profile_id": "v2_b01_p017",
+      "split": "train",
+      "scenario_family": "b01_connection_and_calls",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Balikesir and northern Aegean towns",
+      "profile_brief": "Network installation technician with a cousin and an adult daughter. Keeps a model railway at home."
+    },
+    {
+      "profile_id": "v2_b01_p018",
+      "split": "train",
+      "scenario_family": "b01_ranger_and_kitchen",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Bolu and mountain towns",
+      "profile_brief": "Visitor-center staff member who likes observing butterflies. Takes day trips with a daughter and cooks seasonal dishes at home."
+    },
+    {
+      "profile_id": "v2_b01_p019",
+      "split": "train",
+      "scenario_family": "b01_neighborhood_and_festivals",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Istanbul and towns near the Black Sea",
+      "profile_brief": "Grew up between two towns and now volunteers at a neighborhood festival. Enjoys amateur fiddle and has a younger sister."
+    },
+    {
+      "profile_id": "v2_b01_p020",
+      "split": "train",
+      "scenario_family": "b01_printshop_and_riddles",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Ankara and inner Anatolian towns",
+      "profile_brief": "Letterpress shop worker with a spouse and an adult son. Joins a puzzle club and plays family word games."
+    }
+  ]
+}

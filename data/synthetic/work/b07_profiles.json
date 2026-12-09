@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b07",
+  "method": "Curated fictional profile briefs for batch b07.",
+  "profiles": [
+    {
+      "profile_id": "v2_b07_p001",
+      "split": "train",
+      "scenario_family": "b07_sivas_kangal",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Sivas villages",
+      "profile_brief": "Shepherd who raised Kangal dogs, later moved to the city to work as a night watchman."
+    },
+    {
+      "profile_id": "v2_b07_p002",
+      "split": "train",
+      "scenario_family": "b07_mersin_citrus_lab",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Mersin",
+      "profile_brief": "Food engineer at a citrus juice plant, married, plays volleyball, cooks Arabic dishes from her grandmother."
+    },
+    {
+      "profile_id": "v2_b07_p003",
+      "split": "train",
+      "scenario_family": "b07_izmit_paper_mill",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "İzmit",
+      "profile_brief": "Paper mill worker who sang in the factory choir, father of three; told by his son."
+    },
+    {
+      "profile_id": "v2_b07_p004",
+      "split": "train",
+      "scenario_family": "b07_eskisehir_meerschaum",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "Meerschaum pipe carver, single, collects old coins, travels to craft fairs."
+    },
+    {
+      "profile_id": "v2_b07_p005",
+      "split": "train",
+      "scenario_family": "b07_gocek_sailing",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Göcek and Fethiye",
+      "profile_brief": "Sailing instructor who grew up in Konya, partnered, cooks seafood."
+    },
+    {
+      "profile_id": "v2_b07_p006",
+      "split": "train",
+      "scenario_family": "b07_ardahan_goose",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Ardahan villages",
+      "profile_brief": "Woman who raised geese and wove kilims; told by her granddaughter."
+    },
+    {
+      "profile_id": "v2_b07_p007",
+      "split": "train",
+      "scenario_family": "b07_gebze_logistics",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Gebze and Kocaeli",
+      "profile_brief": "Warehouse logistics planner, married, one son, builds Lego cities with him."
+    },
+    {
+      "profile_id": "v2_b07_p008",
+      "split": "train",
+      "scenario_family": "b07_tekirdag_meatball",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Tekirdağ",
+      "profile_brief": "Butcher and meatball restaurant cook, father of two, plays tavla at the coffeehouse."
+    },
+    {
+      "profile_id": "v2_b07_p009",
+      "split": "train",
+      "scenario_family": "b07_sivas_textbook_writer",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Sivas and Ankara",
+      "profile_brief": "High school literature teacher who writes poetry, married, two daughters."
+    },
+    {
+      "profile_id": "v2_b07_p010",
+      "split": "train",
+      "scenario_family": "b07_bitlis_beekeeper",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Bitlis and Lake Van shore",
+      "profile_brief": "Beekeeper and village primary teacher, married, writes local history notes."
+    },
+    {
+      "profile_id": "v2_b07_p011",
+      "split": "train",
+      "scenario_family": "b07_istanbul_violin_repair",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Istanbul, Beyoğlu",
+      "profile_brief": "Violin repairer in a small workshop, single, cycles along the Bosphorus."
+    },
+    {
+      "profile_id": "v2_b07_p012",
+      "split": "train",
+      "scenario_family": "b07_hatay_glassblower",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Hatay",
+      "profile_brief": "Glassblower from a family workshop, married, three children, enjoys painting glass ornaments."
+    },
+    {
+      "profile_id": "v2_b07_p013",
+      "split": "train",
+      "scenario_family": "b07_edirne_rose",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Edirne and Isparta",
+      "profile_brief": "Rose oil distiller who moved from Edirne to Isparta, married, collects antique perfume bottles."
+    },
+    {
+      "profile_id": "v2_b07_p014",
+      "split": "train",
+      "scenario_family": "b07_kirklareli_forest",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Kırklareli and Strandja forest",
+      "profile_brief": "Charcoal maker who later worked for the forestry office, married, keeps goats."
+    },
+    {
+      "profile_id": "v2_b07_p015",
+      "split": "train",
+      "scenario_family": "b07_trabzon_ferry_cook",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Trabzon",
+      "profile_brief": "Hotel chef who specializes in Black Sea cuisine, married, one son, plays football."
+    },
+    {
+      "profile_id": "v2_b07_p016",
+      "split": "train",
+      "scenario_family": "b07_urla_grandson",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir, Urla",
+      "profile_brief": "Teenager living with grandparents, plays the drums, helps at the family artichoke field."
+    },
+    {
+      "profile_id": "v2_b07_p017",
+      "split": "train",
+      "scenario_family": "b07_nevsehir_wine",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Nevşehir and Ürgüp",
+      "profile_brief": "Vineyard owner who makes grape molasses and dried fruit, widow, four grandchildren."
+    },
+    {
+      "profile_id": "v2_b07_p018",
+      "split": "train",
+      "scenario_family": "b07_ankara_bus_mechanic",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "City bus mechanic who coached a neighborhood wrestling club, father of four."
+    },
+    {
+      "profile_id": "v2_b07_p019",
+      "split": "train",
+      "scenario_family": "b07_rize_ferry_kid",
+      "period_focus": "1990s–2000s",
+      "setting_prompt": "Rize",
+      "profile_brief": "Childhood memories of a girl who grew up near the harbor, now a dentist."
+    },
+    {
+      "profile_id": "v2_b07_p020",
+      "split": "train",
+      "scenario_family": "b07_yalova_flower_nursery",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Yalova",
+      "profile_brief": "Flower nursery worker and amateur beekeeper, married, two daughters."
+    }
+  ]
+}
