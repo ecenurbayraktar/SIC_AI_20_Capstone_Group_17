@@ -1,0 +1,1288 @@
+{
+  "schema_version": 1,
+  "kind": "batch",
+  "dataset": "memories.json",
+  "batch_id": "v02",
+  "method": "AI-authored fictional profile briefs and Turkish notes with a separate annotation and fluency review",
+  "seed": 502,
+  "draft_source_sha256": "3debd3ac2ac509d4dbb5aac2c38623d97c4be358f1d0a0a612e7629f4925dd67",
+  "profile_source_sha256": [
+    "e080a90e13b8a7f9d18f783284436f352f21ac06eb1d3fda407c61e102015231"
+  ],
+  "rejected_drafts": {},
+  "provenance": [
+    {
+      "memory_id": "v2_v02_m0001",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e04",
+      "draft_id": "p019_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0002",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e03",
+      "draft_id": "p020_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0003",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e06",
+      "draft_id": "p006_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0004",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e02",
+      "draft_id": "p002_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0005",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e01",
+      "draft_id": "p005_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0006",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e04",
+      "draft_id": "p001_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0007",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e06",
+      "draft_id": "p003_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0008",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e02",
+      "draft_id": "p015_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0009",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e05",
+      "draft_id": "p019_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0010",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e03",
+      "draft_id": "p005_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0011",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e04",
+      "draft_id": "p017_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0012",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e02",
+      "draft_id": "p017_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0013",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e05",
+      "draft_id": "p009_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0014",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e06",
+      "draft_id": "p013_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0015",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e04",
+      "draft_id": "p010_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0016",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e01",
+      "draft_id": "p004_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0017",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e04",
+      "draft_id": "p014_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0018",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e02",
+      "draft_id": "p007_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0019",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e02",
+      "draft_id": "p011_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0020",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e04",
+      "draft_id": "p007_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0021",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e01",
+      "draft_id": "p012_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0022",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e05",
+      "draft_id": "p012_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0023",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e02",
+      "draft_id": "p014_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0024",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e05",
+      "draft_id": "p005_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0025",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e05",
+      "draft_id": "p020_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0026",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e01",
+      "draft_id": "p020_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0027",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e01",
+      "draft_id": "p008_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0028",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e06",
+      "draft_id": "p009_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0029",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e03",
+      "draft_id": "p008_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0030",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e06",
+      "draft_id": "p008_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0031",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e02",
+      "draft_id": "p021_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0032",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e03",
+      "draft_id": "p004_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0033",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e04",
+      "draft_id": "p006_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0034",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e02",
+      "draft_id": "p001_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0035",
+      "profile_id": "v2_v02_p022",
+      "split": "validation",
+      "scenario_family": "v02_vb_corum_chickpea",
+      "scenario_id": "v02_vb_corum_chickpea_e02",
+      "draft_id": "p022_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0036",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e01",
+      "draft_id": "p018_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0037",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e01",
+      "draft_id": "p007_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0038",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e06",
+      "draft_id": "p010_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0039",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e03",
+      "draft_id": "p011_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0040",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e03",
+      "draft_id": "p013_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0041",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e06",
+      "draft_id": "p021_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0042",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e03",
+      "draft_id": "p009_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0043",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e05",
+      "draft_id": "p008_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0044",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e04",
+      "draft_id": "p003_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0045",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e01",
+      "draft_id": "p011_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0046",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e05",
+      "draft_id": "p010_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0047",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e02",
+      "draft_id": "p020_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0048",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e05",
+      "draft_id": "p013_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0049",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e06",
+      "draft_id": "p011_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0050",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e03",
+      "draft_id": "p007_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0051",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e04",
+      "draft_id": "p012_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0052",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e04",
+      "draft_id": "p015_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0053",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e04",
+      "draft_id": "p009_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0054",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e03",
+      "draft_id": "p015_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0055",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e06",
+      "draft_id": "p014_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0056",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e02",
+      "draft_id": "p010_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0057",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e06",
+      "draft_id": "p017_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0058",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e05",
+      "draft_id": "p002_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0059",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e03",
+      "draft_id": "p021_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0060",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e06",
+      "draft_id": "p004_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0061",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e01",
+      "draft_id": "p013_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0062",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e04",
+      "draft_id": "p021_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0063",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e01",
+      "draft_id": "p001_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0064",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e04",
+      "draft_id": "p005_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0065",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e03",
+      "draft_id": "p003_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0066",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e04",
+      "draft_id": "p011_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0067",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e02",
+      "draft_id": "p009_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0068",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e03",
+      "draft_id": "p006_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0069",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e03",
+      "draft_id": "p016_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0070",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e06",
+      "draft_id": "p012_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0071",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e05",
+      "draft_id": "p006_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0072",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e05",
+      "draft_id": "p017_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0073",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e02",
+      "draft_id": "p004_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0074",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e04",
+      "draft_id": "p018_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0075",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e01",
+      "draft_id": "p021_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0076",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e03",
+      "draft_id": "p001_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0077",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e06",
+      "draft_id": "p016_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0078",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e04",
+      "draft_id": "p020_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0079",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e05",
+      "draft_id": "p003_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0080",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e01",
+      "draft_id": "p006_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0081",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e01",
+      "draft_id": "p003_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0082",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e03",
+      "draft_id": "p010_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0083",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e01",
+      "draft_id": "p002_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0084",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e04",
+      "draft_id": "p013_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0085",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e01",
+      "draft_id": "p017_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0086",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e02",
+      "draft_id": "p012_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0087",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e05",
+      "draft_id": "p018_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0088",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e05",
+      "draft_id": "p004_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0089",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e01",
+      "draft_id": "p014_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0090",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e06",
+      "draft_id": "p002_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0091",
+      "profile_id": "v2_v02_p021",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_sim_kartal",
+      "scenario_id": "v02_vb_istanbul_sim_kartal_e05",
+      "draft_id": "p021_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0092",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e05",
+      "draft_id": "p001_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0093",
+      "profile_id": "v2_v02_p022",
+      "split": "validation",
+      "scenario_family": "v02_vb_corum_chickpea",
+      "scenario_id": "v02_vb_corum_chickpea_e01",
+      "draft_id": "p022_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0094",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e03",
+      "draft_id": "p002_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0095",
+      "profile_id": "v2_v02_p013",
+      "split": "validation",
+      "scenario_family": "v02_vb_kayseri_carpet_trader",
+      "scenario_id": "v02_vb_kayseri_carpet_trader_e02",
+      "draft_id": "p013_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0096",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e01",
+      "draft_id": "p019_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0097",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e02",
+      "draft_id": "p016_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0098",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e06",
+      "draft_id": "p005_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0099",
+      "profile_id": "v2_v02_p012",
+      "split": "validation",
+      "scenario_family": "v02_vb_young_vet_nurse",
+      "scenario_id": "v02_vb_young_vet_nurse_e03",
+      "draft_id": "p012_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0100",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e05",
+      "draft_id": "p015_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0101",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e03",
+      "draft_id": "p018_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0102",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e06",
+      "draft_id": "p007_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0103",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e01",
+      "draft_id": "p015_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0104",
+      "profile_id": "v2_v02_p003",
+      "split": "validation",
+      "scenario_family": "v02_vb_erzurum_jewelry",
+      "scenario_id": "v02_vb_erzurum_jewelry_e02",
+      "draft_id": "p003_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0105",
+      "profile_id": "v2_v02_p017",
+      "split": "validation",
+      "scenario_family": "v02_vb_bolu_foster_family",
+      "scenario_id": "v02_vb_bolu_foster_family_e03",
+      "draft_id": "p017_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0106",
+      "profile_id": "v2_v02_p020",
+      "split": "validation",
+      "scenario_family": "v02_vb_izmir_grandson_fisher",
+      "scenario_id": "v02_vb_izmir_grandson_fisher_e06",
+      "draft_id": "p020_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0107",
+      "profile_id": "v2_v02_p005",
+      "split": "validation",
+      "scenario_family": "v02_vb_konya_tailor_grandma",
+      "scenario_id": "v02_vb_konya_tailor_grandma_e02",
+      "draft_id": "p005_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0108",
+      "profile_id": "v2_v02_p007",
+      "split": "validation",
+      "scenario_family": "v02_vb_eskisehir_tram_mother",
+      "scenario_id": "v02_vb_eskisehir_tram_mother_e05",
+      "draft_id": "p007_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0109",
+      "profile_id": "v2_v02_p006",
+      "split": "validation",
+      "scenario_family": "v02_vb_mardin_photographer_woman",
+      "scenario_id": "v02_vb_mardin_photographer_woman_e02",
+      "draft_id": "p006_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0110",
+      "profile_id": "v2_v02_p002",
+      "split": "validation",
+      "scenario_family": "v02_vb_istanbul_bus_garage_cook",
+      "scenario_id": "v02_vb_istanbul_bus_garage_cook_e04",
+      "draft_id": "p002_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0111",
+      "profile_id": "v2_v02_p011",
+      "split": "validation",
+      "scenario_family": "v02_vb_kocaeli_steel_mill",
+      "scenario_id": "v02_vb_kocaeli_steel_mill_e05",
+      "draft_id": "p011_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0112",
+      "profile_id": "v2_v02_p009",
+      "split": "validation",
+      "scenario_family": "v02_vb_retired_postman_gardener",
+      "scenario_id": "v02_vb_retired_postman_gardener_e01",
+      "draft_id": "p009_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0113",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e06",
+      "draft_id": "p018_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0114",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e05",
+      "draft_id": "p014_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0115",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e02",
+      "draft_id": "p019_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0116",
+      "profile_id": "v2_v02_p001",
+      "split": "validation",
+      "scenario_family": "v02_vb_border_village_teacher",
+      "scenario_id": "v02_vb_border_village_teacher_e06",
+      "draft_id": "p001_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0117",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e01",
+      "draft_id": "p016_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0118",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e03",
+      "draft_id": "p019_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0119",
+      "profile_id": "v2_v02_p010",
+      "split": "validation",
+      "scenario_family": "v02_vb_sinop_ship_radio",
+      "scenario_id": "v02_vb_sinop_ship_radio_e01",
+      "draft_id": "p010_e01",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0120",
+      "profile_id": "v2_v02_p019",
+      "split": "validation",
+      "scenario_family": "v02_vb_rize_tea_researcher",
+      "scenario_id": "v02_vb_rize_tea_researcher_e06",
+      "draft_id": "p019_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0121",
+      "profile_id": "v2_v02_p004",
+      "split": "validation",
+      "scenario_family": "v02_vb_digital_nomad",
+      "scenario_id": "v02_vb_digital_nomad_e04",
+      "draft_id": "p004_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0122",
+      "profile_id": "v2_v02_p015",
+      "split": "validation",
+      "scenario_family": "v02_vb_ankara_civil_servant_painter",
+      "scenario_id": "v02_vb_ankara_civil_servant_painter_e06",
+      "draft_id": "p015_e06",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0123",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e05",
+      "draft_id": "p016_e05",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0124",
+      "profile_id": "v2_v02_p018",
+      "split": "validation",
+      "scenario_family": "v02_vb_diyarbakir_tailor",
+      "scenario_id": "v02_vb_diyarbakir_tailor_e02",
+      "draft_id": "p018_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0125",
+      "profile_id": "v2_v02_p022",
+      "split": "validation",
+      "scenario_family": "v02_vb_corum_chickpea",
+      "scenario_id": "v02_vb_corum_chickpea_e03",
+      "draft_id": "p022_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0126",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e04",
+      "draft_id": "p008_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0127",
+      "profile_id": "v2_v02_p014",
+      "split": "validation",
+      "scenario_family": "v02_vb_antalya_banana",
+      "scenario_id": "v02_vb_antalya_banana_e03",
+      "draft_id": "p014_e03",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0128",
+      "profile_id": "v2_v02_p008",
+      "split": "validation",
+      "scenario_family": "v02_vb_trabzon_fisherman_kid",
+      "scenario_id": "v02_vb_trabzon_fisherman_kid_e02",
+      "draft_id": "p008_e02",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0129",
+      "profile_id": "v2_v02_p016",
+      "split": "validation",
+      "scenario_family": "v02_vb_gaziantep_baklava_apprentice",
+      "scenario_id": "v02_vb_gaziantep_baklava_apprentice_e04",
+      "draft_id": "p016_e04",
+      "batch_id": "v02"
+    },
+    {
+      "memory_id": "v2_v02_m0130",
+      "profile_id": "v2_v02_p022",
+      "split": "validation",
+      "scenario_family": "v02_vb_corum_chickpea",
+      "scenario_id": "v02_vb_corum_chickpea_e04",
+      "draft_id": "p022_e04",
+      "batch_id": "v02"
+    }
+  ],
+  "quality": {
+    "records_checked": 130,
+    "records_with_valid_fields": 130,
+    "reference_records_checked": 200,
+    "similarity_threshold": 0.5,
+    "issues": [],
+    "near_duplicate_candidates": [],
+    "unresolved_candidates": 0,
+    "distribution": {
+      "memories": 130,
+      "profiles": 22,
+      "label_counts": {
+        "FAMILY": 39,
+        "CAREER": 33,
+        "HOBBY": 30,
+        "TRAVEL": 27,
+        "FOOD": 28,
+        "OTHER": 19
+      },
+      "label_cooccurrence": {
+        "FAMILY": {
+          "FAMILY": 39,
+          "CAREER": 0,
+          "HOBBY": 5,
+          "TRAVEL": 7,
+          "FOOD": 10,
+          "OTHER": 0
+        },
+        "CAREER": {
+          "FAMILY": 0,
+          "CAREER": 33,
+          "HOBBY": 2,
+          "TRAVEL": 7,
+          "FOOD": 2,
+          "OTHER": 0
+        },
+        "HOBBY": {
+          "FAMILY": 5,
+          "CAREER": 2,
+          "HOBBY": 30,
+          "TRAVEL": 8,
+          "FOOD": 2,
+          "OTHER": 0
+        },
+        "TRAVEL": {
+          "FAMILY": 7,
+          "CAREER": 7,
+          "HOBBY": 8,
+          "TRAVEL": 27,
+          "FOOD": 3,
+          "OTHER": 0
+        },
+        "FOOD": {
+          "FAMILY": 10,
+          "CAREER": 2,
+          "HOBBY": 2,
+          "TRAVEL": 3,
+          "FOOD": 28,
+          "OTHER": 0
+        },
+        "OTHER": {
+          "FAMILY": 0,
+          "CAREER": 0,
+          "HOBBY": 0,
+          "TRAVEL": 0,
+          "FOOD": 0,
+          "OTHER": 19
+        }
+      },
+      "labels_per_memory": {
+        "1": 84,
+        "2": 46
+      },
+      "multilabel_share": 0.3538,
+      "memories_per_profile": {
+        "4": 1,
+        "6": 21
+      },
+      "word_lengths": {
+        "minimum": 9,
+        "median": 24.0,
+        "maximum": 45,
+        "bands": {
+          "8-13": 15,
+          "14-24": 60,
+          "25-35": 39,
+          "36-45": 16
+        }
+      },
+      "source_prefixes": {
+        "v2": 130
+      },
+      "approval_status": {
+        "approved": 130
+      },
+      "sensitivity": {
+        "false": 130
+      }
+    }
+  },
+  "dataset_hashes": {
+    "memories.json": "4d4c61a2984ce81a0ff5d2db37eb29ead85441c4d3652c34ff8c2a6239577bff"
+  }
+}
