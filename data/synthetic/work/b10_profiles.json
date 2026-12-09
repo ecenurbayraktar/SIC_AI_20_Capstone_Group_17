@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "namespace": "b10",
+  "method": "Curated fictional profile briefs for batch b10.",
+  "profiles": [
+    {
+      "profile_id": "v2_b10_p001",
+      "split": "train",
+      "scenario_family": "b10_data_center_shift",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul and Kocaeli",
+      "profile_brief": "Data center night technician, shares a flat with a cousin, climbs at an indoor gym."
+    },
+    {
+      "profile_id": "v2_b10_p002",
+      "split": "train",
+      "scenario_family": "b10_bayburt_tandoor",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Bayburt villages",
+      "profile_brief": "Woman who baked in the village tandoor and raised five children; told by her youngest son in her own words."
+    },
+    {
+      "profile_id": "v2_b10_p003",
+      "split": "train",
+      "scenario_family": "b10_app_designer_mom",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Mobile app designer and mother of twin toddlers, partner works shifts, plays board games online."
+    },
+    {
+      "profile_id": "v2_b10_p004",
+      "split": "train",
+      "scenario_family": "b10_thrace_sunflower",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Edirne and Kırklareli villages",
+      "profile_brief": "Sunflower farmer who sings in a Balkan folk group, married, two daughters."
+    },
+    {
+      "profile_id": "v2_b10_p005",
+      "split": "train",
+      "scenario_family": "b10_ambulance_driver",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Konya and central Anatolian highways",
+      "profile_brief": "Ambulance driver, married, one son, restores old bicycles."
+    },
+    {
+      "profile_id": "v2_b10_p006",
+      "split": "train",
+      "scenario_family": "b10_foreign_bride_kayseri",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Kayseri",
+      "profile_brief": "Woman from Kazakhstan who married into a Kayseri family, runs a small sewing workshop."
+    },
+    {
+      "profile_id": "v2_b10_p007",
+      "split": "train",
+      "scenario_family": "b10_gaziantep_kid_footballer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Gaziantep",
+      "profile_brief": "Teenage boy on a youth football academy, lives with parents and grandmother, helps at the family pistachio stall."
+    },
+    {
+      "profile_id": "v2_b10_p008",
+      "split": "train",
+      "scenario_family": "b10_caregiver_summary_elif",
+      "period_focus": "1940s–2020s",
+      "setting_prompt": "Izmir care home",
+      "profile_brief": "Ninety-year-old resident who was a seamstress; notes written by her caregiver."
+    },
+    {
+      "profile_id": "v2_b10_p009",
+      "split": "train",
+      "scenario_family": "b10_rize_drone_farmer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Rize",
+      "profile_brief": "Young tea farmer who uses drones to monitor fields, single, plays the tulum."
+    },
+    {
+      "profile_id": "v2_b10_p010",
+      "split": "train",
+      "scenario_family": "b10_hotel_receptionist_cappadocia",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Nevşehir, Ürgüp",
+      "profile_brief": "Cave hotel receptionist studying languages online, single mother of a daughter."
+    },
+    {
+      "profile_id": "v2_b10_p011",
+      "split": "train",
+      "scenario_family": "b10_sinop_ship_carpenter",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Sinop",
+      "profile_brief": "Wooden boat builder who trained his nephew, married, collects old ship lanterns."
+    },
+    {
+      "profile_id": "v2_b10_p012",
+      "split": "train",
+      "scenario_family": "b10_ankara_retired_judge",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Retired judge who writes memoirs and tends roses, widower, two sons."
+    },
+    {
+      "profile_id": "v2_b10_p013",
+      "split": "train",
+      "scenario_family": "b10_istanbul_courier_bike",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Bicycle courier and university dropout, lives alone, cooks experimental dishes."
+    },
+    {
+      "profile_id": "v2_b10_p014",
+      "split": "train",
+      "scenario_family": "b10_bitlis_tobacco_kid",
+      "period_focus": "1990s–2000s",
+      "setting_prompt": "Bitlis",
+      "profile_brief": "Childhood memories of a girl who grew up among tobacco fields, now a high school chemistry teacher."
+    },
+    {
+      "profile_id": "v2_b10_p015",
+      "split": "train",
+      "scenario_family": "b10_mersin_grandpa_storyteller",
+      "period_focus": "1940s–2010s",
+      "setting_prompt": "Mersin, Silifke",
+      "profile_brief": "Grandfather who told stories about camel caravans; told by his grandson."
+    },
+    {
+      "profile_id": "v2_b10_p016",
+      "split": "train",
+      "scenario_family": "b10_trabzon_university_cook",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Trabzon",
+      "profile_brief": "University dining hall cook, married, three children, grows strawberries."
+    },
+    {
+      "profile_id": "v2_b10_p017",
+      "split": "train",
+      "scenario_family": "b10_denizli_marathon",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Denizli",
+      "profile_brief": "Bank teller who runs marathons, single, volunteers at a dog shelter."
+    }
+  ]
+}
