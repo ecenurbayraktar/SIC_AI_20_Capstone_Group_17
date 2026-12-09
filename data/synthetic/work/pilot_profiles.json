@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "namespace": "pilot_a",
+  "method": "Curated fictional profile briefs for the reviewed development pilot.",
+  "profiles": [
+    {
+      "profile_id": "v2_pilot_a_p001",
+      "split": "train",
+      "scenario_family": "pilot_a_coop_and_courtyard",
+      "period_focus": "1950s–2010s",
+      "setting_prompt": "Konya plain and small towns",
+      "profile_brief": "Retired grain-cooperative clerk with a sister and an adult daughter; learns mandolin with the daughter as a leisure activity."
+    },
+    {
+      "profile_id": "v2_pilot_a_p002",
+      "split": "train",
+      "scenario_family": "pilot_a_stage_and_weekends",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Stage sound technician who also records outdoor sounds in free time; has a younger brother."
+    },
+    {
+      "profile_id": "v2_pilot_a_p003",
+      "split": "train",
+      "scenario_family": "pilot_a_coastal_food_trade",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Canakkale coastal district",
+      "profile_brief": "Small seafood-stall owner who experiments with recipes, collects maps for leisure, and has a son."
+    },
+    {
+      "profile_id": "v2_pilot_a_p004",
+      "split": "train",
+      "scenario_family": "pilot_a_school_and_design",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Ankara and inland cities",
+      "profile_brief": "Former architecture student and later architect; keeps a sketchbook as a hobby and has an older sister."
+    },
+    {
+      "profile_id": "v2_pilot_a_p005",
+      "split": "train",
+      "scenario_family": "pilot_a_shift_and_home",
+      "period_focus": "1960s–2020s",
+      "setting_prompt": "Izmit industrial district",
+      "profile_brief": "Retired municipal bus driver with a spouse and a son; grows ornamental houseplants."
+    },
+    {
+      "profile_id": "v2_pilot_a_p006",
+      "split": "train",
+      "scenario_family": "pilot_a_craft_and_neighborhood",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Diyarbakir and nearby towns",
+      "profile_brief": "Textile dyer with a younger sister; grew up between a rural household and a city workshop."
+    },
+    {
+      "profile_id": "v2_pilot_a_p007",
+      "split": "train",
+      "scenario_family": "pilot_a_screen_and_family_album",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Eskisehir and western cities",
+      "profile_brief": "Municipal digital-services worker who hikes and makes paper crafts with a younger sibling; has cousins in another town."
+    },
+    {
+      "profile_id": "v2_pilot_a_p008",
+      "split": "train",
+      "scenario_family": "pilot_a_public_kitchen_and_home",
+      "period_focus": "1960s–2020s",
+      "setting_prompt": "Ankara and nearby towns",
+      "profile_brief": "Retired hospital kitchen supervisor who cooks at home; has a daughter and an older aunt."
+    },
+    {
+      "profile_id": "v2_pilot_a_p009",
+      "split": "train",
+      "scenario_family": "pilot_a_market_and_hill_towns",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Ordu countryside and coastal towns",
+      "profile_brief": "Dairy cooperative member who manages market logistics; has a son and a sister."
+    },
+    {
+      "profile_id": "v2_pilot_a_p010",
+      "split": "train",
+      "scenario_family": "pilot_a_bicycles_and_music",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Sakarya and the Marmara region",
+      "profile_brief": "Bicycle mechanic who rides and plays harmonica for leisure; has an older brother."
+    },
+    {
+      "profile_id": "v2_pilot_a_p011",
+      "split": "train",
+      "scenario_family": "pilot_a_workbench_and_weekends",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Bursa industrial district",
+      "profile_brief": "Former quality-control worker in a metal factory; has a spouse and a daughter with whom the narrator plays board games."
+    },
+    {
+      "profile_id": "v2_pilot_a_p012",
+      "split": "train",
+      "scenario_family": "pilot_a_theatre_and_home",
+      "period_focus": "1960s–2020s",
+      "setting_prompt": "Izmir and western coastal towns",
+      "profile_brief": "Former stage-prop maker who performs amateur theatre after retirement; has an older sister and a nephew."
+    },
+    {
+      "profile_id": "v2_pilot_a_p013",
+      "split": "train",
+      "scenario_family": "pilot_a_tools_and_town_events",
+      "period_focus": "1960s–2010s",
+      "setting_prompt": "Nigde small towns",
+      "profile_brief": "Former seasonal canteen cook who later repaired locks; does cord crafts for leisure and has a son."
+    },
+    {
+      "profile_id": "v2_pilot_a_p014",
+      "split": "train",
+      "scenario_family": "pilot_a_library_and_local_history",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Samsun and northern towns",
+      "profile_brief": "Library collections worker with an older uncle; sketches and carves stamps in free time."
+    },
+    {
+      "profile_id": "v2_pilot_a_p015",
+      "split": "train",
+      "scenario_family": "pilot_a_routes_and_market_food",
+      "period_focus": "1970s–2020s",
+      "setting_prompt": "Antalya and southern coastal towns",
+      "profile_brief": "Former shuttle dispatcher who belongs to an amateur photo club and has a daughter."
+    },
+    {
+      "profile_id": "v2_pilot_a_p016",
+      "split": "train",
+      "scenario_family": "pilot_a_logistics_and_festival",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Denizli outskirts and nearby cities",
+      "profile_brief": "Warehouse inventory worker and amateur singer; has a sister and a spouse."
+    },
+    {
+      "profile_id": "v2_pilot_a_p017",
+      "split": "train",
+      "scenario_family": "pilot_a_rural_to_technical_work",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Kutahya countryside and Eskisehir",
+      "profile_brief": "Solar installation technician who grew up in a village; spends leisure time making stamps and has a younger sister."
+    }
+  ]
+}
