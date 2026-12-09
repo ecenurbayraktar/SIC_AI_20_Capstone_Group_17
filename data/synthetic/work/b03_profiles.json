@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b03",
+  "method": "Curated fictional profile briefs for batch b03.",
+  "profiles": [
+    {
+      "profile_id": "v2_b03_p001",
+      "split": "train",
+      "scenario_family": "b03_sinop_nets",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Sinop and Black Sea coast",
+      "profile_brief": "Fisherman in a cooperative, father of three daughters, mends nets and whittles spoons."
+    },
+    {
+      "profile_id": "v2_b03_p002",
+      "split": "train",
+      "scenario_family": "b03_malatya_pharmacy",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Malatya",
+      "profile_brief": "Pharmacist running a neighborhood pharmacy, married, grows apricots on family land."
+    },
+    {
+      "profile_id": "v2_b03_p003",
+      "split": "train",
+      "scenario_family": "b03_truck_routes",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Mersin and long-haul routes to Iran",
+      "profile_brief": "Long-haul truck driver, divorced, two sons, plays backgammon."
+    },
+    {
+      "profile_id": "v2_b03_p004",
+      "split": "train",
+      "scenario_family": "b03_kindergarten_days",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Samsun",
+      "profile_brief": "Kindergarten teacher who sings in a folk choir; has an older brother living in Germany."
+    },
+    {
+      "profile_id": "v2_b03_p005",
+      "split": "train",
+      "scenario_family": "b03_usak_looms",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Uşak villages",
+      "profile_brief": "Carpet weaver who later trained young women at a cooperative; told by a granddaughter."
+    },
+    {
+      "profile_id": "v2_b03_p006",
+      "split": "train",
+      "scenario_family": "b03_ticket_office",
+      "period_focus": "1990s–2010s",
+      "setting_prompt": "Ankara intercity bus terminal",
+      "profile_brief": "Bus company ticket clerk who later managed the office; enjoys crossword puzzles."
+    },
+    {
+      "profile_id": "v2_b03_p007",
+      "split": "train",
+      "scenario_family": "b03_ordu_hives",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Ordu highlands",
+      "profile_brief": "Beekeeper who migrates hives to the plateau each summer, married with a son."
+    },
+    {
+      "profile_id": "v2_b03_p008",
+      "split": "train",
+      "scenario_family": "b03_architect_sketches",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Architect at a small firm, rides a bicycle to work, has a grandmother who lived in a wooden house."
+    },
+    {
+      "profile_id": "v2_b03_p009",
+      "split": "train",
+      "scenario_family": "b03_call_center",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Call center agent studying sociology at night, lives with roommates, plays the ud."
+    },
+    {
+      "profile_id": "v2_b03_p010",
+      "split": "train",
+      "scenario_family": "b03_referee_whistle",
+      "period_focus": "1970s–2000s",
+      "setting_prompt": "Bursa and Marmara towns",
+      "profile_brief": "Retired amateur football referee who worked at a textile factory; grandfather."
+    },
+    {
+      "profile_id": "v2_b03_p011",
+      "split": "train",
+      "scenario_family": "b03_cappadocia_guide",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Nevşehir and Göreme",
+      "profile_brief": "Tour guide speaking three languages, married, collects pottery shards."
+    },
+    {
+      "profile_id": "v2_b03_p012",
+      "split": "train",
+      "scenario_family": "b03_zonguldak_mine",
+      "period_focus": "1970s–2000s",
+      "setting_prompt": "Zonguldak",
+      "profile_brief": "Mining engineer who later taught at a vocational school; father of two."
+    },
+    {
+      "profile_id": "v2_b03_p013",
+      "split": "train",
+      "scenario_family": "b03_kutahya_kiln",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Kütahya",
+      "profile_brief": "Ceramic artist with a small studio, single, mentors apprentices, cooks for neighbors."
+    },
+    {
+      "profile_id": "v2_b03_p014",
+      "split": "train",
+      "scenario_family": "b03_erzincan_cheese",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Erzincan plateau",
+      "profile_brief": "Cheesemaker on a summer pasture, mother of five; told by her son."
+    },
+    {
+      "profile_id": "v2_b03_p015",
+      "split": "train",
+      "scenario_family": "b03_canakkale_post",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Çanakkale and Gelibolu",
+      "profile_brief": "Postman who delivered to villages on a motorcycle, married, enjoys fishing."
+    },
+    {
+      "profile_id": "v2_b03_p016",
+      "split": "train",
+      "scenario_family": "b03_bursa_fire",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Firefighter who coaches children's volleyball, married, one daughter."
+    },
+    {
+      "profile_id": "v2_b03_p017",
+      "split": "train",
+      "scenario_family": "b03_translator_desk",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Istanbul",
+      "profile_brief": "Freelance translator, plays tennis, has an older sister who is a doctor."
+    },
+    {
+      "profile_id": "v2_b03_p018",
+      "split": "train",
+      "scenario_family": "b03_thrace_dairy",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Tekirdağ villages",
+      "profile_brief": "Dairy farmer with forty cows, married, sings at village weddings."
+    },
+    {
+      "profile_id": "v2_b03_p019",
+      "split": "train",
+      "scenario_family": "b03_dental_clinic",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Samsun and Amasya",
+      "profile_brief": "Dental assistant, recently married, runs half marathons."
+    },
+    {
+      "profile_id": "v2_b03_p020",
+      "split": "train",
+      "scenario_family": "b03_tokat_shoemaker",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Tokat",
+      "profile_brief": "Shoemaker who made handmade boots, widowed, enjoys the saz; told by a nurse at the care home."
+    }
+  ]
+}
