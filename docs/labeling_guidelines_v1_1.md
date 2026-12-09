@@ -1,7 +1,7 @@
 # HatıranYeter — Memory Category Labeling Guidelines
 
 **Version:** 1.1  
-**Date:** 2026-11-18  
+**Date:** 2026-11-18 (one-off leisure rule added 2026-12-09)  
 **Task:** Turkish memory notes for multi-label classification  
 **Allowed labels:** `FAMILY`, `CAREER`, `HOBBY`, `TRAVEL`, `FOOD`, `OTHER`
 
@@ -17,7 +17,7 @@ Labels indicate the themes explicitly supported by the memory text, not a person
 |---|---|
 | `FAMILY` | Family members, relationships, shared family experiences or family gatherings |
 | `CAREER` | Work, profession, coworkers, job accomplishments or work-related training |
-| `HOBBY` | Leisure interests, arts, music, sports, crafts, reading, gardening or recurring voluntary activities |
+| `HOBBY` | Leisure interests, arts, music, sports, crafts, reading, gardening or recurring voluntary activities, including a one-off leisure activity the person actively does (see §4) |
 | `TRAVEL` | Journeys, vacations, exploring destinations or visiting places as an experience |
 | `FOOD` | Cooking, recipes, tastes, preparing or sharing a particular food or meal |
 | `OTHER` | No clear evidence for any of the above five topics |
@@ -41,6 +41,10 @@ Labels indicate the themes explicitly supported by the memory text, not a person
 | “Otelde kahvaltı ettikten sonra müzeyi gezdik.” | `TRAVEL` | Breakfast is incidental |
 | “Her akşam kitap okurdum.” | `HOBBY` | Reading is the focus |
 | “Yağmurun cama vuruşunu sessizce dinledim.” | `OTHER` | No supported specific category |
+| “Bir pazar günü kızımla kağıttan uçurtma yapıp parkta uçurduk.” | `FAMILY`, `HOBBY` | A one-off leisure activity the person actively does counts as `HOBBY` |
+| “Bir kez arkadaşımla açık hava konserine gittik.” | `OTHER` | A one-off visit as an audience member, with no stated interest |
+
+**One-off leisure activities.** A leisure activity that happens only once still supports `HOBBY` when the person actively does or makes something, such as building a kite, painting, a craft project or playing a match. A single visit as an audience member, such as one concert, one cinema night or one match watched, supports `OTHER` unless the note states an interest in the activity or describes it as recurring. Other substantial themes in the note, such as `FAMILY` or `TRAVEL`, are labeled as usual.
 
 A **multi-label note is not an error**. Keep its full set of justified labels for training and evaluation.
 
