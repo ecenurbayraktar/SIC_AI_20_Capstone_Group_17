@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b08",
+  "method": "Curated fictional profile briefs for batch b08.",
+  "profiles": [
+    {
+      "profile_id": "v2_b08_p001",
+      "split": "train",
+      "scenario_family": "b08_amasra_cooperative",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Bartın and Amasra",
+      "profile_brief": "Woman who runs a seafood cooperative kitchen, married, two sons, sings at weddings."
+    },
+    {
+      "profile_id": "v2_b08_p002",
+      "split": "train",
+      "scenario_family": "b08_izmir_tram_driver",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Tram driver, married, one daughter, practices archery at weekends."
+    },
+    {
+      "profile_id": "v2_b08_p003",
+      "split": "train",
+      "scenario_family": "b08_kahta_ferryman",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Adıyaman, Kahta",
+      "profile_brief": "Ferryman on the Atatürk dam lake, father of five, grows pistachios."
+    },
+    {
+      "profile_id": "v2_b08_p004",
+      "split": "train",
+      "scenario_family": "b08_kocaeli_nurse_student",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Kocaeli",
+      "profile_brief": "Nursing student who works part-time at a pharmacy, lives with an aunt, rows on a university team."
+    },
+    {
+      "profile_id": "v2_b08_p005",
+      "split": "train",
+      "scenario_family": "b08_elazig_harput",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Elazığ and Harput",
+      "profile_brief": "Coppersmith who later became a folk music teacher; told by his grandson."
+    },
+    {
+      "profile_id": "v2_b08_p006",
+      "split": "train",
+      "scenario_family": "b08_bolu_cook_school",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Bolu and Mengen",
+      "profile_brief": "Graduate of a cooking school who works in a mountain hotel, single, ski touring."
+    },
+    {
+      "profile_id": "v2_b08_p007",
+      "split": "train",
+      "scenario_family": "b08_mus_tulips",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Muş plain",
+      "profile_brief": "Agricultural engineer who protects the Muş tulip, married, three children."
+    },
+    {
+      "profile_id": "v2_b08_p008",
+      "split": "train",
+      "scenario_family": "b08_samsun_tobacco_woman",
+      "period_focus": "1960s–1990s",
+      "setting_prompt": "Samsun, Bafra",
+      "profile_brief": "Tobacco factory worker who later ran a tailor shop; told by her daughter."
+    },
+    {
+      "profile_id": "v2_b08_p009",
+      "split": "train",
+      "scenario_family": "b08_manisa_wrestling_ref",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Manisa",
+      "profile_brief": "Amateur football club treasurer who works at a grape drying facility, married, likes Mesir festival."
+    },
+    {
+      "profile_id": "v2_b08_p010",
+      "split": "train",
+      "scenario_family": "b08_ankara_metro_engineer",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Metro signal engineer, partnered, enjoys making pottery."
+    },
+    {
+      "profile_id": "v2_b08_p011",
+      "split": "train",
+      "scenario_family": "b08_kemaliye_stairs",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Erzincan, Kemaliye",
+      "profile_brief": "Village woman who carried water on the stone stairway, later became a weaver; told by her niece."
+    },
+    {
+      "profile_id": "v2_b08_p012",
+      "split": "train",
+      "scenario_family": "b08_kars_train_kid",
+      "period_focus": "1990s–2010s",
+      "setting_prompt": "Kars and Erzurum",
+      "profile_brief": "Childhood memories of a boy whose father was a railway worker, now an IT technician."
+    },
+    {
+      "profile_id": "v2_b08_p013",
+      "split": "train",
+      "scenario_family": "b08_ayvalik_olive_soap",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ayvalık",
+      "profile_brief": "Olive soap maker who left an office job in Istanbul, single mother, swims at dawn."
+    },
+    {
+      "profile_id": "v2_b08_p014",
+      "split": "train",
+      "scenario_family": "b08_hakkari_winter_school",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Hakkari, Yüksekova",
+      "profile_brief": "Young English teacher on her first posting, single, writes travel notes."
+    },
+    {
+      "profile_id": "v2_b08_p015",
+      "split": "train",
+      "scenario_family": "b08_bursa_silk_market",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Bursa, Koza Han",
+      "profile_brief": "Silk scarf seller in the historic Koza Han, married, one daughter, plays backgammon."
+    },
+    {
+      "profile_id": "v2_b08_p016",
+      "split": "train",
+      "scenario_family": "b08_igdir_apricot_truck",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Iğdır",
+      "profile_brief": "Apricot trader who drives produce to Istanbul markets, father of four."
+    },
+    {
+      "profile_id": "v2_b08_p017",
+      "split": "train",
+      "scenario_family": "b08_eskisehir_physicist",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Eskişehir",
+      "profile_brief": "University physics lecturer who builds telescopes, married, one son."
+    },
+    {
+      "profile_id": "v2_b08_p018",
+      "split": "train",
+      "scenario_family": "b08_gaziantep_copper_kid",
+      "period_focus": "2000s–2010s",
+      "setting_prompt": "Gaziantep",
+      "profile_brief": "Childhood memories of a girl who grew up above her father's copper shop, now a pharmacist."
+    },
+    {
+      "profile_id": "v2_b08_p019",
+      "split": "train",
+      "scenario_family": "b08_bodrum_sponge_diver",
+      "period_focus": "1950s–1990s",
+      "setting_prompt": "Bodrum",
+      "profile_brief": "Sponge diver who later became a boat builder; told by his daughter."
+    },
+    {
+      "profile_id": "v2_b08_p020",
+      "split": "train",
+      "scenario_family": "b08_ordu_kids_choir",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Ordu",
+      "profile_brief": "Children's choir conductor and hazelnut farmer's daughter, married, one baby."
+    }
+  ]
+}
