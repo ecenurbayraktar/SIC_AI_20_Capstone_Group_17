@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "namespace": "b04",
+  "method": "Curated fictional profile briefs for batch b04.",
+  "profiles": [
+    {
+      "profile_id": "v2_b04_p001",
+      "split": "train",
+      "scenario_family": "b04_rail_geography",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Eskişehir and rail towns",
+      "profile_brief": "Retired geography teacher who travels by regional trains, widowed, keeps a pressed-flower album."
+    },
+    {
+      "profile_id": "v2_b04_p002",
+      "split": "train",
+      "scenario_family": "b04_cabin_crew",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Istanbul and international routes",
+      "profile_brief": "Flight attendant, married to a pilot, runs on layovers."
+    },
+    {
+      "profile_id": "v2_b04_p003",
+      "split": "train",
+      "scenario_family": "b04_bodrum_season",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Bodrum and Aegean resorts",
+      "profile_brief": "Seasonal hotel waiter from Mardin, sends money home, plays darts."
+    },
+    {
+      "profile_id": "v2_b04_p004",
+      "split": "train",
+      "scenario_family": "b04_van_lake",
+      "period_focus": "1970s–2010s",
+      "setting_prompt": "Van and the lake shore",
+      "profile_brief": "Lake fisherman who catches pearl mullet, father of six, plays the def at weddings."
+    },
+    {
+      "profile_id": "v2_b04_p005",
+      "split": "train",
+      "scenario_family": "b04_antakya_kunefe",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Antakya",
+      "profile_brief": "Künefe maker at a family shop, married, three children, tends a rooftop garden."
+    },
+    {
+      "profile_id": "v2_b04_p006",
+      "split": "train",
+      "scenario_family": "b04_nigde_peaks",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Niğde and the Aladağlar",
+      "profile_brief": "Land registry clerk and amateur mountaineer, single, keeps a summit diary."
+    },
+    {
+      "profile_id": "v2_b04_p007",
+      "split": "train",
+      "scenario_family": "b04_diyarbakir_lens",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Diyarbakır",
+      "profile_brief": "Wedding photographer, married, enjoys cooking for large gatherings."
+    },
+    {
+      "profile_id": "v2_b04_p008",
+      "split": "train",
+      "scenario_family": "b04_erasmus_spain",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Trabzon and Valencia",
+      "profile_brief": "Engineering student who did an exchange semester in Spain, plays basketball."
+    },
+    {
+      "profile_id": "v2_b04_p009",
+      "split": "train",
+      "scenario_family": "b04_izmir_taxi",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Izmir",
+      "profile_brief": "Taxi driver, father of two adult sons, follows local football."
+    },
+    {
+      "profile_id": "v2_b04_p010",
+      "split": "train",
+      "scenario_family": "b04_migrant_grandmother",
+      "period_focus": "1980s–2010s",
+      "setting_prompt": "Bursa and Kırcaali",
+      "profile_brief": "Grandmother who migrated from Bulgaria in 1989; told by her grandson."
+    },
+    {
+      "profile_id": "v2_b04_p011",
+      "split": "train",
+      "scenario_family": "b04_konya_cyclist",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Konya plains",
+      "profile_brief": "Agricultural engineer who cycles long distances, married, one son."
+    },
+    {
+      "profile_id": "v2_b04_p012",
+      "split": "train",
+      "scenario_family": "b04_hemsin_plateau",
+      "period_focus": "1960s–2000s",
+      "setting_prompt": "Çamlıhemşin and Rize plateaus",
+      "profile_brief": "Mother whose sons worked as bakers abroad; told by her daughter."
+    },
+    {
+      "profile_id": "v2_b04_p013",
+      "split": "train",
+      "scenario_family": "b04_marine_research",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Muğla and Gökova bay",
+      "profile_brief": "Marine biology researcher counting sea turtles, partnered, enjoys freediving."
+    },
+    {
+      "profile_id": "v2_b04_p014",
+      "split": "train",
+      "scenario_family": "b04_kadikoy_books",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Istanbul, Kadıköy",
+      "profile_brief": "Second-hand bookshop owner, single, feeds street cats, plays chess by mail."
+    },
+    {
+      "profile_id": "v2_b04_p015",
+      "split": "train",
+      "scenario_family": "b04_giresun_hazelnut",
+      "period_focus": "1980s–2020s",
+      "setting_prompt": "Giresun",
+      "profile_brief": "Hazelnut garden owner who hires seasonal pickers, married, sings in the mosque choir."
+    },
+    {
+      "profile_id": "v2_b04_p016",
+      "split": "train",
+      "scenario_family": "b04_karagoz_curtain",
+      "period_focus": "1990s–2020s",
+      "setting_prompt": "Bursa",
+      "profile_brief": "Shadow-puppet performer who also repairs leather goods, married, one daughter."
+    },
+    {
+      "profile_id": "v2_b04_p017",
+      "split": "train",
+      "scenario_family": "b04_palandoken_ski",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Erzurum, Palandöken",
+      "profile_brief": "Ski instructor in winter and construction worker in summer, young father."
+    },
+    {
+      "profile_id": "v2_b04_p018",
+      "split": "train",
+      "scenario_family": "b04_caravan_couple",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Antalya and Anatolian roads",
+      "profile_brief": "Retired couple travelling by caravan; written by the husband."
+    },
+    {
+      "profile_id": "v2_b04_p019",
+      "split": "train",
+      "scenario_family": "b04_ankara_pastry",
+      "period_focus": "2000s–2020s",
+      "setting_prompt": "Ankara",
+      "profile_brief": "Pastry chef at a patisserie, single, takes salsa lessons."
+    },
+    {
+      "profile_id": "v2_b04_p020",
+      "split": "train",
+      "scenario_family": "b04_urfa_dig",
+      "period_focus": "2010s–2020s",
+      "setting_prompt": "Şanlıurfa and excavation sites",
+      "profile_brief": "Archaeology student on summer excavations, plays the guitar, has a younger brother."
+    }
+  ]
+}
