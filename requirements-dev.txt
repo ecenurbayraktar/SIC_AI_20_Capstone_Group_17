@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest==9.1.1
+# Test client transport for fastapi.testclient (Starlette recommends httpx2 over httpx).
+httpx2==2.18.1
