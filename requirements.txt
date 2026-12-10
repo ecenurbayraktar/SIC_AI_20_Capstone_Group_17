@@ -1,7 +1,9 @@
-# Runtime dependencies for the memory classifier (ml/).
-# Versions match the environment that trained ml/artifacts/hatiranyeter_classifier.joblib.
+# Runtime dependencies for the memory classifier (ml/) and the API (backend/).
+# Classifier versions match the environment that trained ml/artifacts/v2/hatiranyeter_classifier.joblib.
 scikit-learn==1.9.1
 numpy==2.5.3
 scipy==1.18.1
 joblib==1.6.0
 threadpoolctl==3.7.0
+fastapi==0.166.0
+uvicorn==0.56.0

@@ -20,4 +20,10 @@ __pycache__/
 # ML artifacts
 *.pt
 *.pth
-*.ckpt.pytest_cache/
+*.ckpt
+.pytest_cache/
+
+# Local backend database
+backend/data/
+*.db
+
