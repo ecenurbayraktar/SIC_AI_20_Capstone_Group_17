@@ -41,7 +41,7 @@
     {
       "memory_id": "v2_b07_m0004",
       "profile_id": "v2_b07_p015",
-      "memory_text": "Kara lahana çorbasını mısır unuyla koyulaştırırım. Lahanayı ince doğrar, fasulyeyi bir gece önce ıslatırım.",
+      "memory_text": "Kara lahana çorbasını mısır unuyla koyulaştırırım. Lahanayı ince doğrar, fasulyeyi bi gece önce ıslatırım.",
       "labels": [
         "FOOD"
       ],
@@ -53,7 +53,7 @@
     {
       "memory_id": "v2_b07_m0005",
       "profile_id": "v2_b07_p009",
-      "memory_text": "Okulun koridorunda bir gün bir serçe kaybolup sınıflara girdi, öğrenciler pencereleri açtı.",
+      "memory_text": "Okulun koridorunda bir gün bir serçe kaybolup sınıflara girdi, öğrenciler pencereleri actı.",
       "labels": [
         "OTHER"
       ],
@@ -89,7 +89,7 @@
     {
       "memory_id": "v2_b07_m0008",
       "profile_id": "v2_b07_p005",
-      "memory_text": "Annem ve babamı Konya'dan Göcek'e getirip tekneye bindirdim. Babam dümene geçmek istedi, annem ise kenarda sıkıca tutundu. Akşam koyda demirlediğimizde babam, gençliğinde denizci olmak istediğini ilk kez anlattı.",
+      "memory_text": "Annem ve babamı Konya'dan Göceke getirip tekneye bindirdim. Babam dümene geçmek istedi, annem ise kenarda sıkıca tutundu. Akşam koyda demirlediğimizde babam, gençliğinde denizci olmak istediğini ilk kez anlattı.",
       "labels": [
         "FAMILY",
         "TRAVEL"
@@ -273,7 +273,7 @@
     {
       "memory_id": "v2_b07_m0023",
       "profile_id": "v2_b07_p009",
-      "memory_text": "Akşamları kendi şiirlerimi yazarım. İlk şiirimi bir dergiye gönderdim, üç ay sonra basıldığını gördüm.",
+      "memory_text": "Akşamları kendi şiirlerimi yazarım. İlk şiirimi bi dergiye gönderdim, üç ay sonra basıldığını gördüm.",
       "labels": [
         "HOBBY"
       ],
@@ -298,7 +298,7 @@
     {
       "memory_id": "v2_b07_m0025",
       "profile_id": "v2_b07_p006",
-      "memory_text": "Babaannem kazları kışa doğru keser, etleri tuzlayıp kar kuyusunda saklardı. Yılbaşı gecesi kaz etini bulgur pilavının üstüne koyup bütün köyü çağırırdı.",
+      "memory_text": "Babaannem kazları kışa doğru keser, etleri tuzlayıp kar kuyusunda saklardı. Yılbaşı gecesi kaz etini bulgur pilavının üstüne koyup bütün köyü çağırırdı. Pilavın altı kazın yağıyla kızarır, herkes en çok o kıtır kısmı isterdi.",
       "labels": [
         "FOOD"
       ],
@@ -336,7 +336,7 @@
     {
       "memory_id": "v2_b07_m0028",
       "profile_id": "v2_b07_p015",
-      "memory_text": "Mahalle takımında santrforum. Geçen ay Giresun'a deplasmana gittik, yağmurda oynadığımız maçta iki gol attım ve dönüşte otobüste herkes şarkı söyledi.",
+      "memory_text": "Mahalle takımında santrforum. Geçen ay Giresuna deplasmana gittik, yağmurda oynadığımız maçta iki gol attım ve dönüşte otobüste herkes şarkı söyledi.",
       "labels": [
         "HOBBY",
         "TRAVEL"
@@ -373,7 +373,7 @@
     {
       "memory_id": "v2_b07_m0031",
       "profile_id": "v2_b07_p009",
-      "memory_text": "Annem bayramlarda Sivas köftesi yapardı. Kızlarımla bu yıl onun tarifini denedik, köfteleri sırayla şişe dizdik. Annem telefonda bizi dinlerken her adımı düzeltmeye çalıştı.",
+      "memory_text": "Annem bayramlarda Sivas köftesi yapardı. Kızlarımla bu yıl onun tarifini denedik, köfteleri sırayla şişe dizdik. Annem telefonda bizi dinlerken her adımı düzeltmeye çalıştı. Köfteler pişince fotoğrafını çekip hemen ona gönderdik.",
       "labels": [
         "FOOD",
         "FAMILY"
@@ -386,7 +386,7 @@
     {
       "memory_id": "v2_b07_m0032",
       "profile_id": "v2_b07_p005",
-      "memory_text": "Konya'dan Göcek'e ilk kez taşındığımda denizi her sabah balkondan izledim. Bir hafta boyunca deniz kokusuna alışamadım, sonra kokusu olmadan uyuyamaz oldum.",
+      "memory_text": "Konya'dan Göcek'e ilk kez taşındığımda denizi her sabah balkondan izledim. Bir hafta boyunca deniz kokusuna alışamadım, sonra kokusu olmadan uyuyamaz oldum. İlk ay her hafta sonu başka bir koya yürüyüp kıyıyı keşfettim.",
       "labels": [
         "TRAVEL"
       ],
@@ -483,7 +483,7 @@
     {
       "memory_id": "v2_b07_m0040",
       "profile_id": "v2_b07_p017",
-      "memory_text": "Bağdaki üzümleri her yıl kendim satardım. Bir yıl alıcı gelmedi, üzümleri pekmeze çevirip kasabanın pazarında sattım. O yıl kazancım her zamankinden fazla oldu.",
+      "memory_text": "Bağdaki üzümleri her yıl kendim satardım. Bir yıl alıcı gelmedi, üzümleri pekmeze çevirip kasabanın pazarında sattım. O yıl kazancım her zamankinden fazla oldu. Sonraki yıllarda ürünün yarısını hep pekmez olarak satmaya devam ettim.",
       "labels": [
         "CAREER"
       ],
@@ -520,7 +520,7 @@
     {
       "memory_id": "v2_b07_m0043",
       "profile_id": "v2_b07_p010",
-      "memory_text": "Bitlis büryanı için kuzuyu kuyuda bütün gece pişirdik. Sabah kapağı açtığımızda buhar yüzümü yaktı, etin kemikten kendiliğinden ayrıldığını görünce kimse acele etmedi.",
+      "memory_text": "Bitlis büryanı için kuzuyu kuyuda bütün gece pişirdik. Sabah kapağı açtığımızda buhar yüzümü yaktı, etin kemikten kendiliğinden ayrıldığını görünce kimse acele etmedi. Eti tandır ekmeğinin üstüne dizip yağını da üzerine gezdirdik.",
       "labels": [
         "FOOD"
       ],
@@ -532,7 +532,7 @@
     {
       "memory_id": "v2_b07_m0044",
       "profile_id": "v2_b07_p012",
-      "memory_text": "Oğlum ilk kez ocağın başına geçtiğinde nefesini doğru tutamadı. Elimi omzuna koyup nefesini benimle aynı anda almasını söyledim. İlk bardağı çıkarınca hepimiz atölyede alkışladık.",
+      "memory_text": "Oğlum ilk kez ocağın başına geçtiğinde nefesini doğru tutamadı. Elimi omzuna koyup nefesini benimle aynı anda almasını söyledim. İlk bardağı çıkarınca hepimiz atölyede alkışladık. O bardak hâlâ vitrinin en üst rafında durur.",
       "labels": [
         "FAMILY",
         "CAREER"
@@ -557,7 +557,7 @@
     {
       "memory_id": "v2_b07_m0046",
       "profile_id": "v2_b07_p020",
-      "memory_text": "Fidanlığın arkasına iki kovan koydum. Arılar çiçeklerin arasında dolaşırken onları saatlerce izliyorum.",
+      "memory_text": "Fidanlığın arkasına iki kovan koydum. Arılar çiçeklerin arasında dolaşırken onları saatlerce izliyom.",
       "labels": [
         "HOBBY"
       ],
@@ -666,7 +666,7 @@
     {
       "memory_id": "v2_b07_m0055",
       "profile_id": "v2_b07_p009",
-      "memory_text": "Bir yaz kızlarımla Amasya'ya gittim. Yeşilırmak kıyısındaki evlerin balkonlarından aşağı sarkan çiçekleri saydık, kızlar her balkonun bir hikâyesi olduğunu söyledi.",
+      "memory_text": "Bir yaz kızlarımla Amasya'ya gittim. Yeşilırmak kıyısındaki evlerin balkonlarından aşağı sarkan çiçekleri saydık, kızlar her balkonun bir hikâyesi olduğunu söyledi. Dönüş otobüsünde kızlar en sevdikleri balkonu seçmek için uzun uzun tartıştı.",
       "labels": [
         "TRAVEL"
       ],
@@ -763,7 +763,7 @@
     {
       "memory_id": "v2_b07_m0063",
       "profile_id": "v2_b07_p016",
-      "memory_text": "Babaannemle tarladan enginar topladık. Akşam sofrada dedem en büyük enginarı benim tabağıma koyup bunu ilk kendi kazancımla topladığımı söyledi, babaannem de tarifi bana yazdırdı.",
+      "memory_text": "Babaannemle tarladan enginar topladık. Akşam sofrada dedem en büyük enginarı benim tabağıma koyup bunu ilk kendi kazancımla topladığımı söyledi, babaannem de tarifi bana yazdırdı. O kâğıdı hâlâ yemek defterimin arasında saklıyorum.",
       "labels": [
         "FOOD",
         "FAMILY"
@@ -1055,7 +1055,7 @@
     {
       "memory_id": "v2_b07_m0087",
       "profile_id": "v2_b07_p015",
-      "memory_text": "Oğlum hamsiyi temizlemeyi benden öğrendi. Kılçığı tek hareketle çıkarmaya çalışırken hamsiyi ikiye böldü. Sonunda bir tepsi hamsiyi temizleyip annesine kendisi pişirdi.",
+      "memory_text": "Oğlum hamsiyi temizlemeyi benden öğrendi. Kılçığı tek hareketle çıkarmaya çalışırken hamsiyi ikiye böldü. Sonunda bir tepsi hamsiyi temizleyip annesine kendisi pişirdi. Annesi ilk lokmayı alınca oğlum sofrada gururla bekledi.",
       "labels": [
         "FAMILY",
         "FOOD"
@@ -1129,7 +1129,7 @@
     {
       "memory_id": "v2_b07_m0093",
       "profile_id": "v2_b07_p003",
-      "memory_text": "Babam akşam eve girince kasketini hep aynı çiviye asar, ceplerinden fabrikadan getirdiği kâğıt artıklarını resim yapalım diye bize uzatırdı.",
+      "memory_text": "Babam akşam eve girince kasketini hep aynı çiviye asar, ceplerinden fabrikadan getirdiği kâğıt artıklarını resim yapalım diye bize uzatırdı. Biz çizerken yanımıza oturur, her resmin altına tarih atmamızı isterdi.",
       "labels": [
         "FAMILY"
       ],
@@ -1214,7 +1214,7 @@
     {
       "memory_id": "v2_b07_m0100",
       "profile_id": "v2_b07_p001",
-      "memory_text": "Şehre taşındıktan sonra ilk tatilimde Divriği'ye gittim. Ulu Cami'nin taş kapısının önünde durup oymaları saatlerce inceledim, bir rehber bana her motifin anlamını anlattı.",
+      "memory_text": "Şehre taşındıktan sonra ilk tatilimde Divriği'ye gittim. Ulu Cami'nin taş kapısının önünde durup oymaları saatlerce inceledim, bir rehber bana her motifin anlamını anlattı. Dönüş treninde aklım hâlâ o taş işçiliğindeydi.",
       "labels": [
         "TRAVEL"
       ],
@@ -1348,7 +1348,7 @@
     {
       "memory_id": "v2_b07_m0111",
       "profile_id": "v2_b07_p010",
-      "memory_text": "Eşimle ilk balımızı süzdüğümüz akşam kahvaltıya köyün yaşlılarını çağırdık. Bal sofradaki her şeyin üstüne sürüldü. Yaşlılar balın tadını beğenip eşimin ailesinin eski kovanlarını hatırladı.",
+      "memory_text": "Eşimle ilk balımızı süzdüğümüz akşam kahvaltıya köyün yaşlılarını çağırdık. Bal sofradaki her şeyin üstüne sürüldü. Yaşlılar balın tadını beğenip eşimin ailesinin eski kovanlarını hatırladı. Eşim o gece bana sarılıp teşekkür etti.",
       "labels": [
         "FAMILY",
         "FOOD"
@@ -1385,7 +1385,7 @@
     {
       "memory_id": "v2_b07_m0114",
       "profile_id": "v2_b07_p001",
-      "memory_text": "Köydeyken Kangal köpekleri yetiştirirdim. En sevdiğim köpeğim bir kış gecesi sürüye yaklaşan kurdu tek başına kovaladı, sabah ayağındaki yarayı ben sardım.",
+      "memory_text": "Köydeyken Kangal köpekleri yetiştirirdim. En sevdiğim köpeğim bir kış gecesi sürüye yaklaşan kurdu tek başına kovaladı, sabah ayağındaki yarayı ben sardım. Yarası iyileşene kadar onu ahırın sıcak köşesinde yanımda tuttum.",
       "labels": [
         "HOBBY"
       ],
@@ -1397,7 +1397,7 @@
     {
       "memory_id": "v2_b07_m0115",
       "profile_id": "v2_b07_p003",
-      "memory_text": "Annem babamın öğle yemeğini sefertasına koyardı. En alt kata pilav, ortasına kuru fasulye, üstüne de bir dilim helva yerleştirirdi.",
+      "memory_text": "Annem babamın öğle yemeğini sefertasına koyardı. En alt kata pilav, ortasına kuru fasulye, üstüne de bir dilim helva yerleştirirdi. Kapakları sıkıca kapatır, fasulyenin suyu taşmasın diye aralarına bez sıkıştırırdı.",
       "labels": [
         "FOOD"
       ],
@@ -1458,7 +1458,7 @@
     {
       "memory_id": "v2_b07_m0120",
       "profile_id": "v2_b07_p012",
-      "memory_text": "Akşamları kendi yaptığım cam süsleri boyuyorum. Her yılbaşında çocuklarıma birer tane hediye ediyorum.",
+      "memory_text": "Akşamları kendi yaptığım cam süsleri boyuyorum. Her yıl başında çocuklarıma birer tane hediye ediyorum.",
       "labels": [
         "FAMILY",
         "HOBBY"

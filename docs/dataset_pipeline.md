@@ -60,6 +60,17 @@ If a flagged pair describes distinct events, record the decision with `--reviews
 
 Remove a confirmed duplicate from the candidate drafts and log the rejected draft ID and reason using `--rejections` with the shape `{"rejected_drafts": [{"draft_id": "draft_009", "reason": "Repeated event"}]}`. Store validation results from rejected attempts with the other batch records. Accepted batches keep the supplied rejection reasons and review decisions in their manifests.
 
+## Revise accepted notes
+
+A reviewed revision can change the wording of accepted notes without changing their labels, profiles, events or split. Record each change in a revision log, with the draft ID, the exact original text and the new text, then apply the log to each drafts file and ingest the batch again with its original seed and method:
+
+```powershell
+python -X utf8 -m scripts.dataset revise data/synthetic/work/b02_drafts.json --revisions data/synthetic/work/revisions/r1_spelling_and_length.json --out data/synthetic/work/r1/b02_drafts.json
+python -X utf8 -m scripts.dataset ingest data/synthetic/work/r1/b02_drafts.json --profiles data/synthetic/work/b02_profiles.json --batch-id b02 --seed 432 --method "<method from the batch manifest>" --out-dir data/synthetic/work/r1/batch_02
+```
+
+The command stops if a logged original no longer matches the draft, and it keeps the source file's line endings. Because the draft order and seed are unchanged, the memory and source IDs stay the same. Merge and split the revised batches as below and confirm that the files of untouched splits keep their hashes. Do not revise the frozen test split without the project owner's approval.
+
 ## Merge and freeze a release
 
 Run these commands after pilot approval and batch review. Supply each accepted batch directory with a separate `--batch`. The example assumes three accepted batches covering all partitions.

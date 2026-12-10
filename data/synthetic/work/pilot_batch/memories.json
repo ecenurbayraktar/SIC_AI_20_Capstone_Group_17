@@ -3,7 +3,7 @@
     {
       "memory_id": "v2_pilot_a_m0001",
       "profile_id": "v2_pilot_a_p008",
-      "memory_text": "Hastane mutfağında çorbayı porsiyonlayan ekibi ben yönetirdim. Bir sabah mercimek suyunu çekmeyince kıvamını yeniden ayarladım. Servis başlamadan önce ekibe ölçüyü nasıl değiştirdiğimi gösterdim.",
+      "memory_text": "Hastane mutfağında çorbayı porsiyonlayan ekibi ben yönetirdim. Bir sabah mercimek suyunu çekmeyince kıvamını yeniden ayarladım. Servis başlamadan önce ekibe ölçüyü nasıl değiştirdiğimi gösterdim. Diyetisyen yeni ölçüyü tarif kartına ekledi.",
       "labels": [
         "CAREER",
         "FOOD"
@@ -89,7 +89,7 @@
     {
       "memory_id": "v2_pilot_a_m0008",
       "profile_id": "v2_pilot_a_p012",
-      "memory_text": "Taş avluda bir gün iki gölgem çıktı. Pencerenin parlamasını kesince ikinci gölge kayboldu, şaşkınlığım geçti.",
+      "memory_text": "Taş avluda bir gün iki gölgem çıktı. Pencerenin parlamasını kesince ikinci gölge kayboldu, şaşkınlığım geçdi.",
       "labels": [
         "OTHER"
       ],
@@ -138,7 +138,7 @@
     {
       "memory_id": "v2_pilot_a_m0012",
       "profile_id": "v2_pilot_a_p002",
-      "memory_text": "Küçük kardeşim taşınırken ilk kez “Bu kutuyu ben taşırım” dedi. Hep ben yetişirdim ona, o gün durup uzaktan izledim. Akşam makası nereye koyduğunu sormak için aradı. Kutuları tek başına açtığını anlatırken sesindeki gururu tanıdım.",
+      "memory_text": "Küçük kardeşim taşınırken ilk kez “Bu kutuyu ben taşırım” dedi. Hep ben yetişirdim ona, o gün durup uzaktan izledim. Akşam makası nereye koyduunu sormak için aradı. Kutuları tek başına açtığını anlatırken sesindeki gururu tanıdım.",
       "labels": [
         "FAMILY"
       ],
@@ -198,7 +198,7 @@
     {
       "memory_id": "v2_pilot_a_m0017",
       "profile_id": "v2_pilot_a_p009",
-      "memory_text": "Soğuk zincir kaydında iki teslimatın saati aynı görünüyordu. Üretici defterinden sırayı bulup hangi kabın pazara önce çıkacağını yeniden yazdım.",
+      "memory_text": "Soğuk zincir kaydında iki teslimatın saati aynı görünüyordu. Üretici defterinden sırayı bulup hangi kabın pazara önce çıkacağını yeniden yazdım. Düzeltmeyi kaydedince sorumlu teknisyen sistemdeki saat ayarını da kontrol etti.",
       "labels": [
         "CAREER"
       ],
@@ -210,7 +210,7 @@
     {
       "memory_id": "v2_pilot_a_m0018",
       "profile_id": "v2_pilot_a_p016",
-      "memory_text": "Ekrandaki koli sayısı depodaki raftan bir fazla çıkınca teslimi beklettim. Etiketi yanlış kapıya yapıştırdığımızı fark edince sevkiyat kaydını düzelttim.",
+      "memory_text": "Ekrandaki koli sayısı depodaki raftan bir fazla çıkınca teslimi beklettim. Etiketi yanlış kapıya yapıştırdığımızı fark edince sevkiyat kaydını düzelttim. Vardiya sonunda şefe yazdığım notla etiket kontrolü yükleme listesine eklendi.",
       "labels": [
         "CAREER"
       ],
@@ -246,7 +246,7 @@
     {
       "memory_id": "v2_pilot_a_m0021",
       "profile_id": "v2_pilot_a_p006",
-      "memory_text": "Çıraklık yıllarını anlatırken boyahanedeki fişleri karıştırdığı günü hatırladı. Renk örneklerini sipariş sırasıyla eşleştirmek ona kalmış. Bir parçayı yanlış sepete koyunca ustasıyla perde kumaşını yeniden hazırlamış. Sonraki gün sepetlerin yerini değiştirip fişleri önlerine mandallamış, bu düzeni aylarca kullanmışlar.",
+      "memory_text": "Çıraklık yıllarını anlatırken boyahanedeki fişleri karıştırdığı günü hatırladı. Renk örneklerini sipariş sırasıyla eşleştirmek ona kalmış. Bir parçayı yanlış sepete koyunca ustasıyla perde kumaşını yeniden hazırlamış. Sonraki gün sepetlerin yerini değiştirip fişleri önlerine mandalamış, bu düzeni aylarca kullanmışlar.",
       "labels": [
         "CAREER"
       ],
@@ -283,7 +283,7 @@
     {
       "memory_id": "v2_pilot_a_m0024",
       "profile_id": "v2_pilot_a_p017",
-      "memory_text": "Kız kardeşim evin kapısından çıkarken dönüp “Önce sen ara” dedi. Çocukken de vedalaşmayı hep böyle uzatırdı.",
+      "memory_text": "Kız kardeşim evin kapısından çıkarken dönüp “Önce sen ara” dedi. Çocukkende vedalaşmayı hep böyle uzatırdı.",
       "labels": [
         "FAMILY"
       ],
@@ -307,7 +307,7 @@
     {
       "memory_id": "v2_pilot_a_m0026",
       "profile_id": "v2_pilot_a_p009",
-      "memory_text": "Kooperatif tezgâhında yeni lorun tadına bakıp fazla tuzlu olduğunu söyledim. Satışa çıkmadan bir örneği tuzsuz lorla karıştırdık, sonra müşterilere farkı küçük tabaklarda gösterdik.",
+      "memory_text": "Kooperatif tezgâhında yeni lorun tadına bakıp fazla tuzlu olduğunu söyledim. Satışa çıkmadan bir örneği tuzsuz lorla karıştırdık, sonra müşterilere farkı küçük tabaklarda gösterdik. Akşamki kooperatif toplantısında tuz oranını birlikte yeniden belirledik.",
       "labels": [
         "CAREER",
         "FOOD"
@@ -320,7 +320,7 @@
     {
       "memory_id": "v2_pilot_a_m0027",
       "profile_id": "v2_pilot_a_p014",
-      "memory_text": "Kabak çekirdeklerinin bazıları kalındı. Hepsini aynı tepsiye dizince ince olanlar yandı. Sonraki sefer irileri ayrı kavurdum, hepsi aynı kıtırlıkta çıktı.",
+      "memory_text": "Kabak çekirdeklerinin bazıları kalındı. Hepsini aynı tepsiye dizince ince olanlar yandı. Sonraki sefer irileri ayrı kavurdum, hepsi aynı kıtırlıkta çıktı. Kavurmadan önce tuzlu suda bekletince tuz da kabuğa iyice işledi.",
       "labels": [
         "FOOD"
       ],
@@ -370,7 +370,7 @@
     {
       "memory_id": "v2_pilot_a_m0031",
       "profile_id": "v2_pilot_a_p002",
-      "memory_text": "Hafta sonu parkta ses kaydetmek eski merakım. Ücretli bir gösteride kabloların uğultusunu dinlerken, bu uğraşta öğrendiğim bir yöntemi kullandım. Sahne kapanmadan dip sesi buldum.",
+      "memory_text": "Hafta sonu parkta ses kaydetmek eski merakım. Ücretli bir gösteride kabloların uğultusunu dinlerken, bu uğraşta öğrendiğim bir yöntemi kullandım. Sahne kapanmadan dip sesi buldum. Organizatör ertesi gösteri için de beni çağırdı.",
       "labels": [
         "CAREER",
         "HOBBY"
@@ -383,7 +383,7 @@
     {
       "memory_id": "v2_pilot_a_m0032",
       "profile_id": "v2_pilot_a_p008",
-      "memory_text": "Beypazarı’na vardığımda müze henüz açılmamıştı. O arada iki ayrı yokuştan çıkıp aynı meydana dönünce eski evlerin birbirine nasıl bağlandığını gördüm.",
+      "memory_text": "Beypazarı’na vardığımda müze henüz açılmamıştı. O arada iki ayrı yokuştan çıkıp aynı meydana dönünce eski evlerin birbirine nasıl bağlandığını gördüm. Müze açıldığında içeride ne göreceğimi artık sokaklardan tahmin edebiliyordum.",
       "labels": [
         "TRAVEL"
       ],
@@ -505,7 +505,7 @@
     {
       "memory_id": "v2_pilot_a_m0042",
       "profile_id": "v2_pilot_a_p004",
-      "memory_text": "Hazırlık sınıfında bir gün bütün sıralar ters çevrilmişti. Kimin yaptığını öğrenemedik, kapıyı açan herkes aynı şaşkın yüzle içeri girdi.",
+      "memory_text": "Hazırlık sınıfında bir gün bütün sıralar ters çevrilmişti. Kimin yaptığını öğrenemedik, kapıyı açan herkes aynı şaşkın yüzle içeri girdi. Sıraları düzeltmek ilk dersin yarısını aldı, kimse de bunu kendisinin yaptığını söylemedi.",
       "labels": [
         "OTHER"
       ],
@@ -531,7 +531,7 @@
     {
       "memory_id": "v2_pilot_a_m0044",
       "profile_id": "v2_pilot_a_p007",
-      "memory_text": "Vardiya çıkışında hep aynı duraktan dönerdim. O gün meraktan ilk kez hızlı feribota bindim. Karşı kıyıda iskeleyi gezip dönüşte başka hat kullandım.",
+      "memory_text": "Vardiya çıkışında hep aynı duraktan dönerdim. O gün meraktan ilk kez hızlı feribota bindim. Karşı kıyıda iskeleyi gezip dönüşte başka hat kullandım. Eve her zamankinden bir saat geç vardım ama hiç yorulmamıştım.",
       "labels": [
         "TRAVEL"
       ],
@@ -567,7 +567,7 @@
     {
       "memory_id": "v2_pilot_a_m0047",
       "profile_id": "v2_pilot_a_p011",
-      "memory_text": "Eşimle dolaba koyacağımız sebze turşusunu birlikte hazırlardık. Ben sirkeyi ölçer, o acı biberleri ayırırdı; yıllar sonra bile kavanozu açarken kimin ne kadar koyduğunu şakayla tartışırdık.",
+      "memory_text": "Eşimle dolaba koyacağımız sebze turşusunu birlikte hazırlardık. Ben sirkeyi ölçer, o acı biberleri ayırırdı; yıllar sonra bile kavanozu açarken kimin ne kadar koyduğunu şakayla tartışırdk.",
       "labels": [
         "FAMILY",
         "FOOD"
@@ -640,7 +640,7 @@
     {
       "memory_id": "v2_pilot_a_m0053",
       "profile_id": "v2_pilot_a_p001",
-      "memory_text": "Kızımla salı akşamları mandolin çalışırdık. Ben aynı ölçüde takılınca o durup yeniden başlardı. İlk kez birlikte sonuna kadar çalınca ikimiz de kıkırdadık.",
+      "memory_text": "Kızımla salı akşamları mandolin çalışırdık. Ben aynı ölçüde takılınca o durup yeniden başlardı. İlk kez birlikte sonuna kadar çalınca ikimiz de kıkırdadık. Sonraki hafta yeni bir parçanın notalarını o seçti.",
       "labels": [
         "FAMILY",
         "HOBBY"
@@ -701,7 +701,7 @@
     {
       "memory_id": "v2_pilot_a_m0058",
       "profile_id": "v2_pilot_a_p012",
-      "memory_text": "Foça’ya gidince hiç bir planım yoktu. Önce sahili dolaştım, sonra daha önce görmediğim eski taş evlere çıkan yolu buldum.",
+      "memory_text": "Foça’ya gidince hiç bir planım yoktu. Önce sahili dolaştım, sonra daha önce görmediğim eski taş evlere çıkan yolu buldum. Akşamüstü kayaların üstünde oturup balıkçı teknelerinin limana dönüşünü izledim.",
       "labels": [
         "TRAVEL"
       ],
@@ -713,7 +713,7 @@
     {
       "memory_id": "v2_pilot_a_m0059",
       "profile_id": "v2_pilot_a_p004",
-      "memory_text": "Kula’ya hafta sonu gezisine çizim defterimi de götürdüm. Eski evlerin arasından yürüdükten sonra dar bir açıklıkta durup kapı desenlerini çizmeye uzun zaman ayırdım.",
+      "memory_text": "Kula’ya hafta sonu gezisine çizim defterimi de götürdüm. Eski evlerin arasından yürüdükten sonra dar bir açıklıkta durup kapı desenlerini çizmeye uzun zaman ayırdım. Akşam pansiyonda çizimleri kurşun kalemle koyulaştırdım.",
       "labels": [
         "HOBBY",
         "TRAVEL"
@@ -885,7 +885,7 @@
     {
       "memory_id": "v2_pilot_a_m0073",
       "profile_id": "v2_pilot_a_p010",
-      "memory_text": "Abim ilk kez benden yardım istediğinde elindeki poşeti bıraktı, göz göze geldik. Ben de hiçbir şey sormadan yanında oturdum.",
+      "memory_text": "Abim ilk kez benden yardım istediğinde elindeki poşeti bıraktı, göz göze geldik. Ben de hiçbir şey sormadan yanında oturdum. Bir süre sonra kendisi anlatmaya başladı, o akşam ilk kez bana bir sırrını açtı.",
       "labels": [
         "FAMILY"
       ],
@@ -897,7 +897,7 @@
     {
       "memory_id": "v2_pilot_a_m0074",
       "profile_id": "v2_pilot_a_p016",
-      "memory_text": "Bir akşam boş durakta saat beşten önce karanlık bastı. Nedenini anlamak için gökyüzüne baktım, koca bir bulut hiçbir ses çıkarmadan üstümüzden geçti.",
+      "memory_text": "Bir akşam boş durakta saat beşten önce karanlık bastı. Nedenini anlamak için gökyüzüne baktım, koca bir bulut hiçbir ses çıkarmadan üstümüzden geçti. Birkaç dakika sonra ortalık yeniden aydınlandı, sokak lambaları yine de yanık kaldı.",
       "labels": [
         "OTHER"
       ],
@@ -985,7 +985,7 @@
     {
       "memory_id": "v2_pilot_a_m0081",
       "profile_id": "v2_pilot_a_p011",
-      "memory_text": "Kars’a kışın ilk gidişimde kaldığım yerden eski tabyaya yürüdüm. Dönüşte kar izleri silinmişti, şehre başka yoldan indim.",
+      "memory_text": "Karsa kışın ilk gidişimde kaldığım yerden eski tabyaya yürüdüm. Dönüşte kar izleri silinmişti, şehre başka yoldan indim.",
       "labels": [
         "TRAVEL"
       ],
@@ -1085,7 +1085,7 @@
     {
       "memory_id": "v2_pilot_a_m0089",
       "profile_id": "v2_pilot_a_p002",
-      "memory_text": "Zil tuşları karışınca bana gelenler bütün hafta boş daireyi çaldı.",
+      "memory_text": "Zil tuşları karışınca bana gelenler bütün hafta boş daireyi caldı.",
       "labels": [
         "OTHER"
       ],

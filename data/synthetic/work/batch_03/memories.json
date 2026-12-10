@@ -76,7 +76,7 @@
     {
       "memory_id": "v2_b03_m0007",
       "profile_id": "v2_b03_p014",
-      "memory_text": "Annem tulum peynirini keçi derisine basarken bizi uzak tutardı. Her katmanı yumruğuyla bastırır, aralarına tuz serper, sonra tulumun ağzını bağlayıp serin bir mağaraya kaldırırdı.",
+      "memory_text": "Annem tulum peynirini keçi derisine basarken bizi uzak tutardı. Her katmanı yumruğuyla bastırır, aralarına tuz serper, sonra tulumun ağzını bağlayıp serin bir mağaraya kaldırırdı. Kışın açtığında peynirin kokusu bütün eve yayılırdı.",
       "labels": [
         "FOOD"
       ],
@@ -88,7 +88,7 @@
     {
       "memory_id": "v2_b03_m0008",
       "profile_id": "v2_b03_p015",
-      "memory_text": "Köylere mektup dağıtırken bir yaşlı kadına oğlundan gelen mektubu okumamı istedi. Okurken sesim titredi, kadın her cümlede başını salladı.",
+      "memory_text": "Köylere mektup dağıtırken bir yaşlı kadına oğlundan gelen mektubu okumamı istedi. Okurken sesim titredi, kadın her cümlede başını salladı. O günden sonra o köye her uğradığımda kapısının önünde bekleyip mektup olup olmadığını sordu.",
       "labels": [
         "CAREER"
       ],
@@ -185,7 +185,7 @@
     {
       "memory_id": "v2_b03_m0016",
       "profile_id": "v2_b03_p002",
-      "memory_text": "Nöbetçi eczanede gece ikide gelen bir baba reçetesini kaybetmişti. Doktoru arayıp ilacı doğruladım, sabah reçeteyi getirmesi şartıyla şurubu verdim.",
+      "memory_text": "Nöbetçi eczanede gece ikide gelen bir baba reçetesini kaybetmişti. Doktoru arayıp ilacı doğruladım, sabah reçeteyi getirmesi şartıyla şurubu verdim. Ertesi gün reçeteyle birlikte bir teşekkür notu bıraktı, notu tezgâhın arkasına astım.",
       "labels": [
         "CAREER"
       ],
@@ -209,7 +209,7 @@
     {
       "memory_id": "v2_b03_m0018",
       "profile_id": "v2_b03_p017",
-      "memory_text": "Tenis kortunda ilk servisimi karşı tarafa düzgün atabildiğimde top filenin üstünden zar zor geçti.",
+      "memory_text": "Tenis kortunda ilk servisimi karşı tarafa düzgün atabildiğimde top filenin üstünden zarzor geçti.",
       "labels": [
         "HOBBY"
       ],
@@ -258,7 +258,7 @@
     {
       "memory_id": "v2_b03_m0022",
       "profile_id": "v2_b03_p013",
-      "memory_text": "Çini işlemeyi iş saatlerinin dışında da sürdürürüm. Akşamları kendi için küçük bir kâse boyadım, deseni bitirdiğimde gece yarısı olmuştu.",
+      "memory_text": "Çini işlemeyi iş saatlerinin dışında da sürdürürüm. Akşamları kendi için küçük bir kâse boyadım, deseni bitirdiğimde gece yarısı olmuştu. Fırından çıktığında kobalt mavisi beklediğimden koyu çıktı, yine de kâseyi masamın üstüne koydum.",
       "labels": [
         "HOBBY"
       ],
@@ -294,7 +294,7 @@
     {
       "memory_id": "v2_b03_m0025",
       "profile_id": "v2_b03_p006",
-      "memory_text": "Bayram öncesi otogarda bilet kuyruğu kapıya kadar uzadı. Sistem çöktü, biletleri elle yazdım. Gece yarısı kasayı saydığımda bir lira bile eksik yoktu, müdür sabah gelip sırtımı sıvazladı.",
+      "memory_text": "Bayram öncesi otogarda bilet kuyruğu kapıya kadar uzadı. Sistem çöktü, biletleri elle yazdım. Gece yarısı kasayı saydığımda bi lira bile eksik yoktu, müdür sabah gelip sırtımı sıvazladı.",
       "labels": [
         "CAREER"
       ],
@@ -442,7 +442,7 @@
     {
       "memory_id": "v2_b03_m0037",
       "profile_id": "v2_b03_p005",
-      "memory_text": "Gençliğinde ilk kez İzmir'e gidip denizi görmüş. Plajda ayakkabılarını çıkarmaya utanmış, ama dalga ayaklarına kadar gelince kendini tutamayıp gülmüş.",
+      "memory_text": "Gençliğinde ilk kez İzmir'e gidip denizi görmüş. Plajda ayakkabılarını çıkarmaya utanmış, ama dalga ayaklarına kadar gelince kendini tutamayıp gülmüş. Dönerken cebinde bir avuç kum ve küçük bir deniz kabuğu getirmiş.",
       "labels": [
         "TRAVEL"
       ],
@@ -527,7 +527,7 @@
     {
       "memory_id": "v2_b03_m0044",
       "profile_id": "v2_b03_p004",
-      "memory_text": "Halk müziği korosunda solo almak için üç ay çalıştım, provada sesim tam o kıtada çatladı.",
+      "memory_text": "Halk müziği korosunda solo almak için üç ay calıştım, provada sesim tam o kıtada çatladı.",
       "labels": [
         "HOBBY"
       ],
@@ -564,7 +564,7 @@
     {
       "memory_id": "v2_b03_m0047",
       "profile_id": "v2_b03_p001",
-      "memory_text": "Palamut mevsiminde ilk tuttuğumuz balığı ızgaraya değil kiremide koyardık. Kiremit ısınınca balığın derisi kendiliğinden ayrılır, altına da biraz defne yaprağı serilirdi.",
+      "memory_text": "Palamut mevsiminde ilk tuttuğumuz balığı ızgaraya değil kiremide koyardık. Kiremit ısınınca balığın derisi kendiliğinden ayrılır, altına da biraz defne yaprağı serilirdi. Pişince üstüne limon sıkıp sıcak sıcak, ekmeğin arasında yerdik.",
       "labels": [
         "FOOD"
       ],
@@ -663,7 +663,7 @@
     {
       "memory_id": "v2_b03_m0055",
       "profile_id": "v2_b03_p015",
-      "memory_text": "Bir yaz eşimle feribotla Bozcaada'ya geçtik. Adanın bağlarını bisikletle dolaştık, akşam bir taş evde kalıp sabahın erken saatinde rüzgâr değirmenlerine yürüdük.",
+      "memory_text": "Bir yaz eşimle feribotla Bozcaada'ya geçtik. Adanın bağlarını bisikletle dolaştık, akşam bir taş evde kalıp sabahın erken saatinde rüzgâr değirmenlerine yürüdük. Dönüş feribotunda güvertede durup adanın küçülmesini izledik.",
       "labels": [
         "TRAVEL"
       ],
@@ -946,7 +946,7 @@
     {
       "memory_id": "v2_b03_m0078",
       "profile_id": "v2_b03_p009",
-      "memory_text": "Udumun sapındaki perdeleri kendim ayarladım. İlk taksimi ev arkadaşlarıma çaldığımda, biri mutfaktan çıkıp dinlemek için kapıda bekledi.",
+      "memory_text": "Udumun sapındaki perdeleri kendim ayarladım. İlk taksimi ev arkadaşlarımaa çaldığımda, biri mutfaktan çıkıp dinlemek için kapıda bekledi.",
       "labels": [
         "HOBBY"
       ],
@@ -995,7 +995,7 @@
     {
       "memory_id": "v2_b03_m0082",
       "profile_id": "v2_b03_p018",
-      "memory_text": "Peynir mayalarken sütü fazla ısıttım, kesilmedi, yoğurda çevirdim.",
+      "memory_text": "Peynir mayalarken sütü fazla ısıtım, kesilmedi, yoğurda çevirdim.",
       "labels": [
         "FOOD"
       ],
@@ -1043,7 +1043,7 @@
     {
       "memory_id": "v2_b03_m0086",
       "profile_id": "v2_b03_p014",
-      "memory_text": "Annem yaz boyunca köyün bütün sütünü toplayıp peynir yapar, sonbaharda şehirdeki tüccara satarmış. Bir yıl tüccar fiyatı düşürmek isteyince peynirleri yeniden mağaraya kaldırmış.",
+      "memory_text": "Annem yaz boyunca köyün bütün sütünü toplayıp peynir yapar, sonbaharda şehirdeki tüccara satarmış. Bir yıl tüccar fiyatı düşürmek isteyince peynirleri yeniden mağaraya kaldırmış. Kış ortasında tüccar geri gelip eski fiyattan fazlasını vermiş.",
       "labels": [
         "CAREER"
       ],
@@ -1055,7 +1055,7 @@
     {
       "memory_id": "v2_b03_m0087",
       "profile_id": "v2_b03_p016",
-      "memory_text": "Nöbette arkadaşlarla sırayla yemek yaparız. Benim sıram geldiğinde kuru köftelerin içine pul biber koymayı unuttum, herkes yine de tabağını sildi.",
+      "memory_text": "Nöbette arkadaşlarla sırayla yemek yaparız. Benim sıram geldiğinde kuru köftelerin içine pul biber koymayı unuttum, herkes yine de tabağını sildi. Bir sonraki sıramda acıyı fazla kaçırdım, bu kez herkes bir bardak ayran istedi.",
       "labels": [
         "FOOD"
       ],
@@ -1079,7 +1079,7 @@
     {
       "memory_id": "v2_b03_m0089",
       "profile_id": "v2_b03_p012",
-      "memory_text": "Emekli olunca ailece trenle Karadeniz kıyısından Samsun'a kadar gittik. Tünellerin birinde oğlum küçükken yaptığı gibi yüzümü avuçlarıyla kapattı, ikimiz de güldük.",
+      "memory_text": "Emekli olunca ailece trenle Karadeniz kıyısından Samsuna kadar gittik. Tünellerin birinde oğlum küçükken yaptığı gibi yüzümü avuçlarıyla kapattı, ikimiz de güldük.",
       "labels": [
         "TRAVEL",
         "FAMILY"
@@ -1118,7 +1118,7 @@
     {
       "memory_id": "v2_b03_m0092",
       "profile_id": "v2_b03_p001",
-      "memory_text": "Kooperatifin teknesiyle gece ağa çıktığımızda motor ikinci şamandırada stop etti. Sabaha kadar kürek çekip ağları elle topladık. Limana girdiğimizde balıkların yarısı hâlâ çırpınıyordu. Başkan iskelede termosla bekliyordu, kasaları dizip mezata son dakikada yetiştirdik.",
+      "memory_text": "Kooperatifin teknesiyle gece ağa çıktığımızda motor ikinci şamandırada stop etti. Sabaha kadar kürek çekip ağları elle topladık. Limana girdiğimizde balıkların yarısı hala çırpınıyordu. Başkan iskelede termosla bekliyordu, kasaları dizip mezata son dakikada yetiştirdik.",
       "labels": [
         "CAREER"
       ],
@@ -1130,7 +1130,7 @@
     {
       "memory_id": "v2_b03_m0093",
       "profile_id": "v2_b03_p009",
-      "memory_text": "Çağrı merkezinde kızgın bir müşteri yirmi dakika bağırdı. Sonunda sorunu çözünce teşekkür etti ve kızına doğum günü pastası almaya gittiğini söyledi.",
+      "memory_text": "Çağrı merkezinde kızgın bir müşteri yirmi dakika bağırdı. Sonunda sorunu çözünce teşekkür etti ve kızına doğum günü pastası almaya gittiğini söyledi. Ekip lideri görüşmenin kaydını yeni başlayanlara örnek olarak dinletti.",
       "labels": [
         "CAREER"
       ],
@@ -1276,7 +1276,7 @@
     {
       "memory_id": "v2_b03_m0105",
       "profile_id": "v2_b03_p005",
-      "memory_text": "Babaannem kooperatifte genç kızlara halı dokumayı öğretirmiş. Düğüm atmayı bilmeyene önce ipi parmağına sarmayı gösterir, ilk sırayı kendi elleriyle tutturup sonrasını onlara bırakırmış.",
+      "memory_text": "Babaannem kooperatifte genç kızlara halı dokumayı öğretirmiş. Düğüm atmayı bilmeyene önce ipi parmağına sarmayı gösterir, ilk sırayı kendi elleriyle tutturup sonrasını onlara bırakırmış. Kooperatifin ilk büyük siparişi de onun yetiştirdiği kızların dokuduğu halılarmış.",
       "labels": [
         "CAREER"
       ],
@@ -1337,7 +1337,7 @@
     {
       "memory_id": "v2_b03_m0110",
       "profile_id": "v2_b03_p015",
-      "memory_text": "Eşim her akşam motosikletin sesini duyunca kapıya çıkardı. Bir gün sesini duymayınca köşeye kadar koşmuş, motor yolda arıza yapmıştı.",
+      "memory_text": "Eşim her akşam motosikletin sesini duyunca kapıya çıkardı. Bir gün sesini duymayınca köşeye kadar koşmuş, motor yolda arıza yapmıştı. Beni yolun kenarında elim yağ içinde görünce gülmeye başladı, motoru birlikte iterek eve getirdik.",
       "labels": [
         "FAMILY"
       ],
@@ -1373,7 +1373,7 @@
     {
       "memory_id": "v2_b03_m0113",
       "profile_id": "v2_b03_p008",
-      "memory_text": "Hafta sonu bisikletle Belgrad Ormanı'na çıkarım. Bir keresinde zincir koptu ama bir yürüyüşçünün çantasındaki tel ile eve kadar dönebildim.",
+      "memory_text": "Hafta sonu bisikletle Belgrad Ormanı'na çıkarım. Bir keresinde zincir koptu ama bir yürüyüşçünün çantasındaki tel ile eve kadar dönebildim. O günden beri çantamda yedek bir zincir baklası ve küçük bir pense taşıyorum.",
       "labels": [
         "HOBBY"
       ],
@@ -1447,7 +1447,7 @@
     {
       "memory_id": "v2_b03_m0119",
       "profile_id": "v2_b03_p015",
-      "memory_text": "Tuttuğum çinekopları eve getirip mısır ununa bulayıp kızarttım. Komşunun çocukları kokuya geldi, birer tane yediler, sonra hepsi kendi oltalarını getirip bana öğretmemi istedi.",
+      "memory_text": "Tuttuğum çinekopları eve getirip mısır ununa bulayıp kızarttım. Komşunun çocukları kokuya geldi, birer tane yediler, sonra hepsi kendi oltalarını getirip bana öğretmemi istedi. Ertesi sabah iskelede onlara yemi iğneye takmayı gösterdim.",
       "labels": [
         "HOBBY",
         "FOOD"

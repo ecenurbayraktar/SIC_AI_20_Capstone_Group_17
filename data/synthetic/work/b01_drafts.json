@@ -31,7 +31,7 @@
       "draft_id": "p001_e04",
       "profile_id": "v2_b01_p001",
       "scenario_id": "b01_village_landmarks_e04",
-      "memory_text": "Tarhanayı baştan sıcak suya atınca topaklandı. Aynı çorbayı bir hafta sonra soğuk suyla açtım, kaşığın arkasında hiç pütür kalmadı.",
+      "memory_text": "Tarhanayı baştan sıcak suya atınca topaklandı. Aynı çorbayı bir hafta sonra soğuk suyla açtım, kaşığın arkasında hiç pütür kalmadı. Kaynamaya başlayınca altını kısıp bir kaşık tereyağında nane yaktım, üstüne gezdirdim.",
       "labels": [
         "FOOD"
       ]
@@ -40,7 +40,7 @@
       "draft_id": "p001_e05",
       "profile_id": "v2_b01_p001",
       "scenario_id": "b01_village_landmarks_e05",
-      "memory_text": "Çocukken gördüğüm yaylanın ötesine yıllar sonra minibüsle geçtim. Sonraki durakta inip mavi tabelaya çıkan toprak yolu yürüdüğümde ovayı başka taraftan gördüm.",
+      "memory_text": "Çocukken gördüğüm yaylanın ötesine yıllar sonra minibüsle geçtim. Sonraki durakta inip mavi tabelaya çıkan toprak yolu yürüdüğümde ovayı başka taraftan gördüm. Dönüş minibüsünü kaçırınca bir sonrakini yol kenarındaki çeşmenin yanında bekledim.",
       "labels": [
         "TRAVEL"
       ]
@@ -58,7 +58,7 @@
       "draft_id": "p002_e01",
       "profile_id": "v2_b01_p002",
       "scenario_id": "b01_accessibility_and_play_e01",
-      "memory_text": "Ekran okuyucu yeni formda düğmenin adını hiç söylemedi. Hata kaydına duyduğum sırayı yazıp düzeltmeden sonra aynı ekranı kalabalık bir toplantıda yeniden açtım.",
+      "memory_text": "Ekran okuyucu yeni formda düğmenin adını hiç söylemedi. Hata kaydına duyduğum sırayı yazıp düzeltmeden sonra aynı ekranı kalabalık bir toplantıda yeniden açtım. Bu kez düğme adıyla okununca geliştirici ekip testi kendi listesine ekledi.",
       "labels": [
         "CAREER"
       ]
@@ -169,7 +169,7 @@
       "draft_id": "p004_e01",
       "profile_id": "v2_b01_p004",
       "scenario_id": "b01_stops_and_signals_e01",
-      "memory_text": "Durak ekranına giden hattın eski başlığını değiştirirken iki aracın numarasının yer değiştirdiğini gördüm. Yeni çizelgeyi açmadan önce sistemle sahadaki tabelayı ikinci kez karşılaştırdım.",
+      "memory_text": "Durak ekranına giden hattın eski başlığını değiştirirken iki aracın numarasının yer değiştirdiğini gördüm. Yeni çizelgeyi açmadan önce sistemle sahadaki tabelayı ikinci kez karşılaştırdım. Hatayı rapora ekleyince ekip şefi kontrol listesine bu adımı da yazdırdı.",
       "labels": [
         "CAREER"
       ]
@@ -188,7 +188,7 @@
       "draft_id": "p004_e03",
       "profile_id": "v2_b01_p004",
       "scenario_id": "b01_stops_and_signals_e03",
-      "memory_text": "Oğlumla ayda bir masaya radyo parçalarını dizerdik. İlk alıcıyı birlikte çalıştırınca kendi büyüdüğü evde de bu uğraşı bana ayıracağını söyledi.",
+      "memory_text": "Oğlumla ayda bir masaya radyo parçalarını dizerdik. İlk alıcıyı birlikte çalıştırınca kendi büyüdüğü evde de bu uğraşı bana ayıracağını söyledi. O akşam cızırtının arasından ilk istasyonu bulduğumuzda ikimiz de sesimizi çıkarmadan dinledik.",
       "labels": [
         "FAMILY",
         "HOBBY"
@@ -216,7 +216,7 @@
       "draft_id": "p004_e06",
       "profile_id": "v2_b01_p004",
       "scenario_id": "b01_stops_and_signals_e06",
-      "memory_text": "Börülceye limonu ocaktan alınca ekledim, ertesi güne tadı yumuşamadan kaldı.",
+      "memory_text": "Börülceye limonu ocaktan alınca ekledim, ertesi gune tadı yumuşamadan kaldı.",
       "labels": [
         "FOOD"
       ]
@@ -281,7 +281,7 @@
       "draft_id": "p006_e01",
       "profile_id": "v2_b01_p006",
       "scenario_id": "b01_orchards_and_water_e01",
-      "memory_text": "Sıra defterinde suyun hangi bahçeye verileceği değişmişti. Vanayı açmadan önce bütün nöbetçileri arayıp güncel çizelgeyi kapının yanına yeniden astım.",
+      "memory_text": "Sıra defterinde suyun hangi bahçeye verileceği değişmişti. Vanayı açmadan önce bütün nöbetçileri arayıp güncel çizelgeyi kapının yanına yeniden astım. O hafta kimse sırasını kaçırmadı, muhtar da çizelgenin bir kopyasını kahveye astırdı.",
       "labels": [
         "CAREER"
       ]
@@ -327,7 +327,7 @@
       "draft_id": "p006_e06",
       "profile_id": "v2_b01_p006",
       "scenario_id": "b01_orchards_and_water_e06",
-      "memory_text": "Sabah kapının dibindeki çakıllarda arka arkaya küçük yuvarlak izler vardı. Kimin bıraktığını anlamak için öğleye kadar iki üç kere gidip baktım.",
+      "memory_text": "Sabah kapının dibindeki çakıllarda arka arkaya küçük yuvarlak izler vardı. Kimin bıraktığını anlamak için öğleye kadar iki üç kere gidip baktım. Akşamüstü duvarın üstünden atlayan bir kirpiyi görünce merakım sonunda geçti.",
       "labels": [
         "OTHER"
       ]
@@ -354,7 +354,7 @@
       "draft_id": "p007_e03",
       "profile_id": "v2_b01_p007",
       "scenario_id": "b01_student_and_translation_e03",
-      "memory_text": "Tarsus’ta ilk günümde çarşıdan otobüs durağına yürümek yerine eski su kanallarını takip ettim. Kentin nasıl yayıldığını en iyi o yürüyüşte anladığımı düşündüm.",
+      "memory_text": "Tarsus’ta ilk günümde çarşıdan otobüs durağına yürümek yerine eski su kanallarını takip ettim. Kentin nasıl yayıldığını en iyi o yürüyüşte anladığımı düşündüm. Akşam pansiyona döndüğümde ayaklarım şişmişti ama haritaya kendi yolumu çizmiştim.",
       "labels": [
         "TRAVEL"
       ]
@@ -420,7 +420,7 @@
       "draft_id": "p008_e04",
       "profile_id": "v2_b01_p008",
       "scenario_id": "b01_counter_and_salsa_e04",
-      "memory_text": "Salsa kursunun ritmini evde masaya parmaklarımla vurarak çalıştım, ilk dönüşte ayağım takılmadı.",
+      "memory_text": "Salsa kursunun ritmini evde masaya parmaklarmla vurarak çalıştım, ilk dönüşte ayağım takılmadı.",
       "labels": [
         "HOBBY"
       ]
@@ -484,7 +484,7 @@
       "draft_id": "p009_e05",
       "profile_id": "v2_b01_p009",
       "scenario_id": "b01_harbor_tasks_and_audio_e05",
-      "memory_text": "Kızım yetişkin olduğunda eve her geldiğinde aynı yüzüme bakıp “Önce sen anlat” demeye başladı. Küçükken de kimsenin sözünü yarıda kesmesini istemezdi.",
+      "memory_text": "Kızım yetişkin olduğunda eve her geldiğinde aynı yüzüme bakıp “Önce sen anlat” demeye başladı. Küçükken de kimsenin sözünü yarıda kesmesini istemezdi. Ben anlatırken çayını soğutur, sonunda tek bir soru sorardı.",
       "labels": [
         "FAMILY"
       ]
@@ -596,7 +596,7 @@
       "draft_id": "p011_e05",
       "profile_id": "v2_b01_p011",
       "scenario_id": "b01_lab_and_weekends_e05",
-      "memory_text": "Nane yapraklarını fazla ezince şerbette acı bir tat kalmıştı. Ertesi denemede yaprakları bütün bırakıp soğuyana kadar içinde tuttum.",
+      "memory_text": "Nane yapraklarını fazla ezince şerbette acı bir tat kalmıştı. Ertesi denemede yaprakları bütun bırakıp soğuyana kadar içinde tuttum.",
       "labels": [
         "FOOD"
       ]
@@ -642,7 +642,7 @@
       "draft_id": "p012_e04",
       "profile_id": "v2_b01_p012",
       "scenario_id": "b01_archive_and_reference_e04",
-      "memory_text": "Boş zamanımda duyduğum masalları defterlere geçirirdim. Çocukların anlattığı bir masalın üç ayrı sonunu dinleyince üçünü de yan yana yazdım.",
+      "memory_text": "Boş zamanımda duyduğum masalları defterlere geçirirdim. Çocukların anlattığı bir masalın üç ayrı sonunu dinleyince üçünü de yan yana yazdım. Defterin kenarına her sonun kimden geldiğini küçük harflerle not ettim, hangisini sevdiğime hâlâ karar veremedim.",
       "labels": [
         "HOBBY"
       ]
@@ -679,7 +679,7 @@
       "draft_id": "p013_e02",
       "profile_id": "v2_b01_p013",
       "scenario_id": "b01_club_and_table_e02",
-      "memory_text": "Ekşi maya dinlensin diye hamuru kapalı dolaba aldım. Ertesi sabah kabuğun nasıl gevrek olduğunu tadınca önceki denemelerde neyi eksik yaptığımı sezdim.",
+      "memory_text": "Ekşi maya dinlensin diye hamuru kapalı dolaba aldım. Ertesi sabah kabuğun nasıl gevrek olduğunu tadınca önceki denemelerde neyi eksik yaptığımı sezdim. Dilimleri tereyağıyla yerken içinin de ilk kez nemli ve gözenekli kaldığını fark ettim.",
       "labels": [
         "FOOD"
       ]
@@ -707,7 +707,7 @@
       "draft_id": "p013_e05",
       "profile_id": "v2_b01_p013",
       "scenario_id": "b01_club_and_table_e05",
-      "memory_text": "Kardeşimle Odunpazarı’nda ilk kez yalnız başımıza dolaştık. Dar sokaklar benzer gelince yolu benden sordu, çocukken bana ilk defa güvendiği günü anıp ikimiz de aynı çeşmeye dönmek istedik.",
+      "memory_text": "Kardeşimle Odunpazarında ilk kez yalnız başımıza dolaştık. Dar sokaklar benzer gelince yolu benden sordu, çocukken bana ilk defa güvendiği günü anıp ikimiz de aynı çeşmeye dönmek istedik.",
       "labels": [
         "FAMILY",
         "TRAVEL"
@@ -839,7 +839,7 @@
       "draft_id": "p016_e01",
       "profile_id": "v2_b01_p016",
       "scenario_id": "b01_classroom_and_clay_e01",
-      "memory_text": "Çocukların sergide taşıdığı çizimleri numaralandırmak bana kalmıştı. İki etiketi ters görünce veliler içeri girmeden sıraları değiştirdim, sahibi gelene kadar yanında bekledim.",
+      "memory_text": "Çocukların sergide taşıdığı çizimleri numaralandırmak bana kalmıştı. İki etiketi ters görünce veliler içeri girmeden sıraları değiştirdim, sahibi gelene kadar yanında bekledim. Sergi bitince müdür ertesi yılın etiket listesini de benim hazırlamamı istedi.",
       "labels": [
         "CAREER"
       ]
@@ -858,7 +858,7 @@
       "draft_id": "p016_e03",
       "profile_id": "v2_b01_p016",
       "scenario_id": "b01_classroom_and_clay_e03",
-      "memory_text": "Bergama’ya varınca önce ören yerini görmeyi planlamıştım. Taş yokuştan yukarı çıkarken saati unutunca dönüş minibüsüne kadar kasabanın ara yollarında dolaştım.",
+      "memory_text": "Bergama’ya varınca önce ören yerini görmeyi planlamıştım. Taş yokuştan yukarı çıkarken saati unutunca dönüş minibüsüne kadar kasabanın ara yollarında dolaştım. Ören yerini ertesi sabaha bıraktım, o gece kasabadaki küçük bir otelde kaldım.",
       "labels": [
         "TRAVEL"
       ]
@@ -951,7 +951,7 @@
       "draft_id": "p018_e01",
       "profile_id": "v2_b01_p018",
       "scenario_id": "b01_ranger_and_kitchen_e01",
-      "memory_text": "Ziyaretçi merkezindeki levhalar yanlış sırayla gelmişti. Araçlar çıkmadan rota listesini kontrol edip ekibe hangi kavşaktaki işareti önce değiştireceğimizi söyledim.",
+      "memory_text": "Ziyaretçi merkezindeki levhalar yanlış sırayla gelmişti. Araçlar çıkmadan rota listesini kontrol edp ekibe hangi kavşaktaki işareti önce değiştireceğimizi söyledim.",
       "labels": [
         "CAREER"
       ]
@@ -979,7 +979,7 @@
       "draft_id": "p018_e04",
       "profile_id": "v2_b01_p018",
       "scenario_id": "b01_ranger_and_kitchen_e04",
-      "memory_text": "Kızım evden ayrıldığında masadaki küçük taşı yanında götürdü. Çocukken onu birlikte bulduğumuzu hatırlayınca odayı toparlamaya bir süre ara verdim.",
+      "memory_text": "Kızım evden ayrıldığında masadaki küçük taşı yanında götürdü. Çocukken onu birlikte bulduğumuzu hatırlayınca odayı toparlamaya bir süre ara verdim. Geçen ay aradığında taşın yeni evinde pencerenin önünde durduğunu söyledi.",
       "labels": [
         "FAMILY"
       ]

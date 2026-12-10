@@ -239,6 +239,45 @@ def ingest(notes_path, profile_paths, output, *, batch_id, seed, method, reviews
     return write_bundle(output, {"memories.json": records}, manifest)
 
 
+def revise_drafts(drafts_path, revisions_path, output):
+    """Apply a reviewed text revision log to one drafts file and write the result to a new path.
+
+    Each change names a draft, the exact text it replaces and the new text. Labels, profiles and
+    event IDs stay as they are, so a revised note keeps its split and provenance. The revised batch
+    then goes through ingest again, with the same seed, for the duplicate and similarity checks.
+    """
+    drafts_path, output = Path(drafts_path), Path(output)
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(f"Output already exists: {output}")
+    log = load_json(revisions_path)
+    if not is_identifier(log.get("revision_id")):
+        raise ValueError("A revision log needs an ASCII revision_id.")
+    payload = load_json(drafts_path)
+    by_id = {draft["draft_id"]: draft for draft in payload["drafts"]}
+    target = drafts_path.resolve()
+    entries = [entry for entry in log["revisions"] if (ROOT / entry["drafts"]).resolve() == target]
+    if len(entries) != 1:
+        raise ValueError(f"The revision log must list {drafts_path} exactly once.")
+    seen = set()
+    for change in entries[0]["changes"]:
+        draft_id, old, new = change["draft_id"], change["old_text"], change["new_text"]
+        if draft_id in seen or draft_id not in by_id:
+            raise ValueError(f"Unknown or repeated draft in revision log: {draft_id!r}")
+        if by_id[draft_id]["memory_text"] != old:
+            raise ValueError(f"Draft {draft_id} no longer matches the logged original text.")
+        if not isinstance(new, str) or not new.strip() or new == old:
+            raise ValueError(f"Draft {draft_id} needs a new, non-empty text.")
+        by_id[draft_id]["memory_text"] = new
+        seen.add(draft_id)
+    text = json_text(payload)
+    if b"\r\n" in drafts_path.read_bytes():
+        text = text.replace("\n", "\r\n")  # Keep the source's line endings so diffs show only the edits.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("xb") as handle:
+        handle.write(text.encode("utf-8"))
+    return {"file": str(output), "revision_id": log["revision_id"], "revised": len(seen)}
+
+
 def read_bundle(directory, kind):
     root = Path(directory)
     manifest = load_json(root / "manifest.json")

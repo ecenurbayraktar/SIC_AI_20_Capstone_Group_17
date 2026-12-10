@@ -145,7 +145,7 @@
       "draft_id": "p003_e04",
       "profile_id": "v2_v02_p003",
       "scenario_id": "v02_vb_erzurum_jewelry_e04",
-      "memory_text": "Oğullarımın ikisi de atölyede oyuncakları yerine taş parçalarıyla oynayarak büyüdü. Büyüğü şimdi kendi tespihlerini yontuyor, küçüğü ise taşları parlatmayı seviyor.",
+      "memory_text": "Oğullarımın ikisi de atölyede oyuncakları yerine taş parçalarıyla oynayarak büyüdü. Büyüğü şimdi kendi tesbihlerini yontuyor, küçüğü ise taşları parlatmayı seviyor.",
       "labels": [
         "FAMILY"
       ]
@@ -311,7 +311,7 @@
       "draft_id": "p006_e04",
       "profile_id": "v2_v02_p006",
       "scenario_id": "v02_vb_mardin_photographer_woman_e04",
-      "memory_text": "Komşu teyzeden içli köfte yapmayı öğrendim. İlk denememde köftelerin hepsi kızgın yağda açıldı, ikincisinde bulguru daha uzun yoğurdum. Teyze ikinci tepsiyi görünce elimi sıkıp artık gelin olabilirsin diye takıldı.",
+      "memory_text": "Komşu teyzeden içli köfte yapmayı öğrendim. İlk denememde köftelerin hepsi kızgın yağda açıldı, ikincisinde bulguru daha uzun yoğurdum. Teyze ikinci tepsiyi görünce elimi sıkıp artk gelin olabilirsin diye takıldı.",
       "labels": [
         "FOOD"
       ]
@@ -433,7 +433,7 @@
       "draft_id": "p008_e05",
       "profile_id": "v2_v02_p008",
       "scenario_id": "v02_vb_trabzon_fisherman_kid_e05",
-      "memory_text": "İlkokulda sınıfımla Uzungöl'e gittik. Gölün kenarında öğretmenimiz bize ormandaki ağaçların isimlerini öğretti. Dönüşte otobüste herkes kendi bulduğu yaprağı defterine yapıştırdı.",
+      "memory_text": "İlkokulda sınıfımla Uzungöle gittik. Gölün kenarında öğretmenimiz bize ormandaki ağaçların isimlerini öğretti. Dönüşte otobüste herkes kendi bulduğu yaprağı defterine yapıştırdı.",
       "labels": [
         "TRAVEL",
         "HOBBY"
@@ -722,7 +722,7 @@
       "draft_id": "p013_e06",
       "profile_id": "v2_v02_p013",
       "scenario_id": "v02_vb_kayseri_carpet_trader_e06",
-      "memory_text": "Eşimle her kış sucuk yaparken çocuklar yanımıza toplanırdı. Eşim sarımsağı döver, ben eti karıştırırdım. Çocuklar sucukları ipe asmak için sırayla merdivene çıkardı.",
+      "memory_text": "Eşimle her kış sucuk yaparken çocuklar yanımıza toplanırdı. Eşim sarımsağı döver, ben eti karıştırırdım. Çocuklar sucukarı ipe asmak için sırayla merdivene çıkardı.",
       "labels": [
         "FAMILY",
         "FOOD"
@@ -751,7 +751,7 @@
       "draft_id": "p014_e03",
       "profile_id": "v2_v02_p014",
       "scenario_id": "v02_vb_antalya_banana_e03",
-      "memory_text": "Kızım küçükken seranın içinde saklambaç oynardı, muz yapraklarının arasında onu bulmak saatler sürerdi. Bulunca kahkahasıyla bütün seranın içi yankılanırdı.",
+      "memory_text": "Kızım küçükken seranın içinde saklanbaç oynardı, muz yapraklarının arasında onu bulmak saatler sürerdi. Bulunca kahkahasıyla bütün seranın içi yankılanırdı.",
       "labels": [
         "FAMILY"
       ]
@@ -798,7 +798,7 @@
       "draft_id": "p015_e02",
       "profile_id": "v2_v02_p015",
       "scenario_id": "v02_vb_ankara_civil_servant_painter_e02",
-      "memory_text": "Emekli olunca minyatür yapmaya başladım. İlk minyatürüm bir kuştu, kanatlarını boyamak üç hafta sürdü. Eşim o kuşu çerçeveletip yatak odasına astı.",
+      "memory_text": "Emekli olunca minyatür yapmaya başladım. İlk minyatürüm bir kuştu, kanatlarını boyamak üç hafta sürdu. Eşim o kuşu çerçeveletip yatak odasına astı.",
       "labels": [
         "HOBBY"
       ]
@@ -950,7 +950,7 @@
       "draft_id": "p017_e06",
       "profile_id": "v2_v02_p017",
       "scenario_id": "v02_vb_bolu_foster_family_e06",
-      "memory_text": "Kütüphanenin penceresinden bir kış sabahı karların üstünde bir tilki izi gördüm.",
+      "memory_text": "Kütüphanenin penceresinden bir kış sabahı karların üstünde bi tilki izi gördüm.",
       "labels": [
         "OTHER"
       ]
@@ -1080,7 +1080,7 @@
       "draft_id": "p020_e02",
       "profile_id": "v2_v02_p020",
       "scenario_id": "v02_vb_izmir_grandson_fisher_e02",
-      "memory_text": "Dedemle ilk kez çipura tuttum. Balık oltaya takılınca dedem bana ipi çekmemi söyledi, ben de çekip suya düştüm.",
+      "memory_text": "Dedemle ilk kez çipura tuttum. Balık oltaya takılınca dedem bana ipi çekmemi söyledi, bende çekip suya düştüm.",
       "labels": [
         "HOBBY"
       ]
@@ -1118,7 +1118,7 @@
       "draft_id": "p020_e06",
       "profile_id": "v2_v02_p020",
       "scenario_id": "v02_vb_izmir_grandson_fisher_e06",
-      "memory_text": "Bir yaz gecesi denizde yakamoz o kadar parlaktı ki sandalın küreklerinden ışık damlıyordu.",
+      "memory_text": "Bir yaz gecesi denizde yakamoz o kadar parlaktı ki sandalın kürreklerinden ışık damlıyordu.",
       "labels": [
         "OTHER"
       ]
@@ -1183,7 +1183,7 @@
       "draft_id": "p022_e01",
       "profile_id": "v2_v02_p022",
       "scenario_id": "v02_vb_corum_chickpea_e01",
-      "memory_text": "Leblebi dükkânında nohutları kavururken ateşi fazla açtım. Bir kazan nohut yandı, babam bir şey söylemedi. Ertesi gün ateşi nasıl ayarlayacağımı bana yeniden gösterdi.",
+      "memory_text": "Leblebi dükkânında nohutları kavururken ateşi fazla açtım. Bir kazan nohut yandı, babam birşey söylemedi. Ertesi gün ateşi nasıl ayarlayacağımı bana yeniden gösterdi.",
       "labels": [
         "CAREER"
       ]

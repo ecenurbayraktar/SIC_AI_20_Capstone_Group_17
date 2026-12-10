@@ -46,22 +46,36 @@ The 23 legacy profiles reserved for the old test split are excluded, as required
 
 OTHER is always the only label. The most common pairs are FAMILY + FOOD (128), HOBBY + TRAVEL (110), FAMILY + TRAVEL (91) and CAREER + TRAVEL (77). CAREER + HOBBY is rare (11).
 
-| Words per memory | Total | Share | Plan |
-| --- | ---: | ---: | ---: |
-| 8–13 | 500 | 25.0% | 25% |
-| 14–24 | 946 | 47.3% | 40% |
-| 25–35 | 378 | 18.9% | 25% |
-| 36–45 | 176 | 8.8% | 10% |
+| Words per memory | Train | Validation | Test | Total | Share | Plan |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8–13 | 391 | 46 | 64 | 501 | 25.1% | 25% |
+| 14–24 | 530 | 140 | 121 | 791 | 39.6% | 40% |
+| 25–35 | 350 | 85 | 97 | 532 | 26.6% | 25% |
+| 36–45 | 129 | 29 | 18 | 176 | 8.8% | 10% |
 
-Notes range from 8 to 45 words, median 19.
+Notes range from 8 to 45 words. These counts include revision r1 (below); before it, the release had 378 notes at 25–35 words (18.9%) and 946 at 14–24 (47.3%).
 
 ## Known limitations
 
-- **Informal spelling is under target.** Only b10, v01, v02 and t01 contain intentional informal spellings (about four or five each), roughly 1% of the release against the 5–8% plan. A model trained on this data may be less robust to typo-heavy input than intended.
-- **Length is skewed to the middle band.** 14–24 word notes are over-represented and 25–35 word notes are under the plan by about six points.
+- **Informal spelling in test is still low.** Revision r1 brought train and validation to about 6–7% informal spelling, but the frozen test split keeps its original few examples (in t01 only), so test scores say little about robustness to typos.
 - **Single authoring voice.** The new batches share one author, so phrasing patterns may be more uniform than real user notes. The test set used different writing patterns (caregiver notes, recorded speech, diary style), but the gap between test and real data may still be larger than the scores suggest.
 - **Labels are not human-verified.** A human spot check of a random sample per split, especially on the HOBBY / OTHER boundary and on implicit FAMILY mentions, is recommended before final evaluation.
 - Two test drafts initially repeated train scenarios (a wedding veil blown away, a lamp failing during a shadow play). The similarity screen caught both and they were rewritten. Smaller motif overlaps below the threshold may remain.
+
+## Revision r1: informal spelling and note length (10 Dec 2026)
+
+The first release left two gaps against the expansion plan: informal spellings in about 1% of notes (plan 5–8%) and too few 25–35 word notes (18.9%, plan 25%). Revision r1 closes both by rewording existing train and validation notes. It adds no records and changes no labels, profiles, events, IDs or split assignments. **The test split is untouched: `test.json` is byte-identical to the frozen file and keeps its hash.**
+
+| Change | Notes | Split | What changed |
+| --- | ---: | --- | --- |
+| Lengthen | 154 | train (14 per batch, pilot + b01–b10) | A 19–24 word note gets one or two closing sentences that continue the same event and stay within its labels, bringing it to 25–35 words. |
+| Informal spelling | 95 | train 75, validation 20 | One mild variation per note: 41 keyboard typos (*kontrol edp*), 25 dropped apostrophes (*Ankaraya*), 13 spacing errors (*birşey*, *ikimizde*), 11 colloquial forms (*bi*, *izliyom*) and 5 dropped circumflexes or common misspellings (*hala*, *saklanbaç*). Turkish characters are kept. |
+
+Together with about 20 earlier intentional variations, roughly 115 of the 1,700 train and validation notes (about 6.8%) and 6% of the full release now carry informal spelling. Train moves from 14% to 25% at 25–35 words; validation was already at 28% and only received spelling changes.
+
+Every change is in [the revision log](../../data/synthetic/work/revisions/r1_spelling_and_length.json) with its original and new text. The `revise` command applied the log to the drafts files, and the 13 affected batches were ingested again with their original seeds and methods, then merged and split as before. The release and split audits at 0.50 found no duplicates or candidates. A stricter screen of the 249 changed notes at 0.42 found one same-batch pair (0.44, two different events with a mother-in-law and dumplings) and one train/validation motif overlap added during lengthening, which was rewritten before release. Label counts per split are unchanged.
+
+Batch manifests now record draft and profile hashes for the committed bytes. The earlier hashes were computed on CRLF copies of some LF files.
 
 ## Reproduce
 

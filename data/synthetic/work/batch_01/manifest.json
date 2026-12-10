@@ -5,7 +5,7 @@
   "batch_id": "b01",
   "method": "AI-authored narrative briefs and Turkish drafts with separate annotation and fluency review",
   "seed": 431,
-  "draft_source_sha256": "8587a04f844a9d9619cfe8e93d16f6a6d21d696be4163b7d81a1fb03ee5ea98e",
+  "draft_source_sha256": "9fd80e2eb6534cb1cc94a47c1994559fdc57f8e283157323f1e52c87748b8dcb",
   "profile_source_sha256": [
     "891c53b3e8e2ac18e6f6d47b1276eaf6886b843b995a4115a5b848191ab607ff"
   ],
@@ -1172,12 +1172,12 @@
       },
       "word_lengths": {
         "minimum": 10,
-        "median": 19.5,
+        "median": 21.5,
         "maximum": 39,
         "bands": {
           "8-13": 23,
-          "14-24": 59,
-          "25-35": 26,
+          "14-24": 45,
+          "25-35": 40,
           "36-45": 12
         }
       },
@@ -1193,6 +1193,6 @@
     }
   },
   "dataset_hashes": {
-    "memories.json": "a1ba0fbe8bf77e0c92ff373ddd7072b7e5ae2ea62bd4ed5f0630502e576d57a5"
+    "memories.json": "a42b61b4b25b90cd4ca3a3554ba8d33086101806aa10c2b1ba75eb2f1d7d645d"
   }
 }

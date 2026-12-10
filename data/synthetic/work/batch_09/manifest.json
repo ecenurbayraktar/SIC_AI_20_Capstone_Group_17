@@ -5,7 +5,7 @@
   "batch_id": "b09",
   "method": "AI-authored fictional profile briefs and Turkish notes with a separate annotation and fluency review",
   "seed": 439,
-  "draft_source_sha256": "a28ecdde60c188aaaec87b9ac94bdf0f2d6b66e119ce32a1229906d66b26120f",
+  "draft_source_sha256": "b26f71e1f2ccdd60b4c3f455f4d9463a4a5570676373db78b4a26fef498bfcfc",
   "profile_source_sha256": [
     "3c67998d6be3ed44b62ccdbf558218960bd871e91f3d3a76c4c5899063998209"
   ],
@@ -1175,8 +1175,8 @@
         "maximum": 43,
         "bands": {
           "8-13": 37,
-          "14-24": 57,
-          "25-35": 16,
+          "14-24": 43,
+          "25-35": 30,
           "36-45": 10
         }
       },
@@ -1192,6 +1192,6 @@
     }
   },
   "dataset_hashes": {
-    "memories.json": "4f779842e6d32ed28fadffdd73940d3239a6475e24e50e1ab0b4b9ec3de2c5f4"
+    "memories.json": "362fdfaf99f6e11dbf058a3cb7564bef4723ce92b6d98ddf76e7f2bf1bd1a0b8"
   }
 }

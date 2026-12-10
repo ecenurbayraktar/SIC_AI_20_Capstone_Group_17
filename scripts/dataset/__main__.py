@@ -6,7 +6,7 @@ import sys
 
 from .pipeline import (
     QualityError, SPLITS, freeze_splits, ingest, json_text, legacy_history,
-    make_profiles, merge_batches, read_reviews, sha256_file,
+    make_profiles, merge_batches, read_reviews, revise_drafts, sha256_file,
 )
 from .quality import audit, load_memories
 
@@ -57,6 +57,10 @@ def parser():
     split.add_argument("release", type=Path)
     split.add_argument("--out-dir", type=Path, required=True)
     audit_arguments(split)
+    revise = commands.add_parser("revise", help="Apply a reviewed text revision log to a drafts file")
+    revise.add_argument("drafts", type=Path)
+    revise.add_argument("--revisions", type=Path, required=True)
+    revise.add_argument("--out", type=Path, required=True)
     commands.add_parser("history", help="Verify the frozen original profile assignments")
     return root
 
@@ -68,6 +72,9 @@ def run(args):
         with args.out.open("xb") as output:
             output.write(json_text(payload).encode("utf-8"))
         return {"file": str(args.out), "profiles": len(payload["profiles"])}, 0
+
+    if args.command == "revise":
+        return revise_drafts(args.drafts, args.revisions, args.out), 0
 
     if args.command == "history":
         _, _, history = legacy_history()

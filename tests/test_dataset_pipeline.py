@@ -8,7 +8,7 @@ import unittest
 
 from scripts.dataset.pipeline import (
     DATASET_NAME, LEGACY_PATH, QualityError, freeze_splits, ingest, json_text,
-    legacy_history, make_profiles, merge_batches,
+    legacy_history, make_profiles, merge_batches, revise_drafts,
 )
 from scripts.dataset.quality import audit, load_json, load_memories
 
@@ -133,6 +133,30 @@ class DatasetPipelineTests(unittest.TestCase):
                    method="test fixture", reviews={}, threshold=0.5)
         self.assertFalse(destination.exists())
         self.assertTrue(any(item.get("field") == "normalized_text" for item in failure.exception.report["issues"]))
+
+    def test_revision_log_changes_only_logged_text_and_keeps_line_endings(self):
+        notes, _ = self.batch("rev", "train")
+        notes.write_bytes(notes.read_bytes().replace(b"\n", b"\r\n"))
+        old = SAMPLES["train"][0]
+        new = old.replace("düzelttim", "düzelttm")
+        log = self.write("log.json", {"revision_id": "r1", "revisions": [
+            {"drafts": str(notes), "changes": [{"draft_id": "rev", "change": "informal_spelling",
+                                                "old_text": old, "new_text": new}]}]})
+        result = revise_drafts(notes, log, self.root / "revised.json")
+        self.assertEqual(result["revised"], 1)
+        revised_bytes = (self.root / "revised.json").read_bytes()
+        self.assertIn(b"\r\n", revised_bytes)
+        [draft] = load_json(self.root / "revised.json")["drafts"]
+        self.assertEqual((draft["memory_text"], draft["labels"]), (new, ["CAREER"]))
+        with self.assertRaises(FileExistsError):
+            revise_drafts(notes, log, self.root / "revised.json")
+
+        stale = self.write("stale.json", {"revision_id": "r1", "revisions": [
+            {"drafts": str(notes), "changes": [{"draft_id": "rev", "change": "lengthen",
+                                                "old_text": "başka bir metin", "new_text": new}]}]})
+        with self.assertRaisesRegex(ValueError, "no longer matches"):
+            revise_drafts(notes, stale, self.root / "stale_out.json")
+        self.assertFalse((self.root / "stale_out.json").exists())
 
     def test_duplicate_json_keys_fail_at_input(self):
         path = self.root / "invalid.json"
