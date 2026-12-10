@@ -18,6 +18,7 @@ HatıranYeter is a Turkish-language web and iOS application for family caregiver
 | Path | Contents |
 | --- | --- |
 | `app/` | Expo (React Native) application, one codebase for web and iOS |
+| `backend/` | FastAPI + SQLite API: profiles, memories, category suggestions, card eligibility |
 | `ml/` | Text normalization, dataset validation, training, inference and label audit |
 | `ml/artifacts/v2/` | Current classifier, its configuration and cross-validation results |
 | `ml/artifacts/` | Baseline v1 classifier from the notebook |
@@ -25,8 +26,6 @@ HatıranYeter is a Turkish-language web and iOS application for family caregiver
 | `docs/` | Labeling guide, card guidelines, plans, reviews and submissions |
 | `notebooks/` | Baseline v1 experiment |
 | `tests/` | pytest suite (run in CI on Python 3.12) |
-
-The FastAPI backend (`backend/`) is planned for 12–14 December 2026.
 
 ## Set up
 
@@ -75,6 +74,31 @@ print(predict_memory_details("Annemle her pazar birlikte börek yapardık.", mod
 ```
 
 `needs_review` is true when no specific label passes or a score is within 0.05 of its threshold; the app asks the caregiver to check such suggestions. `predict_memory` returns only the labels. `load_model` also loads the baseline bundle. Load Joblib files only from trusted sources.
+
+## Backend API
+
+The API stores profiles and memories in SQLite and uses the classifier above for category suggestions. Start it from the repository root:
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+Interactive documentation is served at `http://localhost:8000/docs`. `HATIRANYETER_DB` sets the database file (default `backend/data/hatiranyeter.db`, ignored by git) and `HATIRANYETER_CORS_ORIGINS` the comma-separated origins allowed to call the API (default `http://localhost:8081`, the Expo web server).
+
+| Method and path | Purpose |
+| --- | --- |
+| `POST /classify` | Suggest categories for a text without storing it |
+| `POST`, `GET /profiles`; `GET`, `PATCH`, `DELETE /profiles/{id}` | Profiles with form of address, interests and excluded topics; deleting a profile deletes its memories |
+| `POST`, `GET /profiles/{id}/memories` | Add a memory (classified on save) or list memories, filtered by `category`, `approval_status` or `needs_review` |
+| `GET`, `PATCH`, `DELETE /memories/{id}` | Confirm or correct labels, approve or reject, mark sensitive, edit text |
+| `GET /profiles/{id}/eligible-memories?category=` | Memories a card may use |
+| `GET /memories/{id}/eligibility?category=` | Whether one memory may be used, and the reasons if not |
+
+Each memory keeps the classifier's `suggestion` (labels, scores, `needs_review`) next to its current `labels`. Labels the caregiver sends replace the suggestion and set `label_source` to `caregiver`; labels follow the labeling guide, so `OTHER` stands alone. Editing the text classifies it again and, unless labels are sent in the same request, returns the memory to the suggestion and to `pending` approval.
+
+A memory is eligible for a card when it is approved, not sensitive, matches none of the profile's excluded topics and, if a category is requested, carries that label. A topic matches when it starts a word in the memory after Turkish normalization, so `hastane` also excludes *hastanede*. Eligibility is computed on each request, so a change to excluded topics applies at once.
+
+To load a synthetic dataset profile for a demo, run `python -m backend.seed P002 --name "Demo" --address "Hasan Bey"`. It keeps the dataset's labels, approval and sensitivity flags and marks the memories as synthetic.
 
 ## Project timeline
 
