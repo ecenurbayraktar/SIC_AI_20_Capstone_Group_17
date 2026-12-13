@@ -46,9 +46,11 @@ The backend rejects or flags a drafted card before the caregiver sees it.
 | Recall phrases | Normalized text contains *hatırlı*, *hatırla*, *unuttu*, *bilin bakalım* or *kim olduğumu* | Reject |
 | Unsupported details | A capitalized word, number or year in the card does not occur in the cited sources | Reject |
 | Source eligibility | A cited source is unapproved, sensitive, from another profile or matches an excluded topic | Reject |
+| Excluded topics | The card text matches one of the profile's excluded topics | Reject |
+| Medical language | The card uses diagnostic, therapeutic or treatment wording (*tedavi*, *terapi*, *ilaç*, *demans* and similar) that its sources do not use | Reject |
 | Shape | No question mark, more than one question, or limits in section 2 exceeded | Flag for review |
 
-When Gemini's draft is rejected, the fixed template for the memory's category is used with the same sources.
+When Gemini's draft is rejected, or Gemini is unavailable, the fixed template for the memory's category is used with the same sources. Templates add no details of their own: the opener invites the caregiver to share the source memory and the question asks about a feeling. `backend/cards/checks.py` implements these checks and `backend/cards/templates.py` holds the templates.
 
 ## 5. Evaluation rubric
 
