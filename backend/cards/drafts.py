@@ -8,6 +8,15 @@ from typing import Any
 
 
 @dataclass
+class CardContext:
+    """What a drafter sees: the form of address, the category and the eligible sources (id and text only)."""
+
+    address: str
+    category: str
+    sources: list[dict[str, Any]]
+
+
+@dataclass
 class CardDraft:
     opener: str
     question: str
