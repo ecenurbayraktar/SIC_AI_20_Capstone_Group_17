@@ -1,0 +1,63 @@
+"""Gemini drafter with a fake client: no network and no API key in tests."""
+
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+from backend.cards.drafts import CardContext
+from backend.cards.gemini import DEFAULT_MODEL, RESPONSE_SCHEMA, GeminiDrafter, build_prompt, drafter_from_env
+
+CONTEXT = CardContext(address="Ayşe Hanım", category="FOOD",
+                      sources=[{"id": 3, "memory_text": "Her pazar kızımla börek yapardık."}])
+
+
+class FakeModels:
+    def __init__(self, text):
+        self.text, self.calls = text, []
+
+    def generate_content(self, **kwargs):
+        self.calls.append(kwargs)
+        return SimpleNamespace(text=self.text)
+
+
+def fake_client(text):
+    return SimpleNamespace(models=FakeModels(text))
+
+
+def test_prompt_lists_address_category_and_sources():
+    prompt = build_prompt(CONTEXT)
+    assert "Ayşe Hanım" in prompt and "FOOD" in prompt
+    assert '"id": 3' in prompt and "Her pazar kızımla börek yapardık." in prompt
+
+
+def test_drafter_sends_prompt_and_schema_and_returns_text():
+    output = json.dumps({"opener": "a", "question": "b?", "choices": [], "source_ids": [3]})
+    client = fake_client(output)
+    drafter = GeminiDrafter(client=client, model="gemini-test")
+    assert drafter(CONTEXT) == output
+    (call,) = client.models.calls
+    assert call["model"] == "gemini-test"
+    assert call["contents"] == build_prompt(CONTEXT)
+    config = call["config"]
+    assert config["response_mime_type"] == "application/json"
+    assert config["response_json_schema"] == RESPONSE_SCHEMA
+    assert "hatırlıyor musunuz" in config["system_instruction"]
+
+
+def test_schema_requires_every_card_field():
+    assert set(RESPONSE_SCHEMA["required"]) == {"opener", "question", "choices", "source_ids"}
+
+
+def test_no_api_key_means_no_drafter(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert drafter_from_env() is None
+
+
+def test_drafter_from_env_reads_key_and_model(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    drafter = drafter_from_env()
+    assert drafter.model == DEFAULT_MODEL and drafter.api_key == "test-key"
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-other")
+    assert drafter_from_env().model == "gemini-other"

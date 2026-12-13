@@ -9,12 +9,15 @@ Settings come from environment variables:
 - ``HATIRANYETER_DB``: SQLite file (default ``backend/data/hatiranyeter.db``)
 - ``HATIRANYETER_CORS_ORIGINS``: comma-separated origins allowed to call the API
   (default ``http://localhost:8081``, the Expo web dev server)
+- ``GEMINI_API_KEY`` and ``GEMINI_MODEL``: card drafts (see ``backend.cards.gemini``);
+  without a key, cards come from the fixed templates
 """
 
 from __future__ import annotations
 
 import json
 import os
+import random
 import sqlite3
 from collections.abc import Iterator
 from pathlib import Path
@@ -24,11 +27,13 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response, s
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend import db
+from backend.cards.gemini import drafter_from_env
+from backend.cards.service import CardDrafter, make_card
 from backend.classifier import Classifier, MemoryClassifier
 from backend.eligibility import ineligibility_reasons
 from backend.labels import Label, canonical_labels
 from backend.schemas import (
-    ApprovalStatus, ClassifyRequest, EligibleMemories, Memory, MemoryCreate, MemoryEligibility,
+    ApprovalStatus, Card, CardRequest, ClassifyRequest, EligibleMemories, Memory, MemoryCreate, MemoryEligibility,
     MemoryUpdate, Prediction, Profile, ProfileCreate, ProfileUpdate,
 )
 
@@ -37,7 +42,8 @@ DEFAULT_CORS_ORIGINS = "http://localhost:8081"
 
 
 def create_app(db_path: str | Path | None = None, classifier: Classifier | None = None,
-               cors_origins: list[str] | None = None) -> FastAPI:
+               cors_origins: list[str] | None = None, card_drafter: CardDrafter | None = None) -> FastAPI:
+    """Build the API. Without `card_drafter`, a Gemini drafter is built from the environment if a key is set."""
     db_path = db_path or os.environ.get("HATIRANYETER_DB") or DEFAULT_DB_PATH
     if cors_origins is None:
         raw = os.environ.get("HATIRANYETER_CORS_ORIGINS", DEFAULT_CORS_ORIGINS)
@@ -45,9 +51,10 @@ def create_app(db_path: str | Path | None = None, classifier: Classifier | None 
 
     db.init_db(db_path)
     app = FastAPI(title="HatıranYeter API", version="0.1.0",
-                  description="Profiles, memories, category suggestions and card eligibility.")
+                  description="Profiles, memories, category suggestions, card eligibility and conversation cards.")
     app.state.db_path = db_path
     app.state.classifier = classifier or MemoryClassifier()
+    app.state.card_drafter = card_drafter or drafter_from_env()
     app.add_middleware(CORSMiddleware, allow_origins=cors_origins,
                        allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type"])
     _register_routes(app)
@@ -264,6 +271,50 @@ def _register_routes(app: FastAPI) -> None:
         excluded = json.loads(_fetch_profile(conn, memory["profile_id"])["excluded_topics"])
         reasons = ineligibility_reasons(memory, excluded, category)
         return {"memory_id": memory_id, "eligible": not reasons, "reasons": reasons}
+
+    # Cards
+
+    @app.post("/profiles/{profile_id}/cards", response_model=Card, tags=["cards"])
+    def create_card(profile_id: int, body: CardRequest, request: Request, conn: Conn) -> dict[str, Any]:
+        """Draft a conversation card from the profile's eligible memories.
+
+        With `memory_ids`, those memories are the sources and each must be eligible.
+        Otherwise one eligible memory (in `category`, if given) is picked at random.
+        Gemini drafts the card; when the draft fails the automatic checks, or Gemini is
+        unavailable, the fixed template for the category is returned with the same sources.
+        """
+        profile = _fetch_profile(conn, profile_id)
+        excluded = json.loads(profile["excluded_topics"])
+        if body.memory_ids:
+            sources, problems = [], {}
+            for memory_id in body.memory_ids:
+                row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+                if row is None:
+                    problems[str(memory_id)] = ["not_found"]
+                elif row["profile_id"] != profile_id:
+                    problems[str(memory_id)] = ["other_profile"]
+                else:
+                    memory = _memory_dict(row)
+                    reasons = ineligibility_reasons(memory, excluded)
+                    if reasons:
+                        problems[str(memory_id)] = reasons
+                    sources.append(memory)
+            if problems:
+                raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                    {"message": "Selected memories cannot be used for a card.", "ineligible": problems})
+        else:
+            rows = conn.execute("SELECT * FROM memories WHERE profile_id = ? ORDER BY id", (profile_id,))
+            eligible = [m for m in map(_memory_dict, rows) if not ineligibility_reasons(m, excluded, body.category)]
+            if not eligible:
+                raise HTTPException(status.HTTP_404_NOT_FOUND, "No eligible memories for a card.")
+            sources = [random.choice(eligible)]
+
+        category = body.category or sources[0]["labels"][0]
+        card = make_card(sources, profile_id=profile_id, address=profile["form_of_address"],
+                         excluded_topics=excluded, category=category, drafter=request.app.state.card_drafter)
+        cited = set(card["source_ids"])
+        return {"profile_id": profile_id, "category": category, **card,
+                "sources": [source for source in sources if source["id"] in cited]}
 
 
 def _lazy_app() -> FastAPI:

@@ -18,7 +18,7 @@ HatıranYeter is a Turkish-language web and iOS application for family caregiver
 | Path | Contents |
 | --- | --- |
 | `app/` | Expo (React Native) application, one codebase for web and iOS |
-| `backend/` | FastAPI + SQLite API: profiles, memories, category suggestions, card eligibility |
+| `backend/` | FastAPI + SQLite API: profiles, memories, category suggestions, card eligibility, Gemini conversation cards |
 | `ml/` | Text normalization, dataset validation, training, inference and label audit |
 | `ml/artifacts/v2/` | Current classifier, its configuration and cross-validation results |
 | `ml/artifacts/` | Baseline v1 classifier from the notebook |
@@ -93,10 +93,17 @@ Interactive documentation is served at `http://localhost:8000/docs`. `HATIRANYET
 | `GET`, `PATCH`, `DELETE /memories/{id}` | Confirm or correct labels, approve or reject, mark sensitive, edit text |
 | `GET /profiles/{id}/eligible-memories?category=` | Memories a card may use |
 | `GET /memories/{id}/eligibility?category=` | Whether one memory may be used, and the reasons if not |
+| `POST /profiles/{id}/cards` | Draft a conversation card from one eligible memory (optionally in a `category`) or from up to three caregiver-selected `memory_ids` |
 
 Each memory keeps the classifier's `suggestion` (labels, scores, `needs_review`) next to its current `labels`. Labels the caregiver sends replace the suggestion and set `label_source` to `caregiver`; labels follow the labeling guide, so `OTHER` stands alone. Editing the text classifies it again and, unless labels are sent in the same request, returns the memory to the suggestion and to `pending` approval.
 
 A memory is eligible for a card when it is approved, not sensitive, matches none of the profile's excluded topics and, if a category is requested, carries that label. A topic matches when it starts a word in the memory after Turkish normalization, so `hastane` also excludes *hastanede*. Eligibility is computed on each request, so a change to excluded topics applies at once.
+
+### Conversation cards
+
+`POST /profiles/{id}/cards` sends the selected memory texts and the form of address to Gemini and asks for a card in the shape of the [card guidelines](docs/card_guidelines.md). The draft must pass the automatic checks in `backend/cards/checks.py`: recall phrases, names or numbers missing from the cited sources, medical or therapeutic wording, excluded topics and ineligible sources reject it, and shape problems (no question, two questions, word limits, a single choice) keep it but set `needs_review`. A rejected draft, a Gemini error or a missing key returns the category's fixed template with the same sources, and `draft_rejections` says why. The response carries `origin` (`gemini` or `template`) and the cited source memories, so the caregiver sees the card next to them. Cards are not stored.
+
+Set `GEMINI_API_KEY` to enable Gemini (from [Google AI Studio](https://aistudio.google.com/apikey)); without it every card comes from the templates. `GEMINI_MODEL` overrides the model (default `gemini-3.8-flash`). Tests use fake drafters and never call Gemini.
 
 To load a synthetic dataset profile for a demo, run `python -m backend.seed P002 --name "Demo" --address "Hasan Bey"`. It keeps the dataset's labels, approval and sensitivity flags and marks the memories as synthetic.
 
