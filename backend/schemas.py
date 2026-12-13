@@ -102,3 +102,25 @@ class MemoryEligibility(BaseModel):
     memory_id: int
     eligible: bool
     reasons: list[Literal["not_approved", "sensitive", "excluded_topic", "category_mismatch"]]
+
+
+MemoryIds = Annotated[list[int], Field(min_length=1, max_length=3), AfterValidator(_unique_terms)]
+
+
+class CardRequest(Strict):
+    category: Label | None = Field(default=None, description="Pick a source from this category.")
+    memory_ids: MemoryIds | None = Field(default=None, description="Caregiver-selected sources; omit to pick one.")
+
+
+class Card(BaseModel):
+    profile_id: int
+    category: Label
+    opener: str
+    question: str
+    choices: list[str]
+    source_ids: list[int]
+    sources: list[Memory]
+    origin: Literal["gemini", "template"]
+    needs_review: bool = Field(description="True when the shape checks flagged the card.")
+    flags: list[str]
+    draft_rejections: list[str] = Field(description="Why a Gemini draft was not used; empty for a Gemini card.")
