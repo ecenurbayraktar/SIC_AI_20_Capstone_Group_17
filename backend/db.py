@@ -52,7 +52,9 @@ def init_db(path: str | Path) -> None:
 @contextmanager
 def connect(path: str | Path) -> Iterator[sqlite3.Connection]:
     """Open a connection that commits on success and rolls back on error."""
-    conn = sqlite3.connect(path)
+    # Each request owns its connection, but FastAPI may open, use and close it on different
+    # threadpool threads, so the same-thread check must be off. Connections are never shared.
+    conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     try:

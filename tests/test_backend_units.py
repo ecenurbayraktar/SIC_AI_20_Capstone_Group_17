@@ -59,3 +59,29 @@ def test_seed_profile_imports_dataset_memories(tmp_path):
 def test_seed_profile_unknown_id(tmp_path):
     with pytest.raises(ValueError):
         seed_profile(tmp_path / "s.db", "NOPE", "Demo", "Anne", classifier=fake_classifier)
+
+
+def test_connection_can_finish_in_another_thread(tmp_path):
+    # FastAPI runs a sync dependency's setup and teardown, and the endpoint, on threadpool
+    # threads that may differ, so a request's connection must not be tied to one thread.
+    import threading
+
+    from backend import db
+
+    path = tmp_path / "t.db"
+    db.init_db(path)
+    ctx = db.connect(path)
+    conn = ctx.__enter__()
+    errors: list[BaseException] = []
+
+    def finish() -> None:
+        try:
+            conn.execute("SELECT 1").fetchone()
+            ctx.__exit__(None, None, None)
+        except BaseException as exc:  # noqa: BLE001 - reported below
+            errors.append(exc)
+
+    worker = threading.Thread(target=finish)
+    worker.start()
+    worker.join()
+    assert errors == []
