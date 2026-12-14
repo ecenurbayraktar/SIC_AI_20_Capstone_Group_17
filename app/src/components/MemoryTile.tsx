@@ -4,12 +4,14 @@ import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Memory } from "../api/types";
 import { APPROVAL, CATEGORY, memoryTitle } from "../lib/categories";
-import { colors, radius, spacing, type } from "../theme";
+import { categoryTint, colors, radius, spacing, type } from "../theme";
 import { Badge } from "./ui";
 
 /** One memory in a list: category icon in place of a photo, title, labels and approval state. */
 export function MemoryTile({ memory }: { memory: Memory }) {
-  const main = CATEGORY[memory.labels[0] ?? "OTHER"];
+  const label = memory.labels[0] ?? "OTHER";
+  const main = CATEGORY[label];
+  const tint = categoryTint[label];
   const approved = memory.approval_status === "approved";
   return (
       <Pressable
@@ -18,8 +20,8 @@ export function MemoryTile({ memory }: { memory: Memory }) {
         accessibilityLabel={`${memoryTitle(memory.memory_text)}, ${APPROVAL[memory.approval_status]}`}
         style={({ pressed }) => [styles.tile, pressed && { backgroundColor: colors.soft }]}
       >
-        <View style={styles.thumb}>
-          <Ionicons name={main.icon} size={30} color={colors.primary} />
+        <View style={[styles.thumb, { backgroundColor: tint.bg }]}>
+          <Ionicons name={main.icon} size={30} color={tint.fg} />
         </View>
         <View style={styles.body}>
           <Text style={styles.title} numberOfLines={2}>

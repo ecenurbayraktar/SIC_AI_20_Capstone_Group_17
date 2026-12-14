@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
 import { api } from "../../api/client";
 import type { Card, Label } from "../../api/types";
@@ -35,14 +35,13 @@ export default function ChatScreen() {
     [active],
   );
 
-  // Opened from a memory's page: draw a card from that memory, then clear the parameter.
+  // Opened from a memory's page: draw a card from that memory once per visit.
+  const handled = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!params.memoryId) return;
-    router.setParams({ memoryId: undefined });
-    // Fetching in response to navigation is synchronising with the backend, which is what effects are for.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void draw({ memory_ids: [Number(params.memoryId)] });
-  }, [params.memoryId, draw]);
+    if (!params.memoryId || !active || handled.current === params.memoryId) return;
+    handled.current = params.memoryId;
+    void draw({ memory_ids: [Number.parseInt(params.memoryId, 10)] });
+  }, [params.memoryId, active, draw]);
 
   // A card belongs to one profile; hide it when the caregiver switches person.
   const shown = card && card.profile_id === active?.id ? card : null;
@@ -50,7 +49,7 @@ export default function ChatScreen() {
   if (!active) {
     return (
       <Screen>
-        <Header title="Sohbet Kartı" />
+        <Header title="Sohbet" />
         <EmptyState icon="person-add-outline" title="Profil yok" text="Sohbet kartı için önce Aile sekmesinden bir profil oluşturun." />
       </Screen>
     );
@@ -58,9 +57,9 @@ export default function ChatScreen() {
 
   return (
     <Screen>
-      <Header title="Sohbet Kartı" />
+      <Header title="Sohbet" />
       <Text style={[type.body, { color: colors.muted }]}>
-        Kart, onaylı bir anıyı paylaşmanız için hazırlanır. Soru hafızayı sınamaz; yanlış cevap yoktur.
+        Onaylı bir anıdan size küçük bir sohbet planı hazırlarız: önce siz anlatırsınız, sonra kolay bir soru sorarsınız. Hafıza sınanmaz.
       </Text>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -77,18 +76,18 @@ export default function ChatScreen() {
       {shown ? (
         <>
           <Button
-            title="Sohbeti Başlat"
-            icon="chatbubble-outline"
+            title="Birlikte Ekranında Aç"
+            icon="sunny-outline"
             large
             onPress={() => {
               cardStore.set(shown);
               router.push("/together");
             }}
           />
-          <Button title="Başka Bir Soru" icon="refresh" variant="soft" busy={busy} onPress={() => draw({ category })} />
+          <Button title="Başka Bir Kart" icon="refresh" variant="soft" busy={busy} onPress={() => draw({ category })} />
         </>
       ) : (
-        <Button title="Kart Oluştur" icon="sparkles-outline" large busy={busy} onPress={() => draw({ category })} />
+        <Button title="Sohbet Kartı Hazırla" icon="sparkles-outline" large busy={busy} onPress={() => draw({ category })} />
       )}
     </Screen>
   );

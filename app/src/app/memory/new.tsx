@@ -1,10 +1,11 @@
 import { router } from "expo-router";
 import React, { useState } from "react";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import { api } from "../../api/client";
 import type { Label, Prediction } from "../../api/types";
 import { LabelPicker } from "../../components/LabelPicker";
-import { Banner, Button, EmptyState, Field, Header, Screen, Surface, ToggleRow, styles } from "../../components/ui";
+import { Banner, Button, Chip, EmptyState, Field, Header, Screen, Surface, ToggleRow, styles } from "../../components/ui";
+import { PROMPTS } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
 import { colors, type } from "../../theme";
 
@@ -21,7 +22,7 @@ export default function NewMemoryScreen() {
   if (!active) {
     return (
       <Screen>
-        <Header title="Anı Ekle" back />
+        <Header title="Yeni Anı" back />
         <EmptyState icon="person-add-outline" title="Profil yok" text="Önce Aile sekmesinden bir profil oluşturun." />
       </Screen>
     );
@@ -66,10 +67,21 @@ export default function NewMemoryScreen() {
 
   return (
     <Screen edges={["top", "bottom"]}>
-      <Header title="Anı Ekle" back />
+      <Header title="Yeni Anı" back />
       <Text style={[type.body, { color: colors.muted }]}>
-        {active.form_of_address} için bir hatıra yazın. Kim, nerede, ne yapıyordunuz? Kısa ve sade cümleler yeterli.
+        {active.form_of_address} ile paylaştığınız bir anıyı yazın. Kim vardı, neredeydiniz, ne yapıyordunuz? İki üç cümle yeter.
       </Text>
+
+      {!text ? (
+        <View style={{ gap: 8 }}>
+          <Text style={styles.hint}>Nereden başlayacağınızı bilemiyorsanız birine dokunun:</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            {PROMPTS.map((prompt) => (
+              <Chip key={prompt} label={`${prompt.trim()}…`} icon="pencil-outline" onPress={() => setText(prompt)} />
+            ))}
+          </View>
+        </View>
+      ) : null}
 
       <Field
         label="Anı"
@@ -98,15 +110,15 @@ export default function NewMemoryScreen() {
         ) : (
           <>
             <Text style={styles.hint}>Anıyı yazdıktan sonra uygulama bir kategori önerir.</Text>
-            <Button title="Kategori Öner" icon="sparkles-outline" variant="soft" disabled={!trimmed} busy={busy === "suggest"} onPress={suggest} />
+            <Button title="Kategori Önerisi Al" icon="sparkles-outline" variant="soft" disabled={!trimmed} busy={busy === "suggest"} onPress={suggest} />
           </>
         )}
       </Surface>
 
       <Surface style={{ gap: 16 }}>
         <ToggleRow
-          title="Sohbetlerde kullanılabilir"
-          description="Anıyı onaylarsanız sohbet kartlarında kullanılabilir. Sonra da onaylayabilirsiniz."
+          title="Sohbette kullanılabilir"
+          description="Onaylı anılardan sohbet kartı hazırlanır. Bunu sonra da yapabilirsiniz."
           value={approved}
           onValueChange={setApproved}
         />

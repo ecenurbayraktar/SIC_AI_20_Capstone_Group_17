@@ -120,14 +120,14 @@ The app calls the API at `http://localhost:8000`. To use another address, for ex
 
 | Tab or screen | Purpose |
 | --- | --- |
-| Ana Sayfa | The selected person, a memory of the day, memories waiting for approval and shortcuts |
-| Anılar | Search and filter memories by category or approval; add a memory with a suggested category |
+| Bugün | Greeting for the time of day, counts of usable and pending memories, a memory of the day and shortcuts |
+| Anılar | The memory notebook: search, filter by category or approval, write a memory with starter prompts and a suggested category |
 | Anı | Correct categories, approve, mark sensitive, edit or delete; shows why a memory cannot be used for a card |
-| Sohbet | Draw a card, optionally by category, with its source memories |
-| Birlikte | Full-screen view to use with the person: one large question and two large choices, no wrong answers |
+| Sohbet | A card laid out as a short plan for the caregiver: share, ask, listen; with its source memories |
+| Birlikte | Full-screen view to use with the person: one large question, large choices with no wrong answer, read-aloud (`expo-speech`, Turkish) and a larger text size |
 | Aile | Profiles with form of address, interests and excluded topics |
 
-The palette (`app/src/theme.ts`) is the "Modern Care" design: #F8FAF9 background, #356D65 primary, #DDECE5 soft surfaces, #243B37 text. Body text is at least 18 px and touch targets at least 52 px. Photos are not supported yet; category icons stand in for them.
+The palette (`app/src/theme.ts`) starts from the "Modern Care" colours: #F8FAF9 background, #356D65 primary, #DDECE5 soft surfaces, #243B37 text, with a muted accent per category. Memory text and questions use a serif face so they read like a note. Body text is at least 18 px and touch targets at least 52 px. Photos are not supported yet; category icons stand in for them.
 
 ## Project timeline
 

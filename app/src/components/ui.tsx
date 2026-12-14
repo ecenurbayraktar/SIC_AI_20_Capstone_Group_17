@@ -68,9 +68,13 @@ export function Header({ title, back = false, right }: { title: string; back?: b
 
 export function Logo() {
   return (
-    <View style={styles.logo} accessibilityRole="header">
-      <Ionicons name="heart-outline" size={28} color={colors.primary} />
-      <Text style={styles.logoText}>HatıranYeter</Text>
+    <View style={styles.logo} accessibilityRole="header" accessibilityLabel="HatıranYeter">
+      <View style={styles.logoMark}>
+        <Ionicons name="chatbubble" size={16} color={colors.white} />
+      </View>
+      <Text style={styles.logoText}>
+        Hatıran<Text style={{ color: colors.primary }}>Yeter</Text>
+      </Text>
     </View>
   );
 }
@@ -283,7 +287,16 @@ export const styles = StyleSheet.create({
   headerTitle: { ...type.title, color: colors.ink, flex: 1 },
   iconButton: { width: TOUCH, height: TOUCH, alignItems: "center", justifyContent: "center" },
   logo: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  logoText: { fontSize: 24, fontWeight: "700", color: colors.primary },
+  logoMark: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    borderBottomLeftRadius: 4,
+    backgroundColor: colors.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logoText: { fontSize: 23, fontWeight: "700", color: colors.ink, letterSpacing: -0.3 },
   button: {
     minHeight: TOUCH,
     borderRadius: radius.md,

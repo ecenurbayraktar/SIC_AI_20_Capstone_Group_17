@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 /** Design tokens for the "Modern Care" look: calm green, high contrast, large type. */
 export const colors = {
   background: "#F8FAF9",
@@ -15,6 +17,25 @@ export const colors = {
   dangerSoft: "#F8E1DD",
   white: "#FFFFFF",
 } as const;
+
+/** Gentle accent per memory category, kept dark-on-light for contrast. */
+export const categoryTint = {
+  FAMILY: { fg: "#356D65", bg: "#DDECE5" },
+  CAREER: { fg: "#3F6283", bg: "#E1EAF3" },
+  HOBBY: { fg: "#6E5791", bg: "#ECE6F4" },
+  TRAVEL: { fg: "#22717F", bg: "#D9EEF1" },
+  FOOD: { fg: "#9A5A33", bg: "#F6E8DD" },
+  OTHER: { fg: "#55665F", bg: "#E7ECEA" },
+} as const;
+
+/** Hero gradient on the home screen and the calm background of the "Birlikte" view. */
+export const gradients = {
+  hero: ["#356D65", "#4F8C80"] as const,
+  calm: ["#F8FAF9", "#E6F1EC"] as const,
+};
+
+/** A serif face for memory text and questions: it reads like a handwritten note, not an interface. */
+export const serif = Platform.select({ ios: "Georgia", android: "serif", default: "Georgia, 'Times New Roman', serif" });
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 

@@ -30,8 +30,8 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Ana Sayfa", tabBarIcon: icon("home-outline", "home") }} />
-      <Tabs.Screen name="memories" options={{ title: "Anılar", tabBarIcon: icon("images-outline", "images") }} />
+      <Tabs.Screen name="index" options={{ title: "Bugün", tabBarIcon: icon("sunny-outline", "sunny") }} />
+      <Tabs.Screen name="memories" options={{ title: "Anılar", tabBarIcon: icon("book-outline", "book") }} />
       <Tabs.Screen
         name="chat"
         options={{ title: "Sohbet", tabBarIcon: icon("chatbubble-ellipses-outline", "chatbubble-ellipses") }}

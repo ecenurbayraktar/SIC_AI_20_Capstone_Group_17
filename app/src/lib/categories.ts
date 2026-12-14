@@ -17,7 +17,7 @@ export const CATEGORY: Record<Label, { name: string; icon: IconName }> = {
 
 export const APPROVAL: Record<ApprovalStatus, string> = {
   pending: "Onay bekliyor",
-  approved: "Aile onaylı",
+  approved: "Onaylı",
   rejected: "Kullanılmıyor",
 };
 
@@ -41,3 +41,22 @@ export function memoryTitle(text: string, max = 48): string {
   const first = text.split(/(?<=[.!?])\s/)[0] ?? text;
   return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first;
 }
+
+/** Greeting for the time of day on the user's device. */
+export function greeting(date = new Date()): string {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return "Günaydın";
+  if (hour >= 12 && hour < 18) return "İyi günler";
+  if (hour >= 18 && hour < 23) return "İyi akşamlar";
+  return "İyi geceler";
+}
+
+/** Starters that help a caregiver begin writing a memory. */
+export const PROMPTS = [
+  "Çocukluğunda ",
+  "Bayramlarda ",
+  "En sevdiği yemek ",
+  "İlk işinde ",
+  "Bir yaz tatilinde ",
+  "Evimizin bahçesinde ",
+];

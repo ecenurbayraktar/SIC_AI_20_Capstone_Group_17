@@ -8,7 +8,7 @@ import { Badge, Banner, Button, Field, Header, Loading, Screen, Surface, ToggleR
 import { APPROVAL, INELIGIBLE } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
 import { useFocusData } from "../../lib/useFocusData";
-import { colors, spacing, type } from "../../theme";
+import { colors, serif, spacing, type } from "../../theme";
 
 export default function MemoryDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -110,7 +110,7 @@ export default function MemoryDetailScreen() {
 
       <Surface style={{ gap: 16 }}>
         <ToggleRow
-          title="Sohbetlerde kullanılabilir"
+          title="Sohbette kullanılabilir"
           description="Onaylı anılar sohbet kartlarında kullanılabilir."
           value={approved}
           onValueChange={(value) => void update({ approval_status: value ? "approved" : "pending" })}
@@ -127,10 +127,10 @@ export default function MemoryDetailScreen() {
 
       {eligibility.data?.eligible ? (
         <Button
-          title="Bu Anıyla Sohbet Kartı"
+          title="Bu Anıyla Sohbet Hazırla"
           icon="chatbubble-ellipses-outline"
           large
-          onPress={() => router.navigate({ pathname: "/chat", params: { memoryId: String(m.id) } })}
+          onPress={() => router.navigate({ pathname: "/chat", params: { memoryId: `${m.id}-${Date.now()}` } })}
         />
       ) : reasons.length ? (
         <Banner tone="info" message={`Sohbet kartında kullanılamaz: ${reasons.map((r) => INELIGIBLE[r]).join(" ")}`} />
@@ -153,6 +153,6 @@ export default function MemoryDetailScreen() {
 
 const styles = StyleSheet.create({
   badges: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
-  text: { ...type.body, fontSize: 20, lineHeight: 30, color: colors.ink },
+  text: { fontFamily: serif, fontSize: 21, lineHeight: 32, color: colors.ink },
   row: { flexDirection: "row", gap: spacing.sm },
 });

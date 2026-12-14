@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { api } from "../../api/client";
 import type { Label } from "../../api/types";
 import { MemoryTile } from "../../components/MemoryTile";
@@ -41,7 +41,7 @@ export default function MemoriesScreen() {
   if (!active) {
     return (
       <Screen>
-        <Header title="Anı Kütüphanesi" />
+        <Header title="Anı Defteri" />
         <EmptyState icon="person-add-outline" title="Profil yok" text="Anı eklemek için önce Aile sekmesinden bir profil oluşturun." />
       </Screen>
     );
@@ -49,7 +49,12 @@ export default function MemoriesScreen() {
 
   return (
     <Screen>
-      <Header title="Anı Kütüphanesi" />
+      <Header title="Anı Defteri" />
+      {memories.data ? (
+        <Text style={[type.body, { color: colors.muted }]}>
+          {memories.data.length} anı · {memories.data.filter((m) => m.approval_status === "pending").length} onay bekliyor
+        </Text>
+      ) : null}
       <View style={styles.search}>
         <Ionicons name="search" size={22} color={colors.muted} />
         <TextInput
@@ -69,7 +74,7 @@ export default function MemoriesScreen() {
         ))}
       </ScrollView>
 
-      <Button title="Anı Ekle" icon="add-circle-outline" onPress={() => router.push("/memory/new")} />
+      <Button title="Yeni Anı Yaz" icon="create-outline" onPress={() => router.push("/memory/new")} />
 
       {memories.error ? <Banner message={memories.error} onRetry={memories.reload} /> : null}
       {!memories.data && memories.loading ? <Loading /> : null}
@@ -77,7 +82,7 @@ export default function MemoriesScreen() {
         <EmptyState
           icon="images-outline"
           title={memories.data.length ? "Bu filtrede anı yok" : "Henüz anı yok"}
-          text={memories.data.length ? "Başka bir kategori seçin ya da aramayı temizleyin." : "İlk anıyı ekleyerek başlayın."}
+          text={memories.data.length ? "Başka bir kategori seçin ya da aramayı temizleyin." : "Defterin ilk sayfası sizi bekliyor. Kısa bir hatırayla başlayın."}
         />
       ) : null}
       {shown.map((memory) => (
