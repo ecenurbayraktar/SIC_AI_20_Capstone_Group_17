@@ -1,0 +1,125 @@
+import { router } from "expo-router";
+import React, { useState } from "react";
+import { Text } from "react-native";
+import { api } from "../../api/client";
+import type { Label, Prediction } from "../../api/types";
+import { LabelPicker } from "../../components/LabelPicker";
+import { Banner, Button, EmptyState, Field, Header, Screen, Surface, ToggleRow, styles } from "../../components/ui";
+import { useProfiles } from "../../lib/ProfileContext";
+import { colors, type } from "../../theme";
+
+export default function NewMemoryScreen() {
+  const { active, refresh } = useProfiles();
+  const [text, setText] = useState("");
+  const [suggestion, setSuggestion] = useState<Prediction | null>(null);
+  const [labels, setLabels] = useState<Label[] | null>(null);
+  const [approved, setApproved] = useState(false);
+  const [sensitive, setSensitive] = useState(false);
+  const [busy, setBusy] = useState<"suggest" | "save" | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  if (!active) {
+    return (
+      <Screen>
+        <Header title="Anı Ekle" back />
+        <EmptyState icon="person-add-outline" title="Profil yok" text="Önce Aile sekmesinden bir profil oluşturun." />
+      </Screen>
+    );
+  }
+
+  const trimmed = text.trim();
+
+  async function suggest() {
+    setBusy("suggest");
+    setError(null);
+    try {
+      const prediction = await api.classify(trimmed);
+      setSuggestion(prediction);
+      setLabels(prediction.labels);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function save() {
+    if (!active) return;
+    setBusy("save");
+    setError(null);
+    try {
+      // Labels are sent only when the caregiver changed the suggestion; otherwise the backend keeps its own.
+      const changed = labels && suggestion && labels.join() !== suggestion.labels.join();
+      const memory = await api.createMemory(active.id, {
+        memory_text: trimmed,
+        sensitive,
+        approval_status: approved ? "approved" : "pending",
+        ...(changed || (labels && !suggestion) ? { labels: labels! } : {}),
+      });
+      await refresh();
+      router.replace({ pathname: "/memory/[id]", params: { id: String(memory.id) } });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setBusy(null);
+    }
+  }
+
+  return (
+    <Screen edges={["top", "bottom"]}>
+      <Header title="Anı Ekle" back />
+      <Text style={[type.body, { color: colors.muted }]}>
+        {active.form_of_address} için bir hatıra yazın. Kim, nerede, ne yapıyordunuz? Kısa ve sade cümleler yeterli.
+      </Text>
+
+      <Field
+        label="Anı"
+        required
+        multiline
+        value={text}
+        onChangeText={(value) => {
+          setText(value);
+          setSuggestion(null);
+          setLabels(null);
+        }}
+        placeholder="Örneğin: Dedemle sabah erken kalkıp iskeleye giderdik, birlikte balık tutardık."
+        maxLength={2000}
+      />
+
+      <Surface style={{ gap: 12 }}>
+        <Text style={styles.fieldLabel}>Kategori</Text>
+        {labels ? (
+          <>
+            <Text style={styles.hint}>Uygulamanın önerisi seçili. Yanlışsa dokunarak değiştirin.</Text>
+            {suggestion?.needs_review ? (
+              <Banner tone="warning" message="Öneriden emin değiliz. Lütfen kategoriyi kontrol edin." />
+            ) : null}
+            <LabelPicker value={labels} onChange={setLabels} />
+          </>
+        ) : (
+          <>
+            <Text style={styles.hint}>Anıyı yazdıktan sonra uygulama bir kategori önerir.</Text>
+            <Button title="Kategori Öner" icon="sparkles-outline" variant="soft" disabled={!trimmed} busy={busy === "suggest"} onPress={suggest} />
+          </>
+        )}
+      </Surface>
+
+      <Surface style={{ gap: 16 }}>
+        <ToggleRow
+          title="Sohbetlerde kullanılabilir"
+          description="Anıyı onaylarsanız sohbet kartlarında kullanılabilir. Sonra da onaylayabilirsiniz."
+          value={approved}
+          onValueChange={setApproved}
+        />
+        <ToggleRow
+          title="Hassas anı"
+          description="Hassas anılar hiçbir sohbet kartında kullanılmaz."
+          value={sensitive}
+          onValueChange={setSensitive}
+        />
+      </Surface>
+
+      {error ? <Banner message={error} /> : null}
+      <Button title="Kaydet" icon="checkmark" large disabled={!trimmed} busy={busy === "save"} onPress={save} />
+    </Screen>
+  );
+}
