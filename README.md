@@ -107,6 +107,28 @@ Set `GEMINI_API_KEY` to enable Gemini (from [Google AI Studio](https://aistudio.
 
 To load a synthetic dataset profile for a demo, run `python -m backend.seed P002 --name "Demo" --address "Hasan Bey"`. It keeps the dataset's labels, approval and sensitivity flags and marks the memories as synthetic.
 
+## App
+
+The Expo app in `app/` is the caregiver interface, in Turkish, for the web and iOS (Expo Go). Start the backend first, then from `app/`:
+
+```bash
+npm install
+npx expo start --web            # opens http://localhost:8081
+```
+
+The app calls the API at `http://localhost:8000`. To use another address, for example the computer's network address when testing on an iPhone, create `app/.env.local` (ignored by git) with `EXPO_PUBLIC_API_URL=http://192.168.1.20:8000` and add the web origin to `HATIRANYETER_CORS_ORIGINS` if needed.
+
+| Tab or screen | Purpose |
+| --- | --- |
+| Ana Sayfa | The selected person, a memory of the day, memories waiting for approval and shortcuts |
+| Anılar | Search and filter memories by category or approval; add a memory with a suggested category |
+| Anı | Correct categories, approve, mark sensitive, edit or delete; shows why a memory cannot be used for a card |
+| Sohbet | Draw a card, optionally by category, with its source memories |
+| Birlikte | Full-screen view to use with the person: one large question and two large choices, no wrong answers |
+| Aile | Profiles with form of address, interests and excluded topics |
+
+The palette (`app/src/theme.ts`) is the "Modern Care" design: #F8FAF9 background, #356D65 primary, #DDECE5 soft surfaces, #243B37 text. Body text is at least 18 px and touch targets at least 52 px. Photos are not supported yet; category icons stand in for them.
+
 ## Project timeline
 
 | Period | Delivery |
