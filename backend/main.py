@@ -19,7 +19,7 @@ import json
 import os
 import random
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -32,9 +32,10 @@ from backend.cards.service import CardDrafter, make_card
 from backend.classifier import Classifier, MemoryClassifier
 from backend.eligibility import ineligibility_reasons
 from backend.labels import Label, canonical_labels
+from backend.photos import MAX_PHOTOS_PER_MEMORY, PhotoError, decode_photo
 from backend.schemas import (
     ApprovalStatus, Card, CardRequest, ClassifyRequest, EligibleMemories, Memory, MemoryCreate, MemoryEligibility,
-    MemoryUpdate, Prediction, Profile, ProfileCreate, ProfileUpdate,
+    MemoryUpdate, Photo, PhotoCreate, Prediction, Profile, ProfileCreate, ProfileUpdate,
 )
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "hatiranyeter.db"
@@ -51,7 +52,7 @@ def create_app(db_path: str | Path | None = None, classifier: Classifier | None 
 
     db.init_db(db_path)
     app = FastAPI(title="HatıranYeter API", version="0.1.0",
-                  description="Profiles, memories, category suggestions, card eligibility and conversation cards.")
+                  description="Profiles, memories and their photos, category suggestions, card eligibility and conversation cards.")
     app.state.db_path = db_path
     app.state.classifier = classifier or MemoryClassifier()
     app.state.card_drafter = card_drafter or drafter_from_env()
@@ -90,8 +91,32 @@ def _memory_dict(row: sqlite3.Row) -> dict[str, Any]:
                        "needs_review": bool(row["needs_review"])},
         "approval_status": row["approval_status"], "sensitive": bool(row["sensitive"]),
         "source_id": row["source_id"], "is_synthetic": bool(row["is_synthetic"]),
-        "created_at": row["created_at"], "updated_at": row["updated_at"],
+        "photos": [], "created_at": row["created_at"], "updated_at": row["updated_at"],
     }
+
+
+PHOTO_COLUMNS = "id, memory_id, content_type, caption, created_at"
+
+
+def _photo(row: sqlite3.Row) -> dict[str, Any]:
+    return {"id": row["id"], "memory_id": row["memory_id"], "url": f"/photos/{row['id']}",
+            "content_type": row["content_type"], "caption": row["caption"], "created_at": row["created_at"]}
+
+
+def _memories(conn: sqlite3.Connection, rows: Iterable[sqlite3.Row]) -> list[dict[str, Any]]:
+    """Convert memory rows and attach their photos (metadata only) with one query."""
+    memories = [_memory_dict(row) for row in rows]
+    if memories:
+        by_id = {m["id"]: m for m in memories}
+        marks = ", ".join("?" * len(by_id))
+        for row in conn.execute(f"SELECT {PHOTO_COLUMNS} FROM photos WHERE memory_id IN ({marks}) ORDER BY id",
+                                list(by_id)):
+            by_id[row["memory_id"]]["photos"].append(_photo(row))
+    return memories
+
+
+def _memory(conn: sqlite3.Connection, memory_id: int) -> dict[str, Any]:
+    return _memories(conn, [_fetch_memory(conn, memory_id)])[0]
 
 
 PROFILE_SELECT = """
@@ -193,7 +218,7 @@ def _register_routes(app: FastAPI) -> None:
         _fetch_profile(conn, profile_id)
         memory_id = insert_memory(conn, classifier, profile_id, body.memory_text, labels=body.labels,
                                   approval_status=body.approval_status, sensitive=body.sensitive)
-        return _memory_dict(_fetch_memory(conn, memory_id))
+        return _memory(conn, memory_id)
 
     @app.get("/profiles/{profile_id}/memories", response_model=list[Memory], tags=["memories"])
     def list_memories(profile_id: int, conn: Conn, category: Label | None = None,
@@ -208,12 +233,12 @@ def _register_routes(app: FastAPI) -> None:
         if needs_review is not None:
             sql += " AND needs_review = ?"
             params.append(int(needs_review))
-        memories = [_memory_dict(row) for row in conn.execute(sql + " ORDER BY id", params)]
+        memories = _memories(conn, conn.execute(sql + " ORDER BY id", params))
         return [m for m in memories if category is None or category in m["labels"]]
 
     @app.get("/memories/{memory_id}", response_model=Memory, tags=["memories"])
     def get_memory(memory_id: int, conn: Conn) -> dict[str, Any]:
-        return _memory_dict(_fetch_memory(conn, memory_id))
+        return _memory(conn, memory_id)
 
     @app.patch("/memories/{memory_id}", response_model=Memory, tags=["memories"])
     def update_memory(memory_id: int, body: MemoryUpdate, conn: Conn, classifier: Clf) -> dict[str, Any]:
@@ -245,12 +270,53 @@ def _register_routes(app: FastAPI) -> None:
             assignments = ", ".join(f"{key} = ?" for key in columns)
             conn.execute(f"UPDATE memories SET {assignments}, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') "
                          "WHERE id = ?", (*columns.values(), memory_id))
-        return _memory_dict(_fetch_memory(conn, memory_id))
+        return _memory(conn, memory_id)
 
     @app.delete("/memories/{memory_id}", status_code=status.HTTP_204_NO_CONTENT, tags=["memories"])
     def delete_memory(memory_id: int, conn: Conn) -> Response:
         _fetch_memory(conn, memory_id)
         conn.execute("DELETE FROM memories WHERE id = ?", (memory_id,))
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    # Photos
+
+    @app.post("/memories/{memory_id}/photos", response_model=Photo, status_code=status.HTTP_201_CREATED,
+              tags=["photos"])
+    def add_photo(memory_id: int, body: PhotoCreate, conn: Conn) -> dict[str, Any]:
+        """Attach an old photo to a memory. The "Birlikte" view shows it next to the card."""
+        _fetch_memory(conn, memory_id)
+        count = conn.execute("SELECT COUNT(*) FROM photos WHERE memory_id = ?", (memory_id,)).fetchone()[0]
+        if count >= MAX_PHOTOS_PER_MEMORY:
+            raise HTTPException(status.HTTP_409_CONFLICT, f"A memory can have at most {MAX_PHOTOS_PER_MEMORY} photos.")
+        try:
+            data, content_type = decode_photo(body.image_base64)
+        except PhotoError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        cursor = conn.execute("INSERT INTO photos (memory_id, content_type, data, caption) VALUES (?, ?, ?, ?)",
+                              (memory_id, content_type, data, body.caption or None))
+        conn.execute("UPDATE memories SET updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE id = ?",
+                     (memory_id,))
+        row = conn.execute(f"SELECT {PHOTO_COLUMNS} FROM photos WHERE id = ?", (cursor.lastrowid,)).fetchone()
+        return _photo(row)
+
+    @app.get("/photos/{photo_id}", tags=["photos"], response_class=Response,
+             responses={200: {"content": {"image/jpeg": {}, "image/png": {}, "image/webp": {}}}})
+    def get_photo(photo_id: int, conn: Conn) -> Response:
+        """The image itself. A photo never changes once stored, so clients may cache it."""
+        row = conn.execute("SELECT content_type, data FROM photos WHERE id = ?", (photo_id,)).fetchone()
+        if row is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Photo not found.")
+        return Response(content=bytes(row["data"]), media_type=row["content_type"],
+                        headers={"Cache-Control": "private, max-age=31536000, immutable"})
+
+    @app.delete("/photos/{photo_id}", status_code=status.HTTP_204_NO_CONTENT, tags=["photos"])
+    def delete_photo(photo_id: int, conn: Conn) -> Response:
+        row = conn.execute("SELECT memory_id FROM photos WHERE id = ?", (photo_id,)).fetchone()
+        if row is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Photo not found.")
+        conn.execute("DELETE FROM photos WHERE id = ?", (photo_id,))
+        conn.execute("UPDATE memories SET updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE id = ?",
+                     (row["memory_id"],))
         return Response(status_code=status.HTTP_204_NO_CONTENT)
 
     # Eligibility
@@ -261,13 +327,13 @@ def _register_routes(app: FastAPI) -> None:
         profile = _fetch_profile(conn, profile_id)
         excluded = json.loads(profile["excluded_topics"])
         rows = conn.execute("SELECT * FROM memories WHERE profile_id = ? ORDER BY id", (profile_id,))
-        memories = [m for m in map(_memory_dict, rows) if not ineligibility_reasons(m, excluded, category)]
+        memories = [m for m in _memories(conn, rows) if not ineligibility_reasons(m, excluded, category)]
         return {"profile_id": profile_id, "category": category, "memories": memories}
 
     @app.get("/memories/{memory_id}/eligibility", response_model=MemoryEligibility, tags=["eligibility"])
     def memory_eligibility(memory_id: int, conn: Conn, category: Label | None = None) -> dict[str, Any]:
         """Explain whether one memory may be used for a card, and if not, why."""
-        memory = _memory_dict(_fetch_memory(conn, memory_id))
+        memory = _memory(conn, memory_id)
         excluded = json.loads(_fetch_profile(conn, memory["profile_id"])["excluded_topics"])
         reasons = ineligibility_reasons(memory, excluded, category)
         return {"memory_id": memory_id, "eligible": not reasons, "reasons": reasons}
@@ -294,7 +360,7 @@ def _register_routes(app: FastAPI) -> None:
                 elif row["profile_id"] != profile_id:
                     problems[str(memory_id)] = ["other_profile"]
                 else:
-                    memory = _memory_dict(row)
+                    memory = _memories(conn, [row])[0]
                     reasons = ineligibility_reasons(memory, excluded)
                     if reasons:
                         problems[str(memory_id)] = reasons
@@ -304,7 +370,7 @@ def _register_routes(app: FastAPI) -> None:
                                     {"message": "Selected memories cannot be used for a card.", "ineligible": problems})
         else:
             rows = conn.execute("SELECT * FROM memories WHERE profile_id = ? ORDER BY id", (profile_id,))
-            eligible = [m for m in map(_memory_dict, rows) if not ineligibility_reasons(m, excluded, body.category)]
+            eligible = [m for m in _memories(conn, rows) if not ineligibility_reasons(m, excluded, body.category)]
             if not eligible:
                 raise HTTPException(status.HTTP_404_NOT_FOUND, "No eligible memories for a card.")
             sources = [random.choice(eligible)]

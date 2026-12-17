@@ -77,6 +77,21 @@ class MemoryUpdate(Strict):
     sensitive: bool | None = None
 
 
+class Photo(BaseModel):
+    id: int
+    memory_id: int
+    url: str = Field(description="Path of the image on this API, e.g. /photos/3.")
+    content_type: str
+    caption: str | None
+    created_at: str
+
+
+class PhotoCreate(Strict):
+    image_base64: Annotated[str, StringConstraints(min_length=1)] = Field(
+        description="JPEG, PNG or WebP as base64, optionally as a data: URL. At most 6 MB.")
+    caption: Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)] | None = None
+
+
 class Memory(BaseModel):
     id: int
     profile_id: int
@@ -88,6 +103,7 @@ class Memory(BaseModel):
     sensitive: bool
     source_id: str | None
     is_synthetic: bool
+    photos: list[Photo] = Field(default=[], description="Photos the family attached, oldest first.")
     created_at: str
     updated_at: str
 
