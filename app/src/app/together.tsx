@@ -3,10 +3,10 @@ import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import * as Speech from "expo-speech";
 import React, { useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { api } from "../api/client";
-import type { Card } from "../api/types";
+import { api, photoUri } from "../api/client";
+import type { Card, Photo } from "../api/types";
 import { Banner, Button, EmptyState } from "../components/ui";
 import { cardStore } from "../lib/cardStore";
 import { useProfiles } from "../lib/ProfileContext";
@@ -14,19 +14,28 @@ import { colors, gradients, radius, serif, spacing, TOUCH } from "../theme";
 
 const SIZES = [1, 1.15, 1.3];
 
+/** The photos of the card's source memories, in order. */
+function cardPhotos(card: Card | null): Photo[] {
+  return card ? card.sources.flatMap((source) => source.photos) : [];
+}
+
 /**
- * The view to use with the person: one card at a time, very large serif text,
- * optional read-aloud and a larger text size. Choices light up when tapped; none is "correct".
+ * The view to use with the person: a calm evening background, the memory's old photo
+ * shown large in a white frame, one question in very large serif text, optional
+ * read-aloud and a larger text size. Choices light up when tapped; none is "correct".
  */
 export default function TogetherScreen() {
   const { active } = useProfiles();
   const [card, setCard] = useState<Card | null>(() => cardStore.take());
   const [picked, setPicked] = useState<string | null>(null);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const [size, setSize] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scale = SIZES[size]!;
+  const photos = cardPhotos(card);
+  const photo = photos.length ? photos[photoIndex % photos.length] : undefined;
 
   useEffect(() => () => void Speech.stop(), []);
 
@@ -37,6 +46,7 @@ export default function TogetherScreen() {
     setBusy(true);
     setError(null);
     setPicked(null);
+    setPhotoIndex(0);
     try {
       setCard(await api.createCard(active.id));
     } catch (e) {
@@ -70,11 +80,11 @@ export default function TogetherScreen() {
   };
 
   return (
-    <LinearGradient colors={gradients.calm} style={{ flex: 1 }}>
+    <LinearGradient colors={gradients.evening} style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
         <View style={styles.toolbar}>
           <Pressable accessibilityRole="button" accessibilityLabel="Kapat" onPress={close} style={styles.tool} hitSlop={8}>
-            <Ionicons name="close" size={30} color={colors.ink} />
+            <Ionicons name="close" size={30} color={colors.cream} />
           </Pressable>
           <View style={{ flex: 1 }} />
           <Pressable
@@ -91,9 +101,9 @@ export default function TogetherScreen() {
             accessibilityRole="button"
             accessibilityLabel={speaking ? "Okumayı durdur" : "Sesli oku"}
             onPress={readAloud}
-            style={[styles.tool, speaking && { backgroundColor: colors.primary }]}
+            style={[styles.tool, speaking && { backgroundColor: colors.honey, borderColor: colors.honey }]}
           >
-            <Ionicons name={speaking ? "stop" : "volume-high-outline"} size={26} color={speaking ? colors.white : colors.ink} />
+            <Ionicons name={speaking ? "stop" : "volume-high-outline"} size={26} color={speaking ? colors.ink : colors.cream} />
           </Pressable>
         </View>
 
@@ -103,11 +113,33 @@ export default function TogetherScreen() {
               <EmptyState icon="person-add-outline" title="Profil yok" text="Önce bir profil oluşturun." />
             ) : card ? (
               <>
-                <View style={styles.speech}>
-                  <Text style={[styles.opener, { fontSize: 26 * scale, lineHeight: 38 * scale }]}>{card.opener}</Text>
-                  <View style={styles.speechTail} />
-                </View>
-                <Text style={[styles.question, { fontSize: 32 * scale, lineHeight: 44 * scale }]}>{card.question}</Text>
+                {photo ? (
+                  <Pressable
+                    accessibilityRole={photos.length > 1 ? "button" : "image"}
+                    accessibilityLabel={photos.length > 1 ? "Sonraki fotoğraf" : (photo.caption ?? "Anının fotoğrafı")}
+                    disabled={photos.length < 2}
+                    onPress={() => setPhotoIndex((i) => i + 1)}
+                    style={styles.frame}
+                  >
+                    <Image
+                      source={{ uri: photoUri(photo) }}
+                      style={styles.photo}
+                      resizeMode="cover"
+                      accessibilityIgnoresInvertColors
+                    />
+                    {photo.caption ? <Text style={styles.photoCaption}>{photo.caption}</Text> : null}
+                    {photos.length > 1 ? (
+                      <View style={styles.dots}>
+                        {photos.map((p, i) => (
+                          <View key={p.id} style={[styles.dot, i === photoIndex % photos.length && styles.dotOn]} />
+                        ))}
+                      </View>
+                    ) : null}
+                  </Pressable>
+                ) : null}
+
+                <Text style={[styles.opener, { fontSize: 24 * scale, lineHeight: 35 * scale }]}>{card.opener}</Text>
+                <Text style={[styles.question, { fontSize: 32 * scale, lineHeight: 43 * scale }]}>{card.question}</Text>
                 {card.choices.length ? (
                   <View style={styles.choices}>
                     {card.choices.map((choice) => (
@@ -118,8 +150,8 @@ export default function TogetherScreen() {
                         onPress={() => setPicked(choice)}
                         style={[styles.choice, picked === choice && styles.choicePicked]}
                       >
-                        {picked === choice ? <Ionicons name="heart" size={28 * scale} color={colors.white} /> : null}
-                        <Text style={[styles.choiceText, { fontSize: 26 * scale }, picked === choice && { color: colors.white }]}>
+                        {picked === choice ? <Ionicons name="heart" size={28 * scale} color={colors.ink} /> : null}
+                        <Text style={[styles.choiceText, { fontSize: 25 * scale }, picked === choice && { color: colors.ink }]}>
                           {choice}
                         </Text>
                       </Pressable>
@@ -129,10 +161,12 @@ export default function TogetherScreen() {
               </>
             ) : (
               <View style={styles.welcome}>
-                <View style={styles.sun}>
-                  <Ionicons name="sunny" size={56} color={colors.white} />
+                <View style={styles.glow}>
+                  <View style={styles.sun}>
+                    <Ionicons name="heart" size={52} color={colors.cream} />
+                  </View>
                 </View>
-                <Text style={[styles.welcomeText, { fontSize: 36 * scale, lineHeight: 48 * scale }]}>
+                <Text style={[styles.welcomeText, { fontSize: 38 * scale, lineHeight: 50 * scale }]}>
                   {active.form_of_address},{"\n"}biraz sohbet edelim mi?
                 </Text>
               </View>
@@ -148,7 +182,7 @@ export default function TogetherScreen() {
               title={card ? "Başka Bir Anı" : "Başlayalım"}
               icon={card ? "refresh" : "chatbubbles-outline"}
               large
-              variant={card ? "soft" : "primary"}
+              variant={card ? "light" : "accent"}
               busy={busy}
               onPress={next}
             />
@@ -159,63 +193,75 @@ export default function TogetherScreen() {
   );
 }
 
+const CREAM_FAINT = "rgba(255,246,230,0.14)";
+
 const styles = StyleSheet.create({
   toolbar: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm },
   tool: {
     width: TOUCH,
     height: TOUCH,
     borderRadius: TOUCH / 2,
-    backgroundColor: colors.surface,
+    backgroundColor: CREAM_FAINT,
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: "rgba(255,246,230,0.25)",
   },
-  toolText: { fontSize: 18, fontWeight: "700", color: colors.ink },
-  body: { flexGrow: 1, justifyContent: "center", padding: spacing.lg, alignItems: "center" },
+  toolText: { fontSize: 18, fontWeight: "700", color: colors.cream },
+  body: { flexGrow: 1, justifyContent: "center", padding: spacing.lg, paddingTop: spacing.md, alignItems: "center" },
   column: { width: "100%", maxWidth: 640, gap: spacing.lg },
-  speech: { backgroundColor: colors.surface, borderRadius: 28, borderBottomLeftRadius: 8, padding: spacing.lg },
-  speechTail: {
-    position: "absolute",
-    left: 0,
-    bottom: -14,
-    width: 0,
-    height: 0,
-    borderTopWidth: 16,
-    borderRightWidth: 22,
-    borderTopColor: colors.surface,
-    borderRightColor: "transparent",
+  frame: {
+    backgroundColor: colors.cream,
+    padding: 12,
+    paddingBottom: 14,
+    borderRadius: 8,
+    transform: [{ rotate: "-1deg" }],
+    shadowColor: "#000",
+    shadowOpacity: 0.35,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 12 },
+    elevation: 8,
+    gap: 10,
   },
-  opener: { fontFamily: serif, color: colors.ink },
-  question: { fontFamily: serif, fontWeight: "700", color: colors.primary, textAlign: "center", marginTop: spacing.sm },
+  photo: { width: "100%", aspectRatio: 4 / 3, borderRadius: 4, backgroundColor: "#D8CDB8" },
+  photoCaption: { fontFamily: serif, fontSize: 20, lineHeight: 26, color: colors.ink, textAlign: "center", fontStyle: "italic" },
+  dots: { flexDirection: "row", justifyContent: "center", gap: 8 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: "#D8CDB8" },
+  dotOn: { backgroundColor: colors.accent },
+  opener: { fontFamily: serif, color: "#E4EEE9", textAlign: "center" },
+  question: { fontFamily: serif, fontWeight: "700", color: colors.cream, textAlign: "center" },
   choices: { gap: spacing.md },
   choice: {
-    minHeight: 80,
-    borderRadius: radius.lg,
-    backgroundColor: colors.surface,
+    minHeight: 76,
+    borderRadius: radius.pill,
+    backgroundColor: CREAM_FAINT,
     borderWidth: 2,
-    borderColor: colors.primary,
+    borderColor: "rgba(255,246,230,0.55)",
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
     gap: spacing.sm,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.lg,
   },
-  choicePicked: { backgroundColor: colors.primary },
-  choiceText: { fontWeight: "700", color: colors.primary, textAlign: "center" },
-  welcome: { alignItems: "center", gap: spacing.lg },
+  choicePicked: { backgroundColor: colors.honey, borderColor: colors.honey },
+  choiceText: { fontWeight: "700", color: colors.cream, textAlign: "center" },
+  welcome: { alignItems: "center", gap: spacing.xl },
+  glow: {
+    width: 168,
+    height: 168,
+    borderRadius: 84,
+    backgroundColor: "rgba(232,176,75,0.18)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   sun: {
     width: 112,
     height: 112,
     borderRadius: 56,
-    backgroundColor: "#E2A15B",
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#E2A15B",
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 0 },
   },
-  welcomeText: { fontFamily: serif, fontWeight: "700", color: colors.ink, textAlign: "center" },
+  welcomeText: { fontFamily: serif, fontWeight: "700", color: colors.cream, textAlign: "center" },
   footer: { padding: spacing.md, paddingBottom: spacing.lg, width: "100%", maxWidth: 672, alignSelf: "center" },
 });

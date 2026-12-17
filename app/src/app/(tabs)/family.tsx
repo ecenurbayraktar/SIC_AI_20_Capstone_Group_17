@@ -1,16 +1,42 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { ProfileRow } from "../../components/ProfileRow";
+import { Avatar, ProfileRow } from "../../components/ProfileRow";
 import { Banner, Button, EmptyState, Header, Loading, Screen, SectionTitle, Surface } from "../../components/ui";
 import { useProfiles } from "../../lib/ProfileContext";
 import { colors, spacing, type } from "../../theme";
 
-function Terms({ title, items, empty }: { title: string; items: string[]; empty: string }) {
+function Terms({
+  title,
+  items,
+  empty,
+  avoid = false,
+}: {
+  title: string;
+  items: string[];
+  empty: string;
+  avoid?: boolean;
+}) {
   return (
-    <View style={{ gap: 4 }}>
+    <View style={{ gap: 8 }}>
       <Text style={styles.termTitle}>{title}</Text>
-      <Text style={styles.termText}>{items.length ? items.join(", ") : empty}</Text>
+      {items.length ? (
+        <View style={styles.terms}>
+          {items.map((item) => (
+            <View key={item} style={[styles.term, avoid && styles.termAvoid]}>
+              <Ionicons
+                name={avoid ? "remove-circle-outline" : "heart-outline"}
+                size={16}
+                color={avoid ? colors.danger : colors.primaryDeep}
+              />
+              <Text style={[styles.termItem, avoid && { color: colors.danger }]}>{item}</Text>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <Text style={styles.termText}>{empty}</Text>
+      )}
     </View>
   );
 }
@@ -20,15 +46,26 @@ export default function FamilyScreen() {
 
   return (
     <Screen>
-      <Header title="Aile" />
+      <Header eyebrow="Kimin için?" title="Aile" />
       {error ? <Banner message={error} onRetry={refresh} /> : null}
       {loading ? <Loading /> : null}
 
       {active ? (
-        <Surface style={{ gap: spacing.md }}>
-          <ProfileRow profile={active} caption="Seçili kişi" />
-          <Terms title="İlgi alanları" items={active.interests} empty="Henüz eklenmedi." />
-          <Terms title="Kaçınılacak konular" items={active.excluded_topics} empty="Yok. Bu konuları içeren anılar sohbet kartlarında kullanılmaz." />
+        <Surface style={{ gap: spacing.md + 4 }}>
+          <View style={styles.hero}>
+            <Avatar name={active.form_of_address} size={88} />
+            <Text style={styles.heroName}>{active.form_of_address}</Text>
+            <Text style={styles.heroMeta}>
+              {active.display_name} · {active.memory_count} anı
+            </Text>
+          </View>
+          <Terms title="Sevdiği şeyler" items={active.interests} empty="Henüz eklenmedi." />
+          <Terms
+            title="Kaçınılacak konular"
+            items={active.excluded_topics}
+            empty="Yok. Eklediğiniz konuları içeren anılar sohbet kartlarında kullanılmaz."
+            avoid
+          />
           <Button
             title="Profili Düzenle"
             icon="create-outline"
@@ -61,6 +98,21 @@ export default function FamilyScreen() {
 }
 
 const styles = StyleSheet.create({
+  hero: { alignItems: "center", gap: 4, paddingTop: spacing.sm },
+  heroName: { ...type.title, color: colors.ink, marginTop: spacing.sm },
+  heroMeta: { ...type.body, color: colors.muted },
   termTitle: { ...type.label, color: colors.ink },
   termText: { ...type.body, color: colors.muted },
+  terms: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  term: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: colors.soft,
+  },
+  termAvoid: { backgroundColor: colors.dangerSoft },
+  termItem: { fontSize: 16, fontWeight: "600", color: colors.primaryDeep },
 });

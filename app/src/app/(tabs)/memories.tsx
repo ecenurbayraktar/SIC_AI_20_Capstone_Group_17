@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { api } from "../../api/client";
 import type { Label } from "../../api/types";
 import { MemoryTile } from "../../components/MemoryTile";
@@ -41,7 +41,7 @@ export default function MemoriesScreen() {
   if (!active) {
     return (
       <Screen>
-        <Header title="Anı Defteri" />
+        <Header title="Albüm" />
         <EmptyState icon="person-add-outline" title="Profil yok" text="Anı eklemek için önce Aile sekmesinden bir profil oluşturun." />
       </Screen>
     );
@@ -49,10 +49,24 @@ export default function MemoriesScreen() {
 
   return (
     <Screen>
-      <Header title="Anı Defteri" />
+      <Header
+        eyebrow={`${active.form_of_address} için`}
+        title="Anı Albümü"
+        right={
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Yeni anı ekle"
+            onPress={() => router.push("/memory/new")}
+            style={({ pressed }) => [styles.add, pressed && { backgroundColor: colors.accentPressed }]}
+          >
+            <Ionicons name="add" size={32} color={colors.white} />
+          </Pressable>
+        }
+      />
       {memories.data ? (
-        <Text style={[type.body, { color: colors.muted }]}>
-          {memories.data.length} anı · {memories.data.filter((m) => m.approval_status === "pending").length} onay bekliyor
+        <Text style={[type.body, { color: colors.muted, marginTop: -8 }]}>
+          {memories.data.length} anı · {memories.data.reduce((n, m) => n + m.photos.length, 0)} fotoğraf ·{" "}
+          {memories.data.filter((m) => m.approval_status === "pending").length} onay bekliyor
         </Text>
       ) : null}
       <View style={styles.search}>
@@ -74,7 +88,6 @@ export default function MemoriesScreen() {
         ))}
       </ScrollView>
 
-      <Button title="Yeni Anı Yaz" icon="create-outline" onPress={() => router.push("/memory/new")} />
 
       {memories.error ? <Banner message={memories.error} onRetry={memories.reload} /> : null}
       {!memories.data && memories.loading ? <Loading /> : null}
@@ -82,12 +95,19 @@ export default function MemoriesScreen() {
         <EmptyState
           icon="images-outline"
           title={memories.data.length ? "Bu filtrede anı yok" : "Henüz anı yok"}
-          text={memories.data.length ? "Başka bir kategori seçin ya da aramayı temizleyin." : "Defterin ilk sayfası sizi bekliyor. Kısa bir hatırayla başlayın."}
+          text={memories.data.length ? "Başka bir kategori seçin ya da aramayı temizleyin." : "Albümün ilk sayfası sizi bekliyor. Kısa bir hatıra ve bir fotoğrafla başlayın."}
+          action={
+            memories.data.length ? undefined : (
+              <Button title="İlk Anıyı Ekle" icon="add" variant="accent" onPress={() => router.push("/memory/new")} />
+            )
+          }
         />
       ) : null}
-      {shown.map((memory) => (
-        <MemoryTile key={memory.id} memory={memory} />
-      ))}
+      <View style={styles.grid}>
+        {shown.map((memory, index) => (
+          <MemoryTile key={memory.id} memory={memory} index={index} />
+        ))}
+      </View>
     </Screen>
   );
 }
@@ -106,4 +126,13 @@ const styles = StyleSheet.create({
   },
   searchInput: { ...type.body, flex: 1, color: colors.ink, paddingVertical: 10 },
   chips: { gap: spacing.sm, paddingVertical: 2 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 14, paddingTop: spacing.xs },
+  add: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: colors.accent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

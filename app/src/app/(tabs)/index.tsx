@@ -1,29 +1,70 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
-import React, { useMemo } from "react";
+import React, { useMemo, useState, type ComponentProps } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { api } from "../../api/client";
-import { ActionRow } from "../../components/ActionRow";
-import { MemoryNote } from "../../components/MemoryNote";
+import type { Memory } from "../../api/types";
+import { Polaroid, PolaroidText } from "../../components/MemoryArt";
 import { Avatar } from "../../components/ProfileRow";
-import { Banner, Button, EmptyState, Loading, Logo, Screen, Surface } from "../../components/ui";
-import { greeting } from "../../lib/categories";
+import { Banner, Button, EmptyState, Eyebrow, Loading, Logo, Screen, SectionTitle } from "../../components/ui";
+import { cardStore } from "../../lib/cardStore";
+import { CATEGORY, greeting, todayLine, upper } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
 import { useFocusData } from "../../lib/useFocusData";
-import { categoryTint, colors, gradients, radius, spacing, type } from "../../theme";
+import { categoryTint, colors, radius, serif, shadowSoft, spacing, type } from "../../theme";
 
-/** Picks the same approved memory for the whole day, so the home screen does not change on every visit. */
-function dayIndex(length: number): number {
+type IconName = ComponentProps<typeof Ionicons>["name"];
+
+/** Picks the same memory for the whole day, preferring ones with a photo. */
+function memoryOfTheDay(usable: Memory[]): Memory | undefined {
+  const withPhoto = usable.filter((m) => m.photos.length);
+  const pool = withPhoto.length ? withPhoto : usable;
+  if (!pool.length) return undefined;
   const today = new Date();
   const seed = today.getFullYear() * 400 + today.getMonth() * 31 + today.getDate();
-  return seed % length;
+  return pool[seed % pool.length];
 }
 
-function Stat({ value, label, onPress }: { value: number; label: string; onPress: () => void }) {
+/** A big square shortcut on the home page: coloured paper, an icon in a circle and a verb-first title. */
+function Tile({
+  icon,
+  title,
+  text,
+  tint,
+  onPress,
+}: {
+  icon: IconName;
+  title: string;
+  text: string;
+  tint: { fg: string; bg: string };
+  onPress: () => void;
+}) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${value} ${label}`} onPress={onPress} style={styles.stat}>
-      <Text style={styles.statValue}>{value}</Text>
-      <Text style={styles.statLabel}>{label}</Text>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${text}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.tile, { backgroundColor: tint.bg }, pressed && { transform: [{ scale: 0.98 }] }]}
+    >
+      <View style={styles.tileIcon}>
+        <Ionicons name={icon} size={30} color={tint.fg} />
+      </View>
+      <Text style={[styles.tileTitle, { color: tint.fg }]}>{title}</Text>
+      <Text style={styles.tileText}>{text}</Text>
+    </Pressable>
+  );
+}
+
+function Count({ value, label, highlight, onPress }: { value: number; label: string; highlight?: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${value} ${label}`}
+      onPress={onPress}
+      style={[styles.count, highlight && { backgroundColor: colors.honeySoft }]}
+    >
+      <Text style={[styles.countValue, highlight && { color: colors.warning }]}>{value}</Text>
+      <Text style={styles.countLabel}>{label}</Text>
     </Pressable>
   );
 }
@@ -31,31 +72,59 @@ function Stat({ value, label, onPress }: { value: number; label: string; onPress
 export default function HomeScreen() {
   const { active, loading, error, refresh } = useProfiles();
   const memories = useFocusData(active ? () => api.listMemories(active.id) : null, active?.id ?? null);
+  const [opening, setOpening] = useState(false);
+  const [cardError, setCardError] = useState<string | null>(null);
 
   const list = useMemo(() => memories.data ?? [], [memories.data]);
   const usable = useMemo(() => list.filter((m) => m.approval_status === "approved" && !m.sensitive), [list]);
   const pending = list.filter((m) => m.approval_status === "pending").length;
-  const today = usable.length ? usable[dayIndex(usable.length)] : undefined;
+  const today = memoryOfTheDay(usable);
   const showPending = () => router.navigate({ pathname: "/memories", params: { filter: "pending", at: String(Date.now()) } });
+
+  /** One tap from the album page to the person's screen, with a card drawn from today's memory. */
+  async function openTogether(memory: Memory) {
+    if (!active) return;
+    setOpening(true);
+    setCardError(null);
+    try {
+      cardStore.set(await api.createCard(active.id, { memory_ids: [memory.id] }));
+      router.push("/together");
+    } catch (e) {
+      setCardError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setOpening(false);
+    }
+  }
 
   return (
     <Screen>
-      <Logo />
-
-      <LinearGradient colors={gradients.hero} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-        <View style={[styles.bubble, { width: 160, height: 160, right: -40, top: -50 }]} />
-        <View style={[styles.bubble, { width: 90, height: 90, right: 70, bottom: -40 }]} />
-        <Text style={styles.heroTitle}>{greeting()}</Text>
-        <Text style={styles.heroText}>
-          {active ? `Bugün ${active.form_of_address} ile hangi anıyı paylaşacaksınız?` : "Sevdiklerinizin hatıralarını birlikte yaşatalım."}
-        </Text>
+      <View style={styles.top}>
+        <Logo />
         {active ? (
-          <Pressable accessibilityRole="button" onPress={() => router.navigate("/family")} style={styles.person}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Seçili kişi: ${active.form_of_address}. Değiştirmek için dokunun.`}
+            onPress={() => router.navigate("/family")}
+            style={styles.person}
+          >
             <Avatar name={active.form_of_address} size={40} />
-            <Text style={styles.personText}>{active.form_of_address}</Text>
+            <Ionicons name="chevron-down" size={18} color={colors.muted} />
           </Pressable>
         ) : null}
-      </LinearGradient>
+      </View>
+
+      <View style={{ gap: 6, marginTop: spacing.sm }}>
+        <Eyebrow>{todayLine()}</Eyebrow>
+        <Text accessibilityRole="header" style={styles.hello}>
+          {greeting()}
+          {active ? "," : ""}
+        </Text>
+        <Text style={styles.lead}>
+          {active
+            ? `Bugün ${active.form_of_address} ile hangi anıyı paylaşacaksınız?`
+            : "Sevdiklerinizin hatıralarını birlikte yaşatalım."}
+        </Text>
+      </View>
 
       {error ? <Banner message={error} onRetry={refresh} /> : null}
       {loading ? <Loading /> : null}
@@ -71,54 +140,87 @@ export default function HomeScreen() {
 
       {active ? (
         <>
+          {today ? (
+            <View style={styles.todayBlock}>
+              <View style={styles.todayLabel}>
+                <Ionicons name="sunny" size={18} color={colors.accent} />
+                <Text style={styles.todayLabelText}>{upper("Bugünün hatırası")}</Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Bugünün hatırası: ${today.memory_text}`}
+                onPress={() => router.push({ pathname: "/memory/[id]", params: { id: String(today.id) } })}
+              >
+                <Polaroid memory={today} tilt={-1.2}>
+                  <PolaroidText lines={4}>{today.memory_text}</PolaroidText>
+                  <View style={styles.tags}>
+                    {today.labels.map((l) => (
+                      <View key={l} style={[styles.tag, { backgroundColor: categoryTint[l].bg }]}>
+                        <Ionicons name={CATEGORY[l].icon} size={15} color={categoryTint[l].fg} />
+                        <Text style={[styles.tagText, { color: categoryTint[l].fg }]}>{CATEGORY[l].name}</Text>
+                      </View>
+                    ))}
+                    {today.photos.length ? null : (
+                      <Text style={styles.noPhoto}>Fotoğraf eklenebilir</Text>
+                    )}
+                  </View>
+                </Polaroid>
+              </Pressable>
+              {cardError ? <Banner message={cardError} /> : null}
+              <Button
+                title="Bu Anıyla Birlikte Bakın"
+                icon="heart-outline"
+                variant="accent"
+                large
+                busy={opening}
+                onPress={() => void openTogether(today)}
+              />
+            </View>
+          ) : memories.data ? (
+            <Banner tone="info" message="Bir anıyı onayladığınızda, her gün birini burada albüm sayfası gibi göstereceğiz." />
+          ) : null}
+
           {memories.data ? (
-            <View style={styles.stats}>
-              <Stat value={usable.length} label="sohbete hazır" onPress={() => router.navigate("/memories")} />
-              <Stat value={pending} label="onay bekliyor" onPress={showPending} />
-              <Stat value={list.length} label="toplam anı" onPress={() => router.navigate("/memories")} />
+            <View style={styles.counts}>
+              <Count value={list.length} label="anı" onPress={() => router.navigate("/memories")} />
+              <View style={styles.countRule} />
+              <Count value={usable.length} label="sohbete hazır" onPress={() => router.navigate("/memories")} />
+              <View style={styles.countRule} />
+              <Count value={pending} label="onay bekliyor" highlight={pending > 0} onPress={showPending} />
             </View>
           ) : null}
 
-          {today ? (
-            <MemoryNote
-              memory={today}
-              caption="Bugünün hatırası"
-              onPress={() => router.push({ pathname: "/memory/[id]", params: { id: String(today.id) } })}
-            />
-          ) : memories.data ? (
-            <Banner tone="info" message="Bir anıyı onayladığınızda, her gün birini burada hatırlatacağız." />
-          ) : null}
-
-          <Surface style={styles.actions}>
-            <ActionRow
+          <SectionTitle title="Ne yapmak istersiniz?" />
+          <View style={styles.grid}>
+            <Tile
               icon="create-outline"
-              title="Yeni anı yaz"
-              text="Kısa bir hatıra yeter"
+              title="Anı Yaz"
+              text="Kısa bir hatıra ve bir fotoğraf"
+              tint={{ fg: categoryTint.FOOD.fg, bg: colors.accentSoft }}
               onPress={() => router.push("/memory/new")}
-              tint={categoryTint.FOOD}
             />
-            <ActionRow
-              icon="book-outline"
-              title="Anı defterini aç"
+            <Tile
+              icon="images-outline"
+              title="Albüm"
               text="Okuyun, düzeltin, onaylayın"
+              tint={{ fg: categoryTint.FAMILY.fg, bg: colors.soft }}
               onPress={() => router.navigate("/memories")}
-              tint={categoryTint.CAREER}
             />
-            <ActionRow
+            <Tile
               icon="chatbubbles-outline"
-              title="Sohbet kartı hazırla"
-              text="Ne söyleyeceğinizi ve soracağınızı görün"
+              title="Sohbet Kartı"
+              text="Ne söyleyip ne soracağınız"
+              tint={{ fg: categoryTint.CAREER.fg, bg: categoryTint.CAREER.bg }}
               onPress={() => router.navigate("/chat")}
-              tint={categoryTint.FAMILY}
             />
-            <ActionRow
-              icon="sunny-outline"
-              title="Birlikte zamanı"
-              text="Büyük yazılı, sesli okunan ekran"
+            <Tile
+              icon="heart-outline"
+              title="Birlikte"
+              text="Büyük yazılı, sesli ekran"
+              tint={{ fg: colors.warning, bg: colors.honeySoft }}
               onPress={() => router.push("/together")}
-              tint={categoryTint.HOBBY}
             />
-          </Surface>
+          </View>
         </>
       ) : null}
     </Screen>
@@ -126,34 +228,60 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm, overflow: "hidden" },
-  bubble: { position: "absolute", borderRadius: 999, backgroundColor: "rgba(255,255,255,0.08)" },
-  heroTitle: { ...type.display, color: colors.white },
-  heroText: { ...type.body, color: "#E8F2EE" },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 52 },
   person: {
-    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.sm,
-    backgroundColor: "rgba(255,255,255,0.16)",
-    borderRadius: 999,
-    paddingVertical: 6,
-    paddingLeft: 6,
-    paddingRight: spacing.md,
-    marginTop: spacing.xs,
-  },
-  personText: { ...type.label, color: colors.white },
-  stats: { flexDirection: "row", gap: spacing.sm },
-  stat: {
-    flex: 1,
+    gap: 4,
+    paddingLeft: 4,
+    paddingRight: 10,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
     backgroundColor: colors.surface,
-    borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingVertical: 12,
-    alignItems: "center",
   },
-  statValue: { fontSize: 28, lineHeight: 34, fontWeight: "700", color: colors.primary },
-  statLabel: { ...type.small, color: colors.muted, textAlign: "center" },
-  actions: { padding: spacing.xs, gap: 0 },
+  hello: { ...type.display, fontSize: 38, lineHeight: 46, color: colors.ink },
+  lead: { ...type.body, fontSize: 19, color: colors.muted },
+  todayBlock: { gap: spacing.md, marginTop: spacing.sm },
+  todayLabel: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "center" },
+  todayLabelText: { ...type.eyebrow, color: colors.accent },
+  tags: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 },
+  tag: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  tagText: { fontSize: 14, fontWeight: "700" },
+  noPhoto: { ...type.small, color: colors.muted, fontStyle: "italic", marginLeft: 4 },
+  counts: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 6,
+    ...shadowSoft,
+  },
+  count: { flex: 1, alignItems: "center", paddingVertical: 8, borderRadius: radius.md },
+  countRule: { width: 1, backgroundColor: colors.border, marginVertical: 10 },
+  countValue: { fontFamily: serif, fontSize: 28, lineHeight: 34, fontWeight: "700", color: colors.primary },
+  countLabel: { ...type.small, color: colors.muted, textAlign: "center" },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
+  tile: {
+    flexBasis: "47%",
+    flexGrow: 1,
+    minHeight: 150,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    gap: 6,
+  },
+  tileIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: "rgba(255,255,255,0.75)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 4,
+  },
+  tileTitle: { fontFamily: serif, fontSize: 21, lineHeight: 27, fontWeight: "700" },
+  tileText: { ...type.small, color: colors.ink },
 });

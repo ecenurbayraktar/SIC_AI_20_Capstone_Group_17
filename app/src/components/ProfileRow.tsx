@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Profile } from "../api/types";
-import { colors, radius, spacing, type } from "../theme";
+import { colors, radius, serif, spacing, type } from "../theme";
 
 export function initials(name: string): string {
   return name
@@ -70,8 +70,8 @@ const styles = StyleSheet.create({
     padding: spacing.md,
   },
   selected: { borderColor: colors.primary, borderWidth: 2 },
-  avatar: { backgroundColor: colors.soft, alignItems: "center", justifyContent: "center" },
-  avatarText: { color: colors.primary, fontWeight: "700" },
+  avatar: { backgroundColor: colors.accentSoft, alignItems: "center", justifyContent: "center" },
+  avatarText: { color: "#9E4F2A", fontWeight: "700", fontFamily: serif },
   caption: { ...type.small, color: colors.muted },
   name: { ...type.heading, color: colors.ink },
   meta: { ...type.small, color: colors.muted },

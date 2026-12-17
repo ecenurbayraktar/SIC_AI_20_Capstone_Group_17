@@ -6,6 +6,7 @@ import type {
   MemoryCreate,
   MemoryEligibility,
   MemoryUpdate,
+  Photo,
   Prediction,
   Profile,
   ProfileCreate,
@@ -16,6 +17,9 @@ import type {
  * for example http://192.168.1.20:8000 when testing on an iPhone with Expo Go.
  */
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+
+/** Full address of a stored photo, for <Image source={{ uri }} />. */
+export const photoUri = (photo: Photo) => `${API_URL}${photo.url}`;
 
 export class ApiError extends Error {
   constructor(
@@ -33,6 +37,15 @@ function messageFor(status: number, detail: unknown): string {
     return "Sohbet kartı için onaylı bir anı yok. Önce bir anıyı onaylayın.";
   }
   if (status === 404) return "Aradığınız kayıt bulunamadı.";
+  if (status === 409 && typeof detail === "string" && detail.includes("photos")) {
+    return "Bir anıya en fazla 6 fotoğraf eklenebilir.";
+  }
+  if (status === 413 || (status === 422 && typeof detail === "string" && detail.startsWith("Photo is larger"))) {
+    return "Fotoğraf çok büyük. Daha küçük bir fotoğraf seçin.";
+  }
+  if (status === 422 && typeof detail === "string" && detail.startsWith("Only JPEG")) {
+    return "Bu dosya bir fotoğraf olarak okunamadı. JPEG ya da PNG seçin.";
+  }
   if (status === 422) return "Bilgiler kaydedilemedi. Alanları kontrol edin.";
   return "Bir sorun oluştu. Lütfen tekrar deneyin.";
 }
@@ -78,6 +91,10 @@ export const api = {
     request<Memory>(`/profiles/${profileId}/memories`, json("POST", body)),
   updateMemory: (id: number, body: MemoryUpdate) => request<Memory>(`/memories/${id}`, json("PATCH", body)),
   deleteMemory: (id: number) => request<void>(`/memories/${id}`, { method: "DELETE" }),
+  addPhoto: (memoryId: number, image_base64: string, caption?: string) =>
+    request<Photo>(`/memories/${memoryId}/photos`, json("POST", { image_base64, ...(caption ? { caption } : {}) })),
+  deletePhoto: (photoId: number) => request<void>(`/photos/${photoId}`, { method: "DELETE" }),
+
   memoryEligibility: (id: number) => request<MemoryEligibility>(`/memories/${id}/eligibility`),
 
   createCard: (profileId: number, body: CardRequest = {}) =>

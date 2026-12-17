@@ -26,6 +26,16 @@ export interface ProfileCreate {
   excluded_topics?: string[];
 }
 
+export interface Photo {
+  id: number;
+  memory_id: number;
+  /** Path on the API, e.g. "/photos/3"; use photoUri() to get a full address. */
+  url: string;
+  content_type: string;
+  caption: string | null;
+  created_at: string;
+}
+
 export interface Memory {
   id: number;
   profile_id: number;
@@ -37,6 +47,7 @@ export interface Memory {
   sensitive: boolean;
   source_id: string | null;
   is_synthetic: boolean;
+  photos: Photo[];
   created_at: string;
   updated_at: string;
 }

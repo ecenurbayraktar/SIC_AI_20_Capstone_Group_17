@@ -4,8 +4,22 @@ import { Text, View } from "react-native";
 import { api } from "../../api/client";
 import type { Label, Prediction } from "../../api/types";
 import { LabelPicker } from "../../components/LabelPicker";
-import { Banner, Button, Chip, EmptyState, Field, Header, Screen, Surface, ToggleRow, styles } from "../../components/ui";
+import { PhotoStrip } from "../../components/PhotoStrip";
+import {
+  Banner,
+  Button,
+  Chip,
+  EmptyState,
+  Field,
+  Header,
+  Screen,
+  SectionTitle,
+  Surface,
+  ToggleRow,
+  styles,
+} from "../../components/ui";
 import { PROMPTS } from "../../lib/categories";
+import { pickPhoto, type PickedPhoto } from "../../lib/pickPhoto";
 import { useProfiles } from "../../lib/ProfileContext";
 import { colors, type } from "../../theme";
 
@@ -16,6 +30,7 @@ export default function NewMemoryScreen() {
   const [labels, setLabels] = useState<Label[] | null>(null);
   const [approved, setApproved] = useState(false);
   const [sensitive, setSensitive] = useState(false);
+  const [photos, setPhotos] = useState<(PickedPhoto & { key: string })[]>([]);
   const [busy, setBusy] = useState<"suggest" | "save" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,6 +59,16 @@ export default function NewMemoryScreen() {
     }
   }
 
+  async function addPhoto() {
+    setError(null);
+    try {
+      const picked = await pickPhoto();
+      if (picked) setPhotos((list) => [...list, { ...picked, key: `${Date.now()}-${list.length}` }]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
   async function save() {
     if (!active) return;
     setBusy("save");
@@ -57,6 +82,10 @@ export default function NewMemoryScreen() {
         approval_status: approved ? "approved" : "pending",
         ...(changed || (labels && !suggestion) ? { labels: labels! } : {}),
       });
+      // The memory is saved first; a photo that fails to upload can be added again on its page.
+      for (const photo of photos) {
+        await api.addPhoto(memory.id, photo.data).catch(() => undefined);
+      }
       await refresh();
       router.replace({ pathname: "/memory/[id]", params: { id: String(memory.id) } });
     } catch (e) {
@@ -98,6 +127,18 @@ export default function NewMemoryScreen() {
       />
 
       <Surface style={{ gap: 12 }}>
+        <SectionTitle icon="images-outline" title="Eski bir fotoğraf" />
+        <Text style={styles.hint}>
+          İsteğe bağlı. O günden bir fotoğraf varsa ekleyin: Birlikte ekranında sohbetle birlikte büyük gösterilir.
+        </Text>
+        <PhotoStrip
+          photos={photos.map((p, i) => ({ key: p.key, uri: p.uri, label: `${i + 1}.` }))}
+          onAdd={() => void addPhoto()}
+          onRemove={(key) => setPhotos((list) => list.filter((p) => p.key !== key))}
+        />
+      </Surface>
+
+      <Surface style={{ gap: 12 }}>
         <Text style={styles.fieldLabel}>Kategori</Text>
         {labels ? (
           <>
@@ -131,7 +172,7 @@ export default function NewMemoryScreen() {
       </Surface>
 
       {error ? <Banner message={error} /> : null}
-      <Button title="Kaydet" icon="checkmark" large disabled={!trimmed} busy={busy === "save"} onPress={save} />
+      <Button title="Albüme Ekle" icon="checkmark" variant="accent" large disabled={!trimmed} busy={busy === "save"} onPress={save} />
     </Screen>
   );
 }

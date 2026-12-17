@@ -1,14 +1,29 @@
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { api } from "../../api/client";
+import { api, photoUri } from "../../api/client";
 import type { Label, MemoryUpdate } from "../../api/types";
 import { LabelPicker } from "../../components/LabelPicker";
-import { Badge, Banner, Button, Field, Header, Loading, Screen, Surface, ToggleRow, styles as ui } from "../../components/ui";
+import { Polaroid, PolaroidText } from "../../components/MemoryArt";
+import { PhotoStrip } from "../../components/PhotoStrip";
+import {
+  Badge,
+  Banner,
+  Button,
+  Field,
+  Header,
+  Loading,
+  Screen,
+  SectionTitle,
+  Surface,
+  ToggleRow,
+  styles as ui,
+} from "../../components/ui";
 import { APPROVAL, INELIGIBLE } from "../../lib/categories";
+import { pickPhoto } from "../../lib/pickPhoto";
 import { useProfiles } from "../../lib/ProfileContext";
 import { useFocusData } from "../../lib/useFocusData";
-import { colors, serif, spacing, type } from "../../theme";
+import { colors, spacing, type } from "../../theme";
 
 export default function MemoryDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -19,6 +34,8 @@ export default function MemoryDetailScreen() {
   const [editing, setEditing] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [confirmPhoto, setConfirmPhoto] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function update(body: MemoryUpdate) {
@@ -32,6 +49,35 @@ export default function MemoryDetailScreen() {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function addPhoto() {
+    setError(null);
+    try {
+      const picked = await pickPhoto();
+      if (!picked) return;
+      setPhotoBusy(true);
+      await api.addPhoto(memoryId, picked.data);
+      await memory.reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setPhotoBusy(false);
+    }
+  }
+
+  async function removePhoto(photoId: number) {
+    setPhotoBusy(true);
+    setError(null);
+    try {
+      await api.deletePhoto(photoId);
+      setConfirmPhoto(null);
+      await memory.reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setPhotoBusy(false);
     }
   }
 
@@ -73,10 +119,18 @@ export default function MemoryDetailScreen() {
       </View>
 
       {editing === null ? (
-        <Surface style={{ gap: spacing.sm }}>
-          <Text style={styles.text}>{m.memory_text}</Text>
-          <Button title="Metni Düzenle" icon="create-outline" variant="plain" onPress={() => setEditing(m.memory_text)} style={{ alignSelf: "flex-start", paddingHorizontal: 0 }} />
-        </Surface>
+        <View style={{ gap: spacing.sm, paddingTop: spacing.sm }}>
+          <Polaroid memory={m} tilt={-0.8}>
+            <PolaroidText lines={40}>{m.memory_text}</PolaroidText>
+          </Polaroid>
+          <Button
+            title="Metni Düzenle"
+            icon="create-outline"
+            variant="plain"
+            onPress={() => setEditing(m.memory_text)}
+            style={{ alignSelf: "center" }}
+          />
+        </View>
       ) : (
         <Surface style={{ gap: spacing.sm }}>
           <Field label="Anı" multiline value={editing} onChangeText={setEditing} maxLength={2000} />
@@ -96,6 +150,35 @@ export default function MemoryDetailScreen() {
           </View>
         </Surface>
       )}
+
+      <Surface style={{ gap: 12 }}>
+        <SectionTitle icon="images-outline" title="Fotoğraflar" />
+        <Text style={ui.hint}>
+          Eski bir aile fotoğrafı ekleyin. Birlikte ekranında sohbet kartıyla birlikte büyük gösterilir.
+        </Text>
+        <PhotoStrip
+          photos={m.photos.map((photo, i) => ({ key: String(photo.id), uri: photoUri(photo), label: `${i + 1}.` }))}
+          adding={photoBusy}
+          onAdd={() => void addPhoto()}
+          onRemove={(key) => setConfirmPhoto(Number(key))}
+        />
+        {confirmPhoto !== null ? (
+          <View style={{ gap: spacing.sm }}>
+            <Text style={[type.body, { color: colors.ink }]}>Bu fotoğraf silinsin mi? Geri alınamaz.</Text>
+            <View style={styles.row}>
+              <Button title="Vazgeç" variant="soft" onPress={() => setConfirmPhoto(null)} style={{ flex: 1 }} />
+              <Button
+                title="Sil"
+                variant="danger"
+                icon="trash-outline"
+                busy={photoBusy}
+                onPress={() => void removePhoto(confirmPhoto)}
+                style={{ flex: 1 }}
+              />
+            </View>
+          </View>
+        ) : null}
+      </Surface>
 
       <Surface style={{ gap: 12 }}>
         <Text style={ui.fieldLabel}>Kategori</Text>
@@ -127,8 +210,9 @@ export default function MemoryDetailScreen() {
 
       {eligibility.data?.eligible ? (
         <Button
-          title="Bu Anıyla Sohbet Hazırla"
+          title="Sohbet Kartı Hazırla"
           icon="chatbubble-ellipses-outline"
+          variant="accent"
           large
           onPress={() => router.navigate({ pathname: "/chat", params: { memoryId: `${m.id}-${Date.now()}` } })}
         />
@@ -153,6 +237,5 @@ export default function MemoryDetailScreen() {
 
 const styles = StyleSheet.create({
   badges: { flexDirection: "row", gap: spacing.sm, flexWrap: "wrap" },
-  text: { fontFamily: serif, fontSize: 21, lineHeight: 32, color: colors.ink },
   row: { flexDirection: "row", gap: spacing.sm },
 });

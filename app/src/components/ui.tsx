@@ -15,7 +15,8 @@ import {
   type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { colors, radius, shadow, spacing, TOUCH, type } from "../theme";
+import { upper } from "../lib/categories";
+import { colors, radius, serif, shadowSoft, spacing, TOUCH, type } from "../theme";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -44,7 +45,30 @@ export function Screen({
 }
 
 /** Title row with an optional back button, as in the design's inner screens. */
-export function Header({ title, back = false, right }: { title: string; back?: boolean; right?: React.ReactNode }) {
+export function Header({
+  title,
+  back = false,
+  right,
+  eyebrow,
+}: {
+  title: string;
+  back?: boolean;
+  right?: React.ReactNode;
+  eyebrow?: string;
+}) {
+  if (!back) {
+    return (
+      <View style={styles.header}>
+        <View style={{ flex: 1 }}>
+          {eyebrow ? <Text style={styles.eyebrow}>{upper(eyebrow)}</Text> : null}
+          <Text accessibilityRole="header" style={styles.pageTitle}>
+            {title}
+          </Text>
+        </View>
+        {right}
+      </View>
+    );
+  }
   return (
     <View style={styles.header}>
       {back ? (
@@ -55,13 +79,13 @@ export function Header({ title, back = false, right }: { title: string; back?: b
           style={styles.iconButton}
           hitSlop={8}
         >
-          <Ionicons name="chevron-back" size={28} color={colors.ink} />
+          <Ionicons name="chevron-back" size={26} color={colors.ink} />
         </Pressable>
       ) : null}
       <Text accessibilityRole="header" style={[styles.headerTitle, back && { textAlign: "center" }]} numberOfLines={1}>
         {title}
       </Text>
-      {back ? <View style={styles.iconButton}>{right}</View> : right}
+      {back ? <View style={styles.headerSlot}>{right}</View> : right}
     </View>
   );
 }
@@ -70,16 +94,16 @@ export function Logo() {
   return (
     <View style={styles.logo} accessibilityRole="header" accessibilityLabel="HatıranYeter">
       <View style={styles.logoMark}>
-        <Ionicons name="chatbubble" size={16} color={colors.white} />
+        <Ionicons name="heart" size={15} color={colors.cream} />
       </View>
       <Text style={styles.logoText}>
-        Hatıran<Text style={{ color: colors.primary }}>Yeter</Text>
+        Hatıran<Text style={{ color: colors.accent }}>Yeter</Text>
       </Text>
     </View>
   );
 }
 
-type ButtonVariant = "primary" | "soft" | "danger" | "plain";
+type ButtonVariant = "primary" | "accent" | "soft" | "light" | "danger" | "plain";
 
 export function Button({
   title,
@@ -102,7 +126,9 @@ export function Button({
 }) {
   const palette = {
     primary: { bg: colors.primary, pressed: colors.primaryPressed, fg: colors.white },
-    soft: { bg: colors.soft, pressed: colors.softPressed, fg: colors.primary },
+    accent: { bg: colors.accent, pressed: colors.accentPressed, fg: colors.white },
+    soft: { bg: colors.soft, pressed: colors.softPressed, fg: colors.primaryDeep },
+    light: { bg: colors.cream, pressed: "#F2E6CF", fg: colors.primaryDeep },
     danger: { bg: colors.dangerSoft, pressed: "#F1CEC8", fg: colors.danger },
     plain: { bg: "transparent", pressed: colors.soft, fg: colors.primary },
   }[variant];
@@ -116,6 +142,7 @@ export function Button({
       style={({ pressed }) => [
         styles.button,
         large && styles.buttonLarge,
+        (variant === "primary" || variant === "accent") && !inactive && shadowSoft,
         { backgroundColor: pressed ? palette.pressed : palette.bg, opacity: inactive ? 0.55 : 1 },
         style,
       ]}
@@ -140,7 +167,7 @@ export function Surface({
   tone?: "white" | "soft";
 }) {
   return (
-    <View style={[styles.surface, tone === "soft" && { backgroundColor: colors.soft, borderColor: colors.soft }, style]}>
+    <View style={[styles.surface, tone === "soft" && styles.surfaceSoft, style]}>
       {children}
     </View>
   );
@@ -157,7 +184,7 @@ export function Chip({
   onPress?: () => void;
   icon?: IconName;
 }) {
-  const fg = selected ? colors.white : colors.ink;
+  const fg = selected ? colors.cream : colors.ink;
   return (
     <Pressable
       accessibilityRole={onPress ? "button" : "text"}
@@ -174,7 +201,7 @@ export function Chip({
 
 export function Badge({ label, icon, tone = "soft" }: { label: string; icon?: IconName; tone?: "soft" | "warning" }) {
   const warning = tone === "warning";
-  const fg = warning ? colors.warning : colors.primary;
+  const fg = warning ? colors.warning : colors.primaryDeep;
   return (
     <View style={[styles.badge, { backgroundColor: warning ? colors.warningSoft : colors.soft }]}>
       {icon ? <Ionicons name={icon} size={16} color={fg} /> : null}
@@ -187,7 +214,7 @@ export function Banner({ message, tone = "danger", onRetry }: { message: string;
   const palette = {
     danger: { bg: colors.dangerSoft, fg: colors.danger, icon: "alert-circle-outline" as IconName },
     warning: { bg: colors.warningSoft, fg: colors.warning, icon: "information-circle-outline" as IconName },
-    info: { bg: colors.soft, fg: colors.primary, icon: "information-circle-outline" as IconName },
+    info: { bg: colors.soft, fg: colors.primaryDeep, icon: "information-circle-outline" as IconName },
   }[tone];
   return (
     <View accessibilityRole="alert" style={[styles.banner, { backgroundColor: palette.bg }]}>
@@ -261,7 +288,7 @@ export function EmptyState({ icon, title, text, action }: { icon: IconName; titl
   return (
     <Surface style={styles.empty}>
       <View style={styles.emptyIcon}>
-        <Ionicons name={icon} size={36} color={colors.primary} />
+        <Ionicons name={icon} size={36} color={colors.accent} />
       </View>
       <Text style={[type.heading, { color: colors.ink, textAlign: "center" }]}>{title}</Text>
       <Text style={[styles.muted, { textAlign: "center" }]}>{text}</Text>
@@ -270,36 +297,58 @@ export function EmptyState({ icon, title, text, action }: { icon: IconName; titl
   );
 }
 
-export function SectionTitle({ icon, title }: { icon?: IconName; title: string }) {
+export function SectionTitle({ icon, title, right }: { icon?: IconName; title: string; right?: React.ReactNode }) {
   return (
     <View style={styles.sectionTitle}>
-      {icon ? <Ionicons name={icon} size={24} color={colors.primary} /> : null}
-      <Text style={[type.heading, { color: colors.ink }]}>{title}</Text>
+      {icon ? <Ionicons name={icon} size={22} color={colors.accent} /> : null}
+      <Text style={[type.heading, { color: colors.ink, flex: 1 }]}>{title}</Text>
+      {right}
     </View>
   );
 }
 
+/** Small uppercase line above a title, like the date written at the top of an album page. */
+export function Eyebrow({ children, color = colors.accent }: { children: string; color?: string }) {
+  return <Text style={[styles.eyebrow, { color }]}>{upper(children)}</Text>;
+}
+
+/** A strip of paper tape, as if a photo or note were stuck into the album. */
+export function Tape({ style }: { style?: StyleProp<ViewStyle> }) {
+  return <View pointerEvents="none" style={[styles.tape, style]} />;
+}
+
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  scroll: { padding: spacing.md, paddingBottom: spacing.xl, alignItems: "center" },
+  scroll: { padding: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xl + spacing.md, alignItems: "center" },
   column: { width: "100%", maxWidth: 640, gap: spacing.md },
   header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: TOUCH },
-  headerTitle: { ...type.title, color: colors.ink, flex: 1 },
-  iconButton: { width: TOUCH, height: TOUCH, alignItems: "center", justifyContent: "center" },
+  headerTitle: { ...type.heading, fontSize: 24, color: colors.ink, flex: 1 },
+  headerSlot: { width: TOUCH, height: TOUCH, alignItems: "center", justifyContent: "center" },
+  pageTitle: { ...type.display, color: colors.ink },
+  eyebrow: { ...type.eyebrow, color: colors.accent },
+  iconButton: {
+    width: TOUCH,
+    height: TOUCH,
+    borderRadius: TOUCH / 2,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   logo: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   logoMark: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    borderBottomLeftRadius: 4,
-    backgroundColor: colors.primary,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: colors.accent,
     alignItems: "center",
     justifyContent: "center",
   },
-  logoText: { fontSize: 23, fontWeight: "700", color: colors.ink, letterSpacing: -0.3 },
+  logoText: { fontFamily: serif, fontSize: 22, fontWeight: "700", color: colors.ink },
   button: {
     minHeight: TOUCH,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     flexDirection: "row",
@@ -307,7 +356,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     gap: spacing.sm,
   },
-  buttonLarge: { minHeight: 72, borderRadius: radius.lg },
+  buttonLarge: { minHeight: 68 },
   buttonText: { ...type.label, fontSize: 19 },
   buttonTextLarge: { fontSize: 24, lineHeight: 30 },
   surface: {
@@ -315,19 +364,22 @@ export const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: spacing.md,
-    ...shadow,
+    padding: spacing.md + 2,
+    ...shadowSoft,
   },
+  surfaceSoft: { backgroundColor: colors.paperDeep, borderColor: colors.paperDeep, shadowOpacity: 0, elevation: 0 },
   chip: {
     minHeight: 44,
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
-    backgroundColor: colors.soft,
+    backgroundColor: colors.surface,
+    borderWidth: 1.5,
+    borderColor: colors.border,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
   },
-  chipSelected: { backgroundColor: colors.primary },
+  chipSelected: { backgroundColor: colors.primaryDeep, borderColor: colors.primaryDeep },
   chipText: { ...type.label, fontSize: 16 },
   badge: {
     alignSelf: "flex-start",
@@ -365,9 +417,19 @@ export const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: colors.soft,
+    backgroundColor: colors.accentSoft,
     alignItems: "center",
     justifyContent: "center",
   },
   sectionTitle: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginTop: spacing.sm },
+  tape: {
+    position: "absolute",
+    top: -12,
+    alignSelf: "center",
+    width: 96,
+    height: 26,
+    backgroundColor: colors.tape,
+    transform: [{ rotate: "-3deg" }],
+    zIndex: 2,
+  },
 });

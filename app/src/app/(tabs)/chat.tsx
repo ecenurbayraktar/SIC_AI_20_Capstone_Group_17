@@ -49,7 +49,7 @@ export default function ChatScreen() {
   if (!active) {
     return (
       <Screen>
-        <Header title="Sohbet" />
+        <Header title="Sohbet Kartı" />
         <EmptyState icon="person-add-outline" title="Profil yok" text="Sohbet kartı için önce Aile sekmesinden bir profil oluşturun." />
       </Screen>
     );
@@ -57,9 +57,9 @@ export default function ChatScreen() {
 
   return (
     <Screen>
-      <Header title="Sohbet" />
-      <Text style={[type.body, { color: colors.muted }]}>
-        Onaylı bir anıdan size küçük bir sohbet planı hazırlarız: önce siz anlatırsınız, sonra kolay bir soru sorarsınız. Hafıza sınanmaz.
+      <Header eyebrow={`${active.form_of_address} ile`} title="Sohbet Kartı" />
+      <Text style={[type.body, { color: colors.muted, marginTop: -8 }]}>
+        Onaylı bir anıdan küçük bir sohbet planı: önce siz anlatırsınız, sonra kolay bir soru sorarsınız. Hafıza sınanmaz.
       </Text>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
@@ -77,7 +77,8 @@ export default function ChatScreen() {
         <>
           <Button
             title="Birlikte Ekranında Aç"
-            icon="sunny-outline"
+            icon="heart-outline"
+            variant="accent"
             large
             onPress={() => {
               cardStore.set(shown);
@@ -87,7 +88,7 @@ export default function ChatScreen() {
           <Button title="Başka Bir Kart" icon="refresh" variant="soft" busy={busy} onPress={() => draw({ category })} />
         </>
       ) : (
-        <Button title="Sohbet Kartı Hazırla" icon="sparkles-outline" large busy={busy} onPress={() => draw({ category })} />
+        <Button title="Sohbet Kartı Hazırla" icon="sparkles-outline" variant="accent" large busy={busy} onPress={() => draw({ category })} />
       )}
     </Screen>
   );

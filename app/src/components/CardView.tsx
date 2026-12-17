@@ -1,10 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import React, { type ComponentProps } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
+import { photoUri } from "../api/client";
 import type { Card } from "../api/types";
-import { CATEGORY, memoryTitle } from "../lib/categories";
-import { categoryTint, colors, radius, serif, spacing, type } from "../theme";
-import { Badge, Banner } from "./ui";
+import { CATEGORY, memoryTitle, upper } from "../lib/categories";
+import { categoryTint, colors, radius, serif, shadow, spacing, type } from "../theme";
+import { Badge, Banner, Tape } from "./ui";
+
+const STEP_COLORS = [colors.accent, colors.primary, colors.honey];
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -12,14 +15,14 @@ function Step({ n, icon, title, children }: { n: number; icon: IconName; title: 
   return (
     <View style={styles.step}>
       <View style={styles.stepRail}>
-        <View style={styles.stepDot}>
-          <Text style={styles.stepNumber}>{n}</Text>
+        <View style={[styles.stepDot, { backgroundColor: STEP_COLORS[n - 1] }]}>
+          <Text style={[styles.stepNumber, n === 3 && { color: colors.ink }]}>{n}</Text>
         </View>
       </View>
       <View style={{ flex: 1, gap: 6 }}>
         <View style={styles.stepTitleRow}>
           <Ionicons name={icon} size={18} color={colors.muted} />
-          <Text style={styles.stepTitle}>{title}</Text>
+          <Text style={styles.stepTitle}>{upper(title)}</Text>
         </View>
         {children}
       </View>
@@ -33,8 +36,19 @@ function Step({ n, icon, title, children }: { n: number; icon: IconName; title: 
  */
 export function CardView({ card }: { card: Card }) {
   const tint = categoryTint[card.category];
+  const photo = card.sources.flatMap((source) => source.photos)[0];
   return (
-    <View style={[styles.card, { borderTopColor: tint.fg }]}>
+    <View style={styles.card}>
+      <Tape style={{ top: -12 }} />
+      {photo ? (
+        <View style={styles.photoWrap}>
+          <Image source={{ uri: photoUri(photo) }} style={styles.photo} resizeMode="cover" accessibilityLabel="Anının fotoğrafı" />
+          <View style={styles.photoNote}>
+            <Ionicons name="images-outline" size={16} color={colors.white} />
+            <Text style={styles.photoNoteText}>Birlikte ekranında büyük gösterilir</Text>
+          </View>
+        </View>
+      ) : null}
       <View style={styles.badges}>
         <Badge label={CATEGORY[card.category].name} icon={CATEGORY[card.category].icon} />
         <Badge label="Onaylı anıdan" icon="shield-checkmark-outline" />
@@ -82,33 +96,47 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderTopWidth: 6,
     padding: spacing.lg,
-    gap: spacing.md,
+    paddingTop: spacing.lg + 4,
+    gap: spacing.md + 2,
+    marginTop: spacing.sm,
+    ...shadow,
   },
+  photoWrap: { borderRadius: radius.md, overflow: "hidden" },
+  photo: { width: "100%", aspectRatio: 16 / 9, backgroundColor: colors.paperDeep },
+  photoNote: {
+    position: "absolute",
+    left: 8,
+    bottom: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    backgroundColor: "rgba(36,59,55,0.7)",
+  },
+  photoNoteText: { fontSize: 14, fontWeight: "600", color: colors.white },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   step: { flexDirection: "row", gap: spacing.md },
   stepRail: { alignItems: "center" },
   stepDot: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    backgroundColor: colors.soft,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
-  stepNumber: { fontSize: 15, fontWeight: "700", color: colors.primary },
-  stepTitleRow: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 30 },
-  stepTitle: { ...type.small, fontWeight: "700", color: colors.muted, textTransform: "uppercase", letterSpacing: 0.8 },
+  stepNumber: { fontSize: 16, fontWeight: "700", color: colors.white },
+  stepTitleRow: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 32 },
+  stepTitle: { ...type.small, fontWeight: "700", color: colors.muted, letterSpacing: 0.8 },
   opener: { fontFamily: serif, fontSize: 21, lineHeight: 31, color: colors.ink },
-  question: { fontFamily: serif, fontSize: 23, lineHeight: 33, fontWeight: "700", color: colors.primary },
+  question: { fontFamily: serif, fontSize: 24, lineHeight: 33, fontWeight: "700", color: colors.primaryDeep },
   choices: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginTop: 4 },
   choice: { borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: 10 },
   choiceText: { ...type.label },
   listen: { ...type.body, color: colors.ink },
-  sources: { gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.md },
+  sources: { gap: 4, borderTopWidth: 1, borderTopColor: colors.border, borderStyle: "dashed", paddingTop: spacing.md },
   sourcesTitle: { ...type.label, color: colors.muted },
   source: { ...type.small, color: colors.ink, fontStyle: "italic" },
   origin: { ...type.small, color: colors.muted, marginTop: 4 },

@@ -42,6 +42,9 @@ export function memoryTitle(text: string, max = 48): string {
   return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first;
 }
 
+/** Turkish capitals: "için" becomes "İÇİN", not "ICIN" as CSS text-transform would write it on the web. */
+export const upper = (text: string) => text.toLocaleUpperCase("tr-TR");
+
 /** Greeting for the time of day on the user's device. */
 export function greeting(date = new Date()): string {
   const hour = date.getHours();
@@ -60,3 +63,11 @@ export const PROMPTS = [
   "Bir yaz tatilinde ",
   "Evimizin bahçesinde ",
 ];
+
+const DAYS = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+
+/** "Çarşamba · 17 Aralık": written like the date at the top of an album page. */
+export function todayLine(date = new Date()): string {
+  return `${DAYS[date.getDay()]} · ${date.getDate()} ${MONTHS[date.getMonth()]}`;
+}
