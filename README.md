@@ -91,11 +91,15 @@ Interactive documentation is served at `http://localhost:8000/docs`. `HATIRANYET
 | `POST`, `GET /profiles`; `GET`, `PATCH`, `DELETE /profiles/{id}` | Profiles with form of address, interests and excluded topics; deleting a profile deletes its memories |
 | `POST`, `GET /profiles/{id}/memories` | Add a memory (classified on save) or list memories, filtered by `category`, `approval_status` or `needs_review` |
 | `GET`, `PATCH`, `DELETE /memories/{id}` | Confirm or correct labels, approve or reject, mark sensitive, edit text |
+| `POST /memories/{id}/photos` | Attach an old photo to a memory: JSON `{"image_base64", "caption"}`, JPEG, PNG or WebP up to 6 MB, at most 6 per memory |
+| `GET`, `DELETE /photos/{id}` | The image itself (cacheable, it never changes) or remove it |
 | `GET /profiles/{id}/eligible-memories?category=` | Memories a card may use |
 | `GET /memories/{id}/eligibility?category=` | Whether one memory may be used, and the reasons if not |
 | `POST /profiles/{id}/cards` | Draft a conversation card from one eligible memory (optionally in a `category`) or from up to three caregiver-selected `memory_ids` |
 
 Each memory keeps the classifier's `suggestion` (labels, scores, `needs_review`) next to its current `labels`. Labels the caregiver sends replace the suggestion and set `label_source` to `caregiver`; labels follow the labeling guide, so `OTHER` stands alone. Editing the text classifies it again and, unless labels are sent in the same request, returns the memory to the suggestion and to `pending` approval.
+
+Every memory carries a `photos` list (id, `url`, caption), and so do the source memories of a card. Photos are stored in the SQLite file as blobs, so deleting a memory or profile removes its photos too. The type is read from the file's first bytes, not from the client.
 
 A memory is eligible for a card when it is approved, not sensitive, matches none of the profile's excluded topics and, if a category is requested, carries that label. A topic matches when it starts a word in the memory after Turkish normalization, so `hastane` also excludes *hastanede*. Eligibility is computed on each request, so a change to excluded topics applies at once.
 
@@ -106,6 +110,28 @@ A memory is eligible for a card when it is approved, not sensitive, matches none
 Set `GEMINI_API_KEY` to enable Gemini (from [Google AI Studio](https://aistudio.google.com/apikey)); without it every card comes from the templates. `GEMINI_MODEL` overrides the model (default `gemini-3.8-flash`). Tests use fake drafters and never call Gemini.
 
 To load a synthetic dataset profile for a demo, run `python -m backend.seed P002 --name "Demo" --address "Hasan Bey"`. It keeps the dataset's labels, approval and sensitivity flags and marks the memories as synthetic.
+
+## App
+
+The Expo app in `app/` is the caregiver interface, in Turkish, for the web and iOS (Expo Go). Start the backend first, then from `app/`:
+
+```bash
+npm install
+npx expo start --web            # opens http://localhost:8081
+```
+
+The app calls the API at `http://localhost:8000`. To use another address, for example the computer's network address when testing on an iPhone, create `app/.env.local` (ignored by git) with `EXPO_PUBLIC_API_URL=http://192.168.1.20:8000` and add the web origin to `HATIRANYETER_CORS_ORIGINS` if needed.
+
+| Tab or screen | Purpose |
+| --- | --- |
+| Bugün | Date and greeting, the memory of the day as an album photo (memories with photos first) with one button to look at it together, counts and four large shortcuts |
+| Albüm | The memories as a photo album grid: search, filter by category or approval; a new memory gets starter prompts, optional old photos and a suggested category |
+| Anı | The memory as a framed photo with its text; add or remove photos, correct categories, approve, mark sensitive, edit or delete; shows why a memory cannot be used for a card |
+| Sohbet | A card laid out as a short plan for the caregiver: share, ask, listen; with the source photo and memories |
+| Birlikte | Full-screen view to use with the person on a calm evening background: the memory's photo large in a frame (tap for the next one), one large question, large choices with no wrong answer, read-aloud (`expo-speech`, Turkish) and a larger text size |
+| Aile | Profiles with form of address, interests and excluded topics |
+
+The look (`app/src/theme.ts`) is a family photo album: warm paper (#F6F1E8), memories as framed photos with a strip of tape, serif titles and memory text. The deep green (#356D65, text #243B37) stays the main colour; apricot (#C8673D) marks the main action on each screen and honey marks what is waiting. A memory without a photo gets a painted stand-in in its category colours. Body text is at least 18 px, touch targets at least 52 px and text keeps at least 4.5:1 contrast. Photos come from the library through `expo-image-picker` (included in Expo Go) and are compressed before upload.
 
 ## Project timeline
 

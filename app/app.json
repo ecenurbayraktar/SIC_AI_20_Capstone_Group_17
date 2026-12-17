@@ -24,7 +24,13 @@
     "scheme": "hatiranyeter",
     "plugins": [
       "expo-router",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Anılara eski fotoğraf eklemek için fotoğraflarınıza erişim gerekiyor."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
