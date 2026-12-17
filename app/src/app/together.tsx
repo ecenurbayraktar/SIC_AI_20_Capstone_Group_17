@@ -7,6 +7,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import { SafeAreaView } from "react-native-safe-area-context";
 import { api, photoUri } from "../api/client";
 import type { Card, Photo } from "../api/types";
+import { MemoryArt } from "../components/MemoryArt";
 import { Banner, Button, EmptyState } from "../components/ui";
 import { cardStore } from "../lib/cardStore";
 import { useProfiles } from "../lib/ProfileContext";
@@ -36,6 +37,8 @@ export default function TogetherScreen() {
   const scale = SIZES[size]!;
   const photos = cardPhotos(card);
   const photo = photos.length ? photos[photoIndex % photos.length] : undefined;
+  // The memory the card shares: the one the shown photo belongs to, else the first source.
+  const memory = card ? (card.sources.find((s) => s.id === photo?.memory_id) ?? card.sources[0]) : undefined;
 
   useEffect(() => () => void Speech.stop(), []);
 
@@ -62,7 +65,9 @@ export default function TogetherScreen() {
       setSpeaking(false);
       return;
     }
-    const text = card ? `${card.opener} ${card.question}` : `${active?.form_of_address ?? ""}, biraz sohbet edelim mi?`;
+    const text = card
+      ? [card.opener, memory?.memory_text, card.question].filter(Boolean).join(" ")
+      : `${active?.form_of_address ?? ""}, biraz sohbet edelim mi?`;
     setSpeaking(true);
     Speech.speak(text, {
       language: "tr-TR",
@@ -113,21 +118,27 @@ export default function TogetherScreen() {
               <EmptyState icon="person-add-outline" title="Profil yok" text="Önce bir profil oluşturun." />
             ) : card ? (
               <>
-                {photo ? (
+                <Text style={[styles.opener, { fontSize: 23 * scale, lineHeight: 33 * scale }]}>{card.opener}</Text>
+
+                {memory ? (
                   <Pressable
-                    accessibilityRole={photos.length > 1 ? "button" : "image"}
-                    accessibilityLabel={photos.length > 1 ? "Sonraki fotoğraf" : (photo.caption ?? "Anının fotoğrafı")}
+                    accessibilityRole={photos.length > 1 ? "button" : "summary"}
+                    accessibilityLabel={photos.length > 1 ? `Sonraki fotoğraf. ${memory.memory_text}` : memory.memory_text}
                     disabled={photos.length < 2}
                     onPress={() => setPhotoIndex((i) => i + 1)}
                     style={styles.frame}
                   >
-                    <Image
-                      source={{ uri: photoUri(photo) }}
-                      style={styles.photo}
-                      resizeMode="cover"
-                      accessibilityIgnoresInvertColors
-                    />
-                    {photo.caption ? <Text style={styles.photoCaption}>{photo.caption}</Text> : null}
+                    {photo ? (
+                      <Image
+                        source={{ uri: photoUri(photo) }}
+                        style={styles.photo}
+                        resizeMode="cover"
+                        accessibilityIgnoresInvertColors
+                      />
+                    ) : (
+                      <MemoryArt memory={memory} photo={undefined} iconSize={56} style={{ aspectRatio: 16 / 9 }} />
+                    )}
+                    {photo?.caption ? <Text style={styles.photoCaption}>{photo.caption}</Text> : null}
                     {photos.length > 1 ? (
                       <View style={styles.dots}>
                         {photos.map((p, i) => (
@@ -135,10 +146,12 @@ export default function TogetherScreen() {
                         ))}
                       </View>
                     ) : null}
+                    <Text style={[styles.memoryText, { fontSize: 22 * scale, lineHeight: 32 * scale }]}>
+                      {memory.memory_text}
+                    </Text>
                   </Pressable>
                 ) : null}
 
-                <Text style={[styles.opener, { fontSize: 24 * scale, lineHeight: 35 * scale }]}>{card.opener}</Text>
                 <Text style={[styles.question, { fontSize: 32 * scale, lineHeight: 43 * scale }]}>{card.question}</Text>
                 {card.choices.length ? (
                   <View style={styles.choices}>
@@ -224,6 +237,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   photo: { width: "100%", aspectRatio: 4 / 3, borderRadius: 4, backgroundColor: "#D8CDB8" },
+  memoryText: { fontFamily: serif, color: colors.ink, paddingHorizontal: 4, paddingTop: 2 },
   photoCaption: { fontFamily: serif, fontSize: 20, lineHeight: 26, color: colors.ink, textAlign: "center", fontStyle: "italic" },
   dots: { flexDirection: "row", justifyContent: "center", gap: 8 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: "#D8CDB8" },
