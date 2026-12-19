@@ -111,6 +111,46 @@ def test_medical_word_from_the_source_is_allowed():
     assert result.rejections == []
 
 
+@pytest.mark.parametrize("question", [
+    "Börek yapmak sana nasıl gelirdi?",
+    "Sence patatesli mi güzeldi?",
+    "Senin en sevdiğin hangisiydi?",
+])
+def test_informal_address_is_rejected(question):
+    assert "informal_address" in check(card(question=question, choices=())).rejections
+
+
+ATOLYE = {**BOREK, "memory_text": "Atölyemde ceviz ağacından sandalyeler oyardım; annemin mısır ekmeğini oğlumla "
+                                  "yerdik. Gençliğimizde yaylaya gittiğimiz yazlar güzeldi."}
+
+
+@pytest.mark.parametrize("opener", [
+    "Atölyemde ceviz ağacından sandalyeler oyardım.",
+    "Ceviz ağacından sandalyeler oyardınız, annemin mısır ekmeğini severdiniz.",
+    "Mısır ekmeğini oğlumla yerdiniz.",
+    "Gençliğimizde yaylaya giderdiniz.",
+    "Yaylaya gittiğimiz yazlar güzeldi.",
+    "Ceviz ağacından sandalyeler oyardık.",
+    "Bizim atölyede sandalyeler oyardınız.",
+])
+def test_first_person_from_the_source_voice_is_rejected(opener):
+    result = check(card(opener=opener, question="Ceviz kokusu size nasıl gelirdi?", choices=()), sources=(ATOLYE,))
+    assert "first_person" in result.rejections
+
+
+def test_second_person_retelling_passes():
+    result = check(card(opener="Atölyenizde ceviz ağacından sandalyeler oyardınız, annenizin mısır ekmeğini "
+                               "oğlunuzla yerdiniz.", question="Ceviz kokusu size nasıl gelirdi?", choices=()),
+                   sources=(ATOLYE,))
+    assert result.rejections == []
+
+
+def test_caregiver_present_tense_and_common_words_pass():
+    result = check(card(opener="Ayşe Hanım, bir akşamı sizinle paylaşmak istiyorum: artık börek yapma zamanı.",
+                        question="Saatin tik takları mı, patatesli börek mi?"))
+    assert "first_person" not in result.rejections
+
+
 @pytest.mark.parametrize(("draft", "flag"), [
     (card(question="Patatesli börek güzeldi.", choices=()), "no_question"),
     (card(opener="Börek yapardınız, güzel miydi?"), "multiple_questions"),

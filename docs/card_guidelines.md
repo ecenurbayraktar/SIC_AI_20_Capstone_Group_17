@@ -12,9 +12,10 @@ A conversation card helps a caregiver open a warm, shared moment from a familiar
 2. **Make the question easy to answer.** One idea, short sentences, everyday words. Ask about a feeling, a preference or a sensory detail, or offer two concrete choices. Broad open questions can be hard to answer [1, 2].
 3. **There is no wrong answer.** A card never implies a correct answer, never corrects the person and never asks them to confirm a date, a name or a sequence.
 4. **Stay inside the approved source.** Every person, place, object, year and activity on the card must appear in the approved source memories it cites. Do not invent details, relationships or emotions. If the sources are too thin for a card, return no card.
-5. **Respect the profile.** Use the caregiver's preferred form of address (for example *Anne*, *Ahmet Bey*, *siz* or *sen*). Never use excluded topics, unapproved memories or memories marked sensitive.
+5. **Respect the profile.** Use the caregiver's preferred form of address (for example *Anne* or *Ahmet Bey*) with the formal *siz* forms, as the templates do; never mix in *sen*, *sana* or *senin*. Never use excluded topics, unapproved memories or memories marked sensitive.
 6. **Keep an adult, warm tone.** No childish wording, no exaggerated praise, no medical or therapeutic language.
 7. **Avoid painful framing.** Do not centre a card on loss, death, illness or conflict, even when a source mentions them, unless the caregiver has selected that memory for a card.
+8. **Speak to the person, about their memory.** Memories are written in the person's own voice (*atölyemde*, *annemin*, *yapardık*). The caregiver did not live them, so the card turns them into the second person: *atölyenizde*, *annenizin*, *yapardınız*.
 
 ## 2. Card structure
 
@@ -47,6 +48,8 @@ The backend rejects or flags a drafted card before the caregiver sees it.
 | Unsupported details | A capitalized word, number or year in the card does not occur in the cited sources | Reject |
 | Source eligibility | A cited source is unapproved, sensitive, from another profile or matches an excluded topic | Reject |
 | Excluded topics | The card text matches one of the profile's excluded topics | Reject |
+| First person | The card uses *ben* or *biz* pronouns, a first-person past verb (*yapardım*, *gittik*), a first-person plural possessive (*gençliğimizde*), or a first-person possessive word copied from a cited source (*atölyemde*, *annemin*) | Reject |
+| Informal address | The card uses *sen*, *sana*, *seni*, *senin*, *sence* or similar | Reject |
 | Medical language | The card uses diagnostic, therapeutic or treatment wording (*tedavi*, *terapi*, *ilaç*, *demans* and similar) that its sources do not use | Reject |
 | Shape | No question mark, more than one question, or limits in section 2 exceeded | Flag for review |
 

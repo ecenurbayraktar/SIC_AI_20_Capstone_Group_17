@@ -19,6 +19,24 @@ RECALL_PHRASES = ("hatırlı", "hatırla", "unuttu", "bilin bakalım", "kim oldu
 # A term the cited sources use themselves (a pharmacist's working life) is allowed.
 MEDICAL_TERMS = ("teşhis", "tanı koy", "tedavi", "terapi", "terapö", "ilaç", "demans", "alzheimer", "bunama",
                  "hafıza egzersiz", "beyin egzersiz", "hastalığınız")
+# Cards address the person as "siz", like the templates; "sen" pronouns mix the two forms.
+INFORMAL_PRONOUNS = frozenset({"sen", "sana", "seni", "senin", "senden", "sende", "seninle", "sence"})
+# Memories are written in the person's own voice ("atölyemde", "yapardık"). The caregiver reads the card
+# to the person, so the card speaks about "you": first-person words are a copy of the source's voice.
+FIRST_PERSON_PRONOUNS = frozenset({"ben", "benim", "bana", "beni", "benden", "bende", "benimle",
+                                   "biz", "bizim", "bize", "bizi", "bizden", "bizde", "bizimle"})
+# Past tense, first person: yapardım, gittik, sevmiştim, dinlenirdik. Such a verb has at least five
+# letters (aldım, dedik), which leaves out short words such as "tik".
+_FIRST_PERSON_PAST = re.compile(r"^\w{2,}[dt][ıiuü][mk]$")
+# First person plural possessive, with any case ending: gençliğimizde, evimiz, yediğimiz.
+_FIRST_PERSON_PLURAL_POSSESSIVE = re.compile(r"[ıiuü]?m[ıiuü]z([ıiuü]n|[ıiuü]|[ae]|[dt][ae]|[dt][ae]n|l[ae])?$")
+# First person singular possessive followed by a case ending: atölyemde, annemin, oğlumla, oltamı.
+# Bare forms ("annem") and these are also ordinary words ending in m, so they count only when the
+# same word is in a cited source, which is where a copied voice comes from.
+_FIRST_PERSON_POSSESSIVE_CASE = re.compile(r"m([ıiuü]n|[ıiuü]|[ae]|[dt][ae]|[dt][ae]n|l[ae])$")
+FIRST_PERSON_EXCEPTIONS = frozenset({"artık", "yardım", "adım", "katık", "kütük", "tanıdık", "temiz", "semiz",
+                                     "akşamı", "akşamda", "akşamın", "akşamla", "resimde", "resimden",
+                                     "resmi", "isimle", "üzümle", "kilimde", "zamanla"})
 OPENER_MAX_WORDS = 25
 QUESTION_MAX_WORDS = 15
 
@@ -73,6 +91,24 @@ def _unsupported(draft: CardDraft, sources: Sequence[Mapping[str, Any]], address
     return False
 
 
+def _words(text: str) -> list[str]:
+    return [_APOSTROPHE.split(token)[0] for token in _TOKEN.findall(normalize_memory_text(text))]
+
+
+def _first_person(draft: CardDraft, sources: Sequence[Mapping[str, Any]]) -> bool:
+    source_words = set(_words(" ".join(source["memory_text"] for source in sources)))
+    for word in _words(" ".join(draft.texts())):
+        if word in FIRST_PERSON_EXCEPTIONS:
+            continue
+        if word in FIRST_PERSON_PRONOUNS or _FIRST_PERSON_PAST.search(word):
+            return True
+        if _FIRST_PERSON_PLURAL_POSSESSIVE.search(word):
+            return True
+        if word in source_words and _FIRST_PERSON_POSSESSIVE_CASE.search(word):
+            return True
+    return False
+
+
 def check_card(draft: CardDraft, sources: Sequence[Mapping[str, Any]], *, profile_id: int,
                excluded_topics: Sequence[str], address: str) -> CheckResult:
     """Check a draft against the memories offered to it. `sources` are memory dicts as the API returns them."""
@@ -82,6 +118,8 @@ def check_card(draft: CardDraft, sources: Sequence[Mapping[str, Any]], *, profil
 
     if any(phrase in text for phrase in RECALL_PHRASES):
         result.rejections.append("recall_phrase")
+    if INFORMAL_PRONOUNS & set(_words(" ".join(draft.texts()))):
+        result.rejections.append("informal_address")
     if any(matches_topic(text, topic) for topic in excluded_topics):
         result.rejections.append("excluded_topic")
 
@@ -96,6 +134,8 @@ def check_card(draft: CardDraft, sources: Sequence[Mapping[str, Any]], *, profil
         result.rejections.append("medical_language")
     if cited and _unsupported(draft, cited, address):
         result.rejections.append("unsupported_detail")
+    if _first_person(draft, cited):
+        result.rejections.append("first_person")
 
     question_marks = draft.opener.count("?") + draft.question.count("?")
     if "?" not in draft.question:
