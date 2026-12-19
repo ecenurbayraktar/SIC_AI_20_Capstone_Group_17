@@ -16,29 +16,40 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { upper } from "../lib/categories";
+import { useWide } from "../lib/useLayout";
 import { colors, radius, serif, shadowSoft, spacing, TOUCH, type } from "../theme";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
-/** Page frame: safe area, background and a centred column that stays readable on wide web windows. */
+/**
+ * Page frame: safe area, background and a centred column that stays readable on wide web windows.
+ * `width="wide"` lets album-like pages use more of a desktop window; forms and reading pages keep the narrow column.
+ */
 export function Screen({
   children,
   scroll = true,
   edges = ["top"],
+  width = "narrow",
 }: {
   children: React.ReactNode;
   scroll?: boolean;
   edges?: ("top" | "bottom")[];
+  width?: "narrow" | "wide";
 }) {
-  const body = <View style={styles.column}>{children}</View>;
+  const wide = useWide();
+  const body = (
+    <View style={[styles.column, wide && styles.columnDesktop, wide && width === "wide" && styles.columnWide]}>
+      {children}
+    </View>
+  );
   return (
     <SafeAreaView style={styles.screen} edges={edges}>
       {scroll ? (
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[styles.scroll, wide && styles.scrollDesktop]} keyboardShouldPersistTaps="handled">
           {body}
         </ScrollView>
       ) : (
-        <View style={[styles.scroll, { flex: 1 }]}>{body}</View>
+        <View style={[styles.scroll, wide && styles.scrollDesktop, { flex: 1 }]}>{body}</View>
       )}
     </SafeAreaView>
   );
@@ -307,6 +318,35 @@ export function SectionTitle({ icon, title, right }: { icon?: IconName; title: s
   );
 }
 
+/**
+ * Side-by-side columns on wide windows; on a phone the children simply follow each other.
+ * Give each column as one child (a View or a fragment); `weights` sets their relative widths.
+ */
+export function Columns({ children, weights = [] }: { children: React.ReactNode; weights?: number[] }) {
+  const wide = useWide();
+  if (!wide) return <>{children}</>;
+  return (
+    <View style={styles.columns}>
+      {React.Children.toArray(children).map((child, i) => (
+        <View key={i} style={[styles.columnsItem, { flex: weights[i] ?? 1 }]}>
+          {child}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Filter chips: one swipeable row on a phone, wrapped lines on a wide window where a mouse cannot swipe. */
+export function ChipRow({ children }: { children: React.ReactNode }) {
+  const wide = useWide();
+  if (wide) return <View style={styles.chipWrap}>{children}</View>;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+      {children}
+    </ScrollView>
+  );
+}
+
 /** Small uppercase line above a title, like the date written at the top of an album page. */
 export function Eyebrow({ children, color = colors.accent }: { children: string; color?: string }) {
   return <Text style={[styles.eyebrow, { color }]}>{upper(children)}</Text>;
@@ -320,7 +360,14 @@ export function Tape({ style }: { style?: StyleProp<ViewStyle> }) {
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { padding: spacing.md, paddingTop: spacing.sm, paddingBottom: spacing.xl + spacing.md, alignItems: "center" },
+  scrollDesktop: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg },
   column: { width: "100%", maxWidth: 640, gap: spacing.md },
+  columnDesktop: { maxWidth: 720 },
+  columnWide: { maxWidth: 1120 },
+  columns: { flexDirection: "row", alignItems: "flex-start", gap: spacing.xl },
+  columnsItem: { minWidth: 0, gap: spacing.md },
+  chipRow: { gap: spacing.sm, paddingVertical: 2 },
+  chipWrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   header: { flexDirection: "row", alignItems: "center", gap: spacing.sm, minHeight: TOUCH },
   headerTitle: { ...type.heading, fontSize: 24, color: colors.ink, flex: 1 },
   headerSlot: { width: TOUCH, height: TOUCH, alignItems: "center", justifyContent: "center" },

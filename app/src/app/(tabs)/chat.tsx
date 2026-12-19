@@ -1,14 +1,14 @@
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { Text } from "react-native";
 import { api } from "../../api/client";
 import type { Card, Label } from "../../api/types";
 import { CardView } from "../../components/CardView";
-import { Banner, Button, Chip, EmptyState, Header, Loading, Screen } from "../../components/ui";
+import { Banner, Button, Chip, ChipRow, EmptyState, Header, Loading, Screen } from "../../components/ui";
 import { cardStore } from "../../lib/cardStore";
 import { CATEGORY, LABELS } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
-import { colors, spacing, type } from "../../theme";
+import { colors, type } from "../../theme";
 
 export default function ChatScreen() {
   const { active } = useProfiles();
@@ -62,12 +62,12 @@ export default function ChatScreen() {
         Onaylı bir anıdan küçük bir sohbet planı: önce siz anlatırsınız, sonra kolay bir soru sorarsınız. Hafıza sınanmaz.
       </Text>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+      <ChipRow>
         <Chip label="Herhangi biri" selected={!category} onPress={() => setCategory(undefined)} />
         {LABELS.map((label) => (
           <Chip key={label} label={CATEGORY[label].name} selected={category === label} onPress={() => setCategory(label)} />
         ))}
-      </ScrollView>
+      </ChipRow>
 
       {error ? <Banner message={error} /> : null}
       {busy && !shown ? <Loading label="Kart hazırlanıyor…" /> : null}
@@ -93,5 +93,3 @@ export default function ChatScreen() {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({ chips: { gap: spacing.sm, paddingVertical: 2 } });

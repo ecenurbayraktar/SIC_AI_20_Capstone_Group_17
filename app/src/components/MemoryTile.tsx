@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Memory } from "../api/types";
 import { APPROVAL, CATEGORY, memoryTitle } from "../lib/categories";
 import { categoryTint, colors, serif, shadowSoft, spacing } from "../theme";
+import { useWide } from "../lib/useLayout";
 import { MemoryArt } from "./MemoryArt";
 
 /** One album page in the grid: the photo (or its painted stand-in), the first sentence and its state. */
@@ -14,6 +15,8 @@ export function MemoryTile({ memory, index = 0 }: { memory: Memory; index?: numb
   const check = memory.suggestion.needs_review && memory.label_source === "model";
   // Alternate a slight tilt, like photos placed by hand.
   const tilt = [-1, 0.8, 0.4, -0.6][index % 4];
+  // Two photos per row on a phone, four on a desktop window.
+  const wide = useWide();
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,7 +24,11 @@ export function MemoryTile({ memory, index = 0 }: { memory: Memory; index?: numb
       accessibilityLabel={`${memoryTitle(memory.memory_text, 80)}. ${APPROVAL[memory.approval_status]}${
         memory.photos.length ? `. ${memory.photos.length} fotoğraf` : ""
       }`}
-      style={({ pressed }) => [styles.tile, { transform: [{ rotate: `${tilt}deg` }, { scale: pressed ? 0.98 : 1 }] }]}
+      style={({ pressed, hovered }) => [
+        styles.tile,
+        wide && styles.tileWide,
+        { transform: [{ rotate: `${hovered ? 0 : tilt}deg` }, { scale: pressed ? 0.98 : hovered ? 1.02 : 1 }] },
+      ]}
     >
       <View>
         <MemoryArt memory={memory} iconSize={34} style={{ aspectRatio: 1 }} />
@@ -65,6 +72,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     ...shadowSoft,
   },
+  tileWide: { flexBasis: "22%", maxWidth: "25%" },
   ribbon: {
     position: "absolute",
     left: 6,

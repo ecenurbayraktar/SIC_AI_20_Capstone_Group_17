@@ -1,11 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { api } from "../../api/client";
 import type { Label } from "../../api/types";
 import { MemoryTile } from "../../components/MemoryTile";
-import { Banner, Button, Chip, EmptyState, Header, Loading, Screen } from "../../components/ui";
+import { Banner, Button, Chip, ChipRow, EmptyState, Header, Loading, Screen } from "../../components/ui";
 import { CATEGORY, LABELS } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
 import { useFocusData } from "../../lib/useFocusData";
@@ -48,7 +48,7 @@ export default function MemoriesScreen() {
   }
 
   return (
-    <Screen>
+    <Screen width="wide">
       <Header
         eyebrow={`${active.form_of_address} için`}
         title="Anı Albümü"
@@ -80,14 +80,13 @@ export default function MemoriesScreen() {
           style={styles.searchInput}
         />
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+      <ChipRow>
         <Chip label="Tümü" selected={filter === "all"} onPress={() => setFilter("all")} />
         <Chip label="Onay bekleyen" icon="time-outline" selected={filter === "pending"} onPress={() => setFilter("pending")} />
         {LABELS.map((label) => (
           <Chip key={label} label={CATEGORY[label].name} selected={filter === label} onPress={() => setFilter(label)} />
         ))}
-      </ScrollView>
-
+      </ChipRow>
 
       {memories.error ? <Banner message={memories.error} onRetry={memories.reload} /> : null}
       {!memories.data && memories.loading ? <Loading /> : null}
@@ -125,7 +124,6 @@ const styles = StyleSheet.create({
     minHeight: TOUCH,
   },
   searchInput: { ...type.body, flex: 1, color: colors.ink, paddingVertical: 10 },
-  chips: { gap: spacing.sm, paddingVertical: 2 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 14, paddingTop: spacing.xs },
   add: {
     width: 56,
