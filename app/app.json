@@ -19,7 +19,15 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "HatıranYeter",
+      "shortName": "HatıranYeter",
+      "lang": "tr",
+      "themeColor": "#F6F1E8",
+      "backgroundColor": "#F6F1E8",
+      "description": "Demans yakınları için anı albümü ve sohbet kartları"
     },
     "scheme": "hatiranyeter",
     "plugins": [

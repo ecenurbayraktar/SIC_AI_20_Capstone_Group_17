@@ -131,6 +131,19 @@ The app calls the API at `http://localhost:8000`. To use another address, for ex
 | Birlikte | Full-screen view to use with the person on a calm evening background: the memory's photo large in a frame (tap for the next one), one large question, large choices with no wrong answer, read-aloud (`expo-speech`, Turkish) and a larger text size |
 | Aile | Profiles with form of address, interests and excluded topics |
 
+### On a desktop computer
+
+In a window at least 1000 px wide (a desktop browser, or an iPad in landscape) the app switches to a desktop layout: a sidebar with the person, the four sections and the two main actions (write a memory, open Birlikte) replaces the bottom tabs; the album shows four photos per row; Bugün and a memory's page use two columns; filter chips wrap instead of scrolling sideways. Phones keep the layout above.
+
+To use it as a web page without the Expo dev server, build it once and let the backend serve it:
+
+```bash
+cd app && npm run build:web     # writes app/dist
+cd .. && uvicorn backend.main:app
+```
+
+Then open http://localhost:8000. The page and the API share that address, so no CORS or `EXPO_PUBLIC_API_URL` setting is needed. Chrome and Edge offer to install it as a desktop app (address bar → install icon) because it has a web manifest (`app/public/manifest.json`). Run `npm run build:web` again after changing the app; `HATIRANYETER_WEB_DIR` points the backend at another build folder. Without a build, the backend is API-only as before.
+
 The look (`app/src/theme.ts`) is a family photo album: warm paper (#F6F1E8), memories as framed photos with a strip of tape, serif titles and memory text. The deep green (#356D65, text #243B37) stays the main colour; apricot (#C8673D) marks the main action on each screen and honey marks what is waiting. A memory without a photo gets a painted stand-in in its category colours. Body text is at least 18 px, touch targets at least 52 px and text keeps at least 4.5:1 contrast. Photos come from the library through `expo-image-picker` (included in Expo Go) and are compressed before upload.
 
 ## Project timeline

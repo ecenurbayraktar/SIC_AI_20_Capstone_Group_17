@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import type {
   Card,
   CardRequest,
@@ -15,8 +16,15 @@ import type {
 /**
  * Backend address. Set EXPO_PUBLIC_API_URL in app/.env when the API is not on this machine,
  * for example http://192.168.1.20:8000 when testing on an iPhone with Expo Go.
+ * The exported web build (`npm run build:web`) is served by the backend itself, so there the
+ * API is on the page's own address.
  */
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
+function defaultApiUrl(): string {
+  if (Platform.OS === "web" && !__DEV__ && typeof window !== "undefined") return window.location.origin;
+  return "http://localhost:8000";
+}
+
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || defaultApiUrl()).replace(/\/+$/, "");
 
 /** Full address of a stored photo, for <Image source={{ uri }} />. */
 export const photoUri = (photo: Photo) => `${API_URL}${photo.url}`;

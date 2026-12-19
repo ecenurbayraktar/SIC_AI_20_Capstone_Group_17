@@ -6,10 +6,11 @@ import { api } from "../../api/client";
 import type { Memory } from "../../api/types";
 import { Polaroid, PolaroidText } from "../../components/MemoryArt";
 import { Avatar } from "../../components/ProfileRow";
-import { Banner, Button, EmptyState, Eyebrow, Loading, Logo, Screen, SectionTitle } from "../../components/ui";
+import { Banner, Button, Columns, EmptyState, Eyebrow, Loading, Logo, Screen, SectionTitle } from "../../components/ui";
 import { cardStore } from "../../lib/cardStore";
 import { CATEGORY, greeting, todayLine, upper } from "../../lib/categories";
 import { useProfiles } from "../../lib/ProfileContext";
+import { useWide } from "../../lib/useLayout";
 import { useFocusData } from "../../lib/useFocusData";
 import { categoryTint, colors, radius, serif, shadowSoft, spacing, type } from "../../theme";
 
@@ -55,7 +56,17 @@ function Tile({
   );
 }
 
-function Count({ value, label, highlight, onPress }: { value: number; label: string; highlight?: boolean; onPress: () => void }) {
+function Count({
+  value,
+  label,
+  highlight,
+  onPress,
+}: {
+  value: number;
+  label: string;
+  highlight?: boolean;
+  onPress: () => void;
+}) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -72,6 +83,7 @@ function Count({ value, label, highlight, onPress }: { value: number; label: str
 export default function HomeScreen() {
   const { active, loading, error, refresh } = useProfiles();
   const memories = useFocusData(active ? () => api.listMemories(active.id) : null, active?.id ?? null);
+  const wide = useWide();
   const [opening, setOpening] = useState(false);
   const [cardError, setCardError] = useState<string | null>(null);
 
@@ -79,7 +91,8 @@ export default function HomeScreen() {
   const usable = useMemo(() => list.filter((m) => m.approval_status === "approved" && !m.sensitive), [list]);
   const pending = list.filter((m) => m.approval_status === "pending").length;
   const today = memoryOfTheDay(usable);
-  const showPending = () => router.navigate({ pathname: "/memories", params: { filter: "pending", at: String(Date.now()) } });
+  const showPending = () =>
+    router.navigate({ pathname: "/memories", params: { filter: "pending", at: String(Date.now()) } });
 
   /** One tap from the album page to the person's screen, with a card drawn from today's memory. */
   async function openTogether(memory: Memory) {
@@ -97,21 +110,24 @@ export default function HomeScreen() {
   }
 
   return (
-    <Screen>
-      <View style={styles.top}>
-        <Logo />
-        {active ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Seçili kişi: ${active.form_of_address}. Değiştirmek için dokunun.`}
-            onPress={() => router.navigate("/family")}
-            style={styles.person}
-          >
-            <Avatar name={active.form_of_address} size={40} />
-            <Ionicons name="chevron-down" size={18} color={colors.muted} />
-          </Pressable>
-        ) : null}
-      </View>
+    <Screen width="wide">
+      {/* On a desktop window the sidebar already shows the logo and the selected person. */}
+      {wide ? null : (
+        <View style={styles.top}>
+          <Logo />
+          {active ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Seçili kişi: ${active.form_of_address}. Değiştirmek için dokunun.`}
+              onPress={() => router.navigate("/family")}
+              style={styles.person}
+            >
+              <Avatar name={active.form_of_address} size={40} />
+              <Ionicons name="chevron-down" size={18} color={colors.muted} />
+            </Pressable>
+          ) : null}
+        </View>
+      )}
 
       <View style={{ gap: 6, marginTop: spacing.sm }}>
         <Eyebrow>{todayLine()}</Eyebrow>
@@ -134,12 +150,14 @@ export default function HomeScreen() {
           icon="person-add-outline"
           title="Önce kimin için olduğunu yazın"
           text="Anılar ve sohbet kartları bir kişiye bağlıdır. Ona nasıl hitap ettiğinizi ve kaçınılacak konuları ekleyin."
-          action={<Button title="Profil Oluştur" icon="add-circle-outline" onPress={() => router.push("/profile/edit")} />}
+          action={
+            <Button title="Profil Oluştur" icon="add-circle-outline" onPress={() => router.push("/profile/edit")} />
+          }
         />
       ) : null}
 
       {active ? (
-        <>
+        <Columns weights={[1.15, 1]}>
           {today ? (
             <View style={styles.todayBlock}>
               <View style={styles.todayLabel}>
@@ -160,9 +178,7 @@ export default function HomeScreen() {
                         <Text style={[styles.tagText, { color: categoryTint[l].fg }]}>{CATEGORY[l].name}</Text>
                       </View>
                     ))}
-                    {today.photos.length ? null : (
-                      <Text style={styles.noPhoto}>Fotoğraf eklenebilir</Text>
-                    )}
+                    {today.photos.length ? null : <Text style={styles.noPhoto}>Fotoğraf eklenebilir</Text>}
                   </View>
                 </Polaroid>
               </Pressable>
@@ -177,51 +193,56 @@ export default function HomeScreen() {
               />
             </View>
           ) : memories.data ? (
-            <Banner tone="info" message="Bir anıyı onayladığınızda, her gün birini burada albüm sayfası gibi göstereceğiz." />
+            <Banner
+              tone="info"
+              message="Bir anıyı onayladığınızda, her gün birini burada albüm sayfası gibi göstereceğiz."
+            />
           ) : null}
 
-          {memories.data ? (
-            <View style={styles.counts}>
-              <Count value={list.length} label="anı" onPress={() => router.navigate("/memories")} />
-              <View style={styles.countRule} />
-              <Count value={usable.length} label="sohbete hazır" onPress={() => router.navigate("/memories")} />
-              <View style={styles.countRule} />
-              <Count value={pending} label="onay bekliyor" highlight={pending > 0} onPress={showPending} />
+          <>
+            {memories.data ? (
+              <View style={styles.counts}>
+                <Count value={list.length} label="anı" onPress={() => router.navigate("/memories")} />
+                <View style={styles.countRule} />
+                <Count value={usable.length} label="sohbete hazır" onPress={() => router.navigate("/memories")} />
+                <View style={styles.countRule} />
+                <Count value={pending} label="onay bekliyor" highlight={pending > 0} onPress={showPending} />
+              </View>
+            ) : null}
+
+            <SectionTitle title="Ne yapmak istersiniz?" />
+            <View style={styles.grid}>
+              <Tile
+                icon="create-outline"
+                title="Anı Yaz"
+                text="Kısa bir hatıra ve bir fotoğraf"
+                tint={{ fg: categoryTint.FOOD.fg, bg: colors.accentSoft }}
+                onPress={() => router.push("/memory/new")}
+              />
+              <Tile
+                icon="images-outline"
+                title="Albüm"
+                text="Okuyun, düzeltin, onaylayın"
+                tint={{ fg: categoryTint.FAMILY.fg, bg: colors.soft }}
+                onPress={() => router.navigate("/memories")}
+              />
+              <Tile
+                icon="chatbubbles-outline"
+                title="Sohbet Kartı"
+                text="Ne söyleyip ne soracağınız"
+                tint={{ fg: categoryTint.CAREER.fg, bg: categoryTint.CAREER.bg }}
+                onPress={() => router.navigate("/chat")}
+              />
+              <Tile
+                icon="heart-outline"
+                title="Birlikte"
+                text="Büyük yazılı, sesli ekran"
+                tint={{ fg: colors.warning, bg: colors.honeySoft }}
+                onPress={() => router.push("/together")}
+              />
             </View>
-          ) : null}
-
-          <SectionTitle title="Ne yapmak istersiniz?" />
-          <View style={styles.grid}>
-            <Tile
-              icon="create-outline"
-              title="Anı Yaz"
-              text="Kısa bir hatıra ve bir fotoğraf"
-              tint={{ fg: categoryTint.FOOD.fg, bg: colors.accentSoft }}
-              onPress={() => router.push("/memory/new")}
-            />
-            <Tile
-              icon="images-outline"
-              title="Albüm"
-              text="Okuyun, düzeltin, onaylayın"
-              tint={{ fg: categoryTint.FAMILY.fg, bg: colors.soft }}
-              onPress={() => router.navigate("/memories")}
-            />
-            <Tile
-              icon="chatbubbles-outline"
-              title="Sohbet Kartı"
-              text="Ne söyleyip ne soracağınız"
-              tint={{ fg: categoryTint.CAREER.fg, bg: categoryTint.CAREER.bg }}
-              onPress={() => router.navigate("/chat")}
-            />
-            <Tile
-              icon="heart-outline"
-              title="Birlikte"
-              text="Büyük yazılı, sesli ekran"
-              tint={{ fg: colors.warning, bg: colors.honeySoft }}
-              onPress={() => router.push("/together")}
-            />
-          </View>
-        </>
+          </>
+        </Columns>
       ) : null}
     </Screen>
   );
@@ -247,7 +268,14 @@ const styles = StyleSheet.create({
   todayLabel: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "center" },
   todayLabelText: { ...type.eyebrow, color: colors.accent },
   tags: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 },
-  tag: { flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  tag: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
   tagText: { fontSize: 14, fontWeight: "700" },
   noPhoto: { ...type.small, color: colors.muted, fontStyle: "italic", marginLeft: 4 },
   counts: {

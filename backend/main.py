@@ -9,6 +9,8 @@ Settings come from environment variables:
 - ``HATIRANYETER_DB``: SQLite file (default ``backend/data/hatiranyeter.db``)
 - ``HATIRANYETER_CORS_ORIGINS``: comma-separated origins allowed to call the API
   (default ``http://localhost:8081``, the Expo web dev server)
+- ``HATIRANYETER_WEB_DIR``: exported Expo web app to serve at ``/`` (default ``app/dist``,
+  built with ``npm run build:web`` in ``app/``); without it the server is API-only
 - ``GEMINI_API_KEY`` and ``GEMINI_MODEL``: card drafts (see ``backend.cards.gemini``);
   without a key, cards come from the fixed templates
 """
@@ -37,13 +39,15 @@ from backend.schemas import (
     ApprovalStatus, Card, CardRequest, ClassifyRequest, EligibleMemories, Memory, MemoryCreate, MemoryEligibility,
     MemoryUpdate, Photo, PhotoCreate, Prediction, Profile, ProfileCreate, ProfileUpdate,
 )
+from backend.web import DEFAULT_WEB_DIR, mount_web_app
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "hatiranyeter.db"
 DEFAULT_CORS_ORIGINS = "http://localhost:8081"
 
 
 def create_app(db_path: str | Path | None = None, classifier: Classifier | None = None,
-               cors_origins: list[str] | None = None, card_drafter: CardDrafter | None = None) -> FastAPI:
+               cors_origins: list[str] | None = None, card_drafter: CardDrafter | None = None,
+               web_dir: str | Path | None = None) -> FastAPI:
     """Build the API. Without `card_drafter`, a Gemini drafter is built from the environment if a key is set."""
     db_path = db_path or os.environ.get("HATIRANYETER_DB") or DEFAULT_DB_PATH
     if cors_origins is None:
@@ -59,6 +63,8 @@ def create_app(db_path: str | Path | None = None, classifier: Classifier | None 
     app.add_middleware(CORSMiddleware, allow_origins=cors_origins,
                        allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Content-Type"])
     _register_routes(app)
+    # Last, so every API route wins over the web app's catch-all.
+    app.state.web_app = mount_web_app(app, web_dir or os.environ.get("HATIRANYETER_WEB_DIR") or DEFAULT_WEB_DIR)
     return app
 
 
