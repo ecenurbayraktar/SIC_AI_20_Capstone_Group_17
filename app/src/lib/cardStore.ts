@@ -7,9 +7,12 @@ export const cardStore = {
   set(card: Card | null) {
     current = card;
   },
-  take(): Card | null {
-    const card = current;
+  /** Reads the card without removing it, so it is safe while rendering. */
+  peek(): Card | null {
+    return current;
+  },
+  /** Call once the card is on screen, so the next plain visit starts with the welcome. */
+  clear() {
     current = null;
-    return card;
   },
 };

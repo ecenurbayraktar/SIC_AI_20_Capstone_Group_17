@@ -27,7 +27,7 @@ function cardPhotos(card: Card | null): Photo[] {
  */
 export default function TogetherScreen() {
   const { active } = useProfiles();
-  const [card, setCard] = useState<Card | null>(() => cardStore.take());
+  const [card, setCard] = useState<Card | null>(() => cardStore.peek());
   const [picked, setPicked] = useState<string | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [size, setSize] = useState(0);
@@ -40,6 +40,9 @@ export default function TogetherScreen() {
   // The memory the card shares: the one the shown photo belongs to, else the first source.
   const memory = card ? (card.sources.find((s) => s.id === photo?.memory_id) ?? card.sources[0]) : undefined;
 
+  // Clear the handed-over card only after mounting: on the web the first visit loads this
+  // screen's code, and React may throw away that first render and start again.
+  useEffect(() => cardStore.clear(), []);
   useEffect(() => () => void Speech.stop(), []);
 
   async function next() {
